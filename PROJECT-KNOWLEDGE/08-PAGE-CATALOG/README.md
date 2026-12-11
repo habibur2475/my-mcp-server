@@ -13,7 +13,7 @@ Each table uses these 12 columns: Page ID; Page Name; Route / URL; Access Level;
 | 04 | Blog | [04-blog.md](04-blog.md) | 40 |
 | 05 | Shop | [05-shop.md](05-shop.md) | 54 |
 | 06 | Jobs | [06-jobs.md](06-jobs.md) | 48 |
-| 07 | Freelancing | [07-freelancing.md](07-freelancing.md) | 0 |
+| 07 | Freelancing | [07-freelancing.md](07-freelancing.md) | 13 |
 | 08 | Stock Media | [08-stock-media.md](08-stock-media.md) | 44 |
 | 09 | Tools | [09-tools.md](09-tools.md) | 19 |
 | 10 | Ads | [10-ads.md](10-ads.md) | 26 |
