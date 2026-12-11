@@ -37,6 +37,7 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 - [27–28. Revenue, Freemium and Economy](06-PLATFORM-SYSTEMS/02-revenue-wallet-economy.md)
 - [29–33. Roles, Navigation, Branding, Ads and Additional Systems](06-PLATFORM-SYSTEMS/03-roles-navigation-branding-ads-additional.md)
 - [29. Permission Catalogue — Source-Bounded Draft](06-PLATFORM-SYSTEMS/05-canonical-permission-catalogue.md)
+- [29, 37.6–37.7. Authorization and Access-Control Specification](06-PLATFORM-SYSTEMS/06-authorization-access-control-specification.md)
 - [34–35. Roadmap, Success Checklist and Risks](06-PLATFORM-SYSTEMS/04-roadmap-risks-and-success-checklist.md)
 
 ## 07 — Page Catalog
