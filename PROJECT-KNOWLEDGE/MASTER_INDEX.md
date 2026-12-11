@@ -33,17 +33,24 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 - [37. Implementation Specification & Acceptance Gates](07-IMPLEMENTATION/01-implementation-specification-acceptance-gates.md)
 
 ## 08 — Page Catalog
-- [36. Page Catalog — Structure, Access Rules and Selected Entries](08-PAGE-CATALOG/README.md)
-- [36.0–36.6. Public, Authentication, Onboarding and Social (supplement)](08-PAGE-CATALOG/00-public-auth-onboarding-social-gaps.md)
-- [36.6–36.7. Core Social and Quiz Catalog (Part 1)](08-PAGE-CATALOG/01-core-social-quiz.md)
-- [36.7–36.8. Quiz and Forum Catalog (Part 2)](08-PAGE-CATALOG/02-quiz-forum-tools-ads-affiliate.md)
-- [36.9–36.10. Blog and Shop](08-PAGE-CATALOG/03-blog-and-shop.md)
-- [36.11–36.13. Jobs, Stock Media and Tools](08-PAGE-CATALOG/04-jobs-stock-tools.md)
-- [36.14–36.16. Ads, Affiliate, Support and Platform Admin](08-PAGE-CATALOG/05-ads-affiliate-support-admin.md)
+- [36. Page Catalog — Master Index](08-PAGE-CATALOG/README.md)
+- [00. Shared Pages](08-PAGE-CATALOG/00-shared-pages.md)
+- [01. Social](08-PAGE-CATALOG/01-social.md)
+- [02. Quiz](08-PAGE-CATALOG/02-quiz.md)
+- [03. Forum](08-PAGE-CATALOG/03-forum.md)
+- [04. Blog](08-PAGE-CATALOG/04-blog.md)
+- [05. Shop](08-PAGE-CATALOG/05-shop.md)
+- [06. Jobs](08-PAGE-CATALOG/06-jobs.md)
+- [07. Freelancing](08-PAGE-CATALOG/07-freelancing.md)
+- [08. Stock Media](08-PAGE-CATALOG/08-stock-media.md)
+- [09. Tools](08-PAGE-CATALOG/09-tools.md)
+- [10. Ads](08-PAGE-CATALOG/10-ads.md)
+- [11. Affiliate](08-PAGE-CATALOG/11-affiliate.md)
+- [12. Platform Admin](08-PAGE-CATALOG/12-platform-admin.md)
 
 ## Document control
 - Source filename: Documentation v4.0.docx
 - Internal source version: 4.2
 - Source last-updated date stated in the document: 09 Dec 2026
-- Translation status: Main sections 1–35 and 37 have been organized in English. The six linked page-catalog files contain 466 unique page rows covering TP001–TP466 with no missing or duplicate IDs in the row-level audit. This confirms ID coverage, not independent implementation or legal validation.
+- Translation status: Main sections 1–35 and 37 have been organized in English. The 13 linked page-catalog files contain 483 unique page rows covering TP001–TP483 with no missing or duplicate IDs in the row-level audit. This confirms ID coverage, not independent implementation or legal validation.
 - Source: [Original DOCX](../Documentation%20v4.0.docx)
