@@ -48,6 +48,7 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 - [10. Affiliate](08-PAGE-CATALOG/11-affiliate.md)
 - [11. Platform Admin](08-PAGE-CATALOG/12-platform-admin.md)
 - [12. Page-to-API, Permission & UI-State Traceability Register](08-PAGE-CATALOG/13-page-api-permission-ui-state-register.md)
+- [13. Page-to-API Capability Map](08-PAGE-CATALOG/14-page-api-capability-map.md)
 
 ## 08 — Implementation
 - [37. Implementation Specification & Acceptance Gates](07-IMPLEMENTATION/01-implementation-specification-acceptance-gates.md)
