@@ -154,3 +154,149 @@ A contract may move to **READY FOR IMPLEMENTATION REVIEW** only after:
 - Owner and required Security/Privacy/Finance approvals are recorded.
 
 **Current outcome:** PARTIAL. No claim is made that OpenAPI files, generated clients, endpoint handlers, event consumers or payment provider adapters have been implemented.
+
+## 10. Operation-level specification template
+
+Create one record for every approved operation discovered from the Page-to-API Capability Map and approved module use cases. The map is a capability traceability aid, not a list of concrete endpoints. A page action must not become an endpoint until its owning module, use case and business rule are confirmed.
+
+Required operation record:
+- operationId, moduleOwner, boundedContext, method, path, API version and lifecycle (proposed/active/deprecated).
+- Purpose, actor, authentication mechanism and session assurance.
+- Exact permission, resource scope, tenant rule, ownership rule and entitlement rule.
+- Path/query/header/body schemas, content type, validation, normalization and unknown-field policy.
+- Success status and response schema; stable error codes and endpoint-specific status mapping.
+- Idempotency requirement, key scope, request hash and replay behavior.
+- Pagination style, cursor scope, limit bounds and stale-cursor behavior.
+- Rate-limit policy, side effects, transaction boundary and provider-call boundary.
+- Events produced/consumed, event schema version, PII class, data owner and audit action.
+- Cache policy, observability fields, contract/security tests, acceptance criteria, reviewers and ADR.
+
+An operation may be marked active only after approved OpenAPI, runtime validation, authorization tests and release evidence exist.
+
+## 11. Source endpoint contract completion matrix
+
+| Source operation | Known from source | Must be specified before implementation |
+|---|---|---|
+| POST /api/v1/social/posts | Bearer identity token; social:post:create; text/mediaIds/visibility; Idempotency-Key; server-derived author; 201 response fields | Full JSON Schema; media ownership/scan-state rules; visibility policy; moderation transition; all error codes; rate/cache policy; emitted events and audit action |
+| GET /api/v1/social/feed | Opaque cursor; bounded limit; visibility/block/mute filtering before ranking; nextCursor; user/filter/version cursor scope | Exact query schema and maximum limit; cursor expiry/staleness behavior; permission policy; cache isolation; ranking fields; empty-page behavior; abuse/rate limits |
+| POST /api/v1/commerce/checkouts | Store/currency/variant/quantity/shipping ref; idempotency; server pricing; totalMinor; paymentIntent state; provider adapter boundary | Inventory reservation rules; price/tax/shipping calculation owner; quote expiry; checkout state machine; payment failure/timeout; duplicate/out-of-order callbacks; refund/stock compensation; exact permission |
+| POST /api/v1/wallet/payouts | Conditional on eligibility approval; account/amount/currency/verified destination ref; idempotency + step-up; requested/review response; Finance maker-checker | Blocked until GATE-002; after approval define account ownership, limits, available-balance rule, holds, approval matrix, KYC checks, fees, failure/reversal/reconciliation and permissions |
+| GET /api/v1/commerce/orders/{id} | Order snapshot, totals/currency, payment/refund/dispute state and timestamps; buyer or scoped store staff; state commands use expectedVersion + idempotency | Full response schema; buyer/staff scope matrix; redaction; version-conflict semantics; pagination for subresources; audit and cache policy |
+
+## 12. Stable error-code governance
+
+The following are required error families, not a complete approved error-code catalogue.
+
+| Family | Required behavior |
+|---|---|
+| Validation | 400; stable code; field path and safe validation detail; never echo secrets or unsafe input |
+| Authentication | 401; generic response; do not disclose account/email existence |
+| Authorization | 403 or visibility-preserving 404 as defined per resource; no cross-tenant existence leak |
+| Conflict | 409; stable state/idempotency/version conflict code; include safe current-version guidance where allowed |
+| Rate limit | 429; document retry guidance and rate-limit headers only when policy is approved |
+| Dependency/transient | 5xx; traceId; classify retry safety; never advise blind retry for non-idempotent operation |
+| Unavailable/maintenance | 503 where appropriate; Retry-After only when a concrete policy exists |
+
+Error governance:
+- Use stable uppercase machine identifiers such as the source example ORDER_STATE_CONFLICT.
+- Each code has one owning module, status mapping, safe-message rule and client recovery behavior.
+- Never recycle a code for a different meaning.
+- Breaking semantic changes require a new code or API version and a migration note.
+- Error responses must not expose SQL, stack traces, provider secrets, raw webhook bodies, internal IDs not intended for the caller, or sensitive moderation/KYC evidence.
+
+## 13. Event specification template and source examples
+
+Every event definition must specify: type (entity.verb), event ID, schema version, source, subject, owner, producer, consumers, occurredAt, content type, schema reference, minimum data payload, PII class, tenant scope, ordering key, delivery guarantee, deduplication key, replay authorization/audit and deprecation policy.
+
+| Event | Producer / consumers stated by source | Minimum contract facts to define | Sensitive-data rule |
+|---|---|---|---|
+| social.post.published | Social → feed/search projections and notification | Post ID, author ID if required, publication/version time, visibility-safe reference, schema version | Do not broadcast private post body or private author contact data |
+| commerce.order.paid | Commerce/payment adapter → fulfillment, Wallet settlement, notification | Order/payment reference, currency, amount in minor units, state/version, verified provider reference | No PAN/CVV, bank credentials or full provider payload |
+| wallet.ledger.posted | Wallet → balance/statement projections | Ledger transaction ID, account reference, currency, posted state/version; projection rebuild/replay rule | Wallet remains sole financial authority; no secrets or unnecessary identity data |
+| identity.user.status_changed | Identity → modules/revocation | User reference, prior/new status, effective time, version/reason class | Do not include email/phone or authentication tokens |
+| trust_safety.case.decided | Trust & Safety → owner module/notification | Case reference, decision code, affected object reference, version/effective time | Evidence, reporter identity and sensitive rationale stay in restricted owner domain |
+
+The event data fields above are specification prompts based on event purpose, not approved source payload schemas. Exact JSON Schema, field names, ordering guarantees and retention remain OPEN until each event owner approves them.
+
+## 14. Event delivery and failure-state contract
+
+| Condition | Required behavior | Evidence still required |
+|---|---|---|
+| Producer transaction | Business row and outbox row commit atomically | Integration test proving rollback leaves neither partial business state nor orphan publish |
+| Duplicate delivery | Inbox dedupe + idempotent handler | Duplicate event contract test |
+| Consumer transient failure | Bounded exponential backoff with jitter | Per-consumer attempt/age caps, alert threshold and owner/SLO |
+| Poison event | Preserve sanitized error; alert; no silent loss; audited investigation/redrive | Operational runbook, access policy, redrive approval and audit trail |
+| Out-of-order provider callback | Reconcile with current provider/object state; never regress terminal state | Provider-specific ordering/reconciliation tests |
+| Consumer unavailable | Do not acknowledge before durable state | Restart/replay integration test |
+| Schema evolution | Versioned event schema; consumer compatibility/deprecation policy | Compatibility test matrix and owner approval |
+
+No exact retry count, retry duration, DLQ retention or alert threshold is inserted because the source leaves these as configuration decisions requiring owner/SLO evidence. Pub/Sub remains optional for the first outbox consumer; a DLQ must not be described as active until the transport is approved.
+
+## 15. Incoming provider webhook processing contract
+
+The source defines POST /api/v1/webhooks/{providerCode}, but the selected provider and its current signature protocol are not known. The provider adapter specification must be completed after provider selection.
+
+Required sequence:
+1. Receive raw request bytes with strict body-size and content-type controls.
+2. Resolve the configured provider adapter from an allowlisted provider code.
+3. Verify signature against raw bytes using the provider's current official algorithm; validate timestamp and replay rules before parsing or acting.
+4. Parse and validate the event only after signature verification.
+5. Enforce unique (provider_code, provider_event_id); persist durable inbox state and payload hash before returning success.
+6. Acknowledge duplicate delivery idempotently.
+7. Process asynchronously/idempotently; verify internal object state and provider reference before applying a transition.
+8. Reconcile out-of-order or contradictory callbacks against the provider's authoritative object state; do not regress terminal states.
+9. Record sanitized status history, correlation/trace reference and audit data.
+10. Apply privacy-approved retention; raw callback body is not retained by default.
+
+Provider-specific completion checklist:
+- [ ] Provider officially supports the required business and launch market.
+- [ ] Current signature documentation and test fixtures are linked.
+- [ ] Timestamp/replay and key-rotation rules are documented.
+- [ ] Event ID uniqueness and retry semantics are documented.
+- [ ] Status mapping and out-of-order behavior are approved.
+- [ ] Refund/chargeback/reversal and reconciliation paths are defined.
+- [ ] Data processing, residency, retention and incident contacts are reviewed.
+- [ ] Sandbox contract tests and production approval evidence are recorded.
+
+## 16. Realtime, caching and transport boundaries
+
+- REST/OpenAPI 3.1 is the default public contract.
+- WebSocket or SSE is selected only for a use case that needs server-pushed updates; each channel requires authentication, authorization on subscribe, tenant/object scoping, reconnect/resume semantics, event schema, heartbeat/idle policy and rate limits.
+- No realtime channel may bypass the owning module's authorization policy or expose data because the user previously subscribed.
+- ETag and Cache-Control are available contract mechanisms. Private user/tenant responses must not enter shared caches without an explicit safe cache key and authorization design.
+- Next.js Server Component caching and TanStack Query stale-while-revalidate must follow endpoint cache classification and invalidation rules.
+- Per-operation cache duration, stale window, invalidation events and WebSocket/SSE channel names are not specified in the source and remain OPEN.
+
+## 17. Contract test matrix
+
+| Test class | Minimum cases |
+|---|---|
+| Schema | Valid payload; missing required field; wrong type; unknown-field policy; boundary values; normalization |
+| Authentication | Missing, malformed, expired, wrong issuer/audience, revoked session |
+| Authorization | Wrong permission; wrong owner; cross-tenant; scoped staff; hidden resource |
+| State | Valid transition; invalid transition; stale expectedVersion; terminal state |
+| Idempotency | First request; exact retry; same key/different hash; concurrent duplicate |
+| Pagination | First page; next page; tampered cursor; cursor from another user/filter; stale cursor |
+| Resilience | Provider timeout; transient dependency error; retry safety; rate limit |
+| Event | Outbox atomicity; duplicate delivery; consumer crash; replay; incompatible schema |
+| Webhook | Invalid signature; stale timestamp; duplicate event; out-of-order event; provider state mismatch |
+| Privacy | Sensitive field omitted; log redaction; unauthorized response; cache isolation |
+| Observability | Trace/correlation propagation; safe audit event; metrics without PII |
+
+Test execution is implementation evidence and cannot be marked complete in a documentation-only branch.
+
+## 18. API contract closure status
+
+| Area | Documentation status | Remaining work |
+|---|---|---|
+| Global REST conventions | DOCUMENTED | Convert approved operations to OpenAPI and run lint/drift checks |
+| Five source endpoint examples | DOCUMENTED AT EXAMPLE LEVEL | Complete exact schemas, permissions, errors, cache/rate policies and event side effects |
+| Full operation inventory | PARTIAL | Derive candidate operations from 483 Page IDs and module use cases; owner approves route boundaries |
+| Five source event examples | DOCUMENTED AT EXAMPLE LEVEL | Approve exact payload schemas, owners, consumers, ordering and replay policy |
+| Event transport | PARTIAL | Initial in-process/outbox consumer design and future Pub/Sub gate need ADR/evidence |
+| Incoming provider webhook | DOCUMENTED AT GENERIC FLOW LEVEL | Provider-specific signature, replay, mapping, retention and test fixtures |
+| Outgoing customer webhooks | DEFERRED / NOT MVP | Developer Platform approval and separate security/operations review |
+| OpenAPI/Zod source of truth | OPEN | API/Architecture owner ADR and automated drift proof |
+| Runtime/API client/tests | NOT IMPLEMENTED | Build only after phase-specific contract approval |
+
+**Current conclusion:** the contract documentation now describes the required endpoint, event, webhook, realtime, cache, error and test behavior. It still does not claim that the full endpoint inventory or exact payload schemas are approved, nor that API code, generated clients, event consumers or provider adapters exist.
