@@ -13,20 +13,18 @@ Each table uses these 12 columns: Page ID; Page Name; Route / URL; Access Level;
 | 04 | Blog | [04-blog.md](04-blog.md) | 40 |
 | 05 | Shop | [05-shop.md](05-shop.md) | 54 |
 | 06 | Jobs | [06-jobs.md](06-jobs.md) | 48 |
-| 07 | Freelancing | [07-freelancing.md](07-freelancing.md) | 13 |
-| 08 | Stock Media | [08-stock-media.md](08-stock-media.md) | 44 |
-| 09 | Tools | [09-tools.md](09-tools.md) | 19 |
-| 10 | Ads | [10-ads.md](10-ads.md) | 26 |
-| 11 | Affiliate | [11-affiliate.md](11-affiliate.md) | 6 |
-| 12 | Platform Admin | [12-platform-admin.md](12-platform-admin.md) | 37 |
+| 07 | Stock Media | [08-stock-media.md](08-stock-media.md) | 44 |
+| 08 | Tools | [09-tools.md](09-tools.md) | 19 |
+| 09 | Ads | [10-ads.md](10-ads.md) | 26 |
+| 10 | Affiliate | [11-affiliate.md](11-affiliate.md) | 6 |
+| 11 | Platform Admin | [12-platform-admin.md](12-platform-admin.md) | 37 |
 
 ## Source accuracy
 
 - Existing source rows TP001–TP466 are preserved from the original Page Catalog tables.
 - Section 37.4 additions TP467–TP483 are included in their respective categories.
 - Fields absent from the source are marked `Not specified in source`; no inferred page requirements are presented as original source facts.
-- TP484FRE01–TP496FRE13 are user-directed standalone Freelancing additions, not original Documentation v4.0 Page IDs.
-- The source grouped Gigs under Jobs & Gigs. The separate Freelancing catalog creates the requested top-level user experience while retaining the shared `jobs.*` data domain.
+- The source groups Gigs under Jobs & Gigs. Buyer is the customer side of a gig order; Freelancer is the service-provider capability within Jobs. Neither is a separate top-level module.
 - Original Jobs gig IDs remain unchanged for source traceability.
 
 **Total:** 483 page rows; 0 duplicate IDs; 0 missing IDs.
