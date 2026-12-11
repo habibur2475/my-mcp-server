@@ -382,3 +382,12 @@ Section 37 is **PARTIAL**: all numbered subsections exist and the critical cross
 - Automated name-level comparison against source PDF pages 26–34 detected 149 distinct `schema.table` definitions in Sections 16.5–16.11; all 149 are present in the catalog. The catalog contains 152 unique table rows total because it also includes the three additional records required by Section 37.2 (`platform.webhook_inbox`, `wallet.reconciliation_runs`, `wallet.reconciliation_items`). No duplicate catalog table names were detected. This check verifies table-name coverage only; it does not prove every field, constraint or type is semantically identical.
 
 - Field/constraint spot-check across source pages 26–34 found a transcription omission: `identity.auth_identities.user_id` was missing the source `FK` marker. Corrected it to `user_id UUID FK`. The source also explicitly says `platform.notifications.id` is globally generated UUIDv7; this note is now preserved alongside the partitioned-PK uniqueness limitation. Re-fetched the catalog and verified both corrections are present. This is a targeted correction, not a claim that every field has passed independent exhaustive review.
+
+
+### 10.5 Section 29 permission-catalogue reconciliation update — 2026-12-11
+
+- Re-read Documentation v4.0 Section 29.1–29.4 and compared it with `03-roles-navigation-branding-ads-additional.md`.
+- Confirmed the five-layer role model, role-acquisition workflows, five source permission-ID examples, fail-closed evaluation, in-process NestJS Phase 0/1 boundary, ADR-based library choice, illustrative matrix and privileged-staff safeguards are represented.
+- Added `06-PLATFORM-SYSTEMS/05-canonical-permission-catalogue.md` as a source-bounded draft. It marks only the five explicitly named IDs as `SOURCE_EXAMPLE`; actions in the matrix without an ID remain `NOT DEFINED`.
+- Linked the draft from Section 29.8. The catalogue remains **PARTIAL** until all API routes/use cases are inventoried and their permission IDs, resource scopes, ownership, entitlement/policy checks, audit events and tests are approved.
+- Section 29.7 remains open for HR/People Operations, Instructor/Course Owner, Advertiser Account Member and Affiliate; no global Base Roles were invented for them.
