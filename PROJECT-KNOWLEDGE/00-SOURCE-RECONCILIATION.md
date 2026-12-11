@@ -451,3 +451,25 @@ The register does not invent approvals or silently close unresolved source ambig
 ### 14.2 Verification required after this update
 
 Re-fetch `START_HERE.md`, `MASTER_INDEX.md`, `DOCUMENTATION-READINESS.md` and this report from the working branch. Verify all new relative links, preserve the existing page/table counts, and confirm that no source-level OPEN item was accidentally represented as approved. The documentation branch remains separate from `main`.
+
+
+## 15. Domain-boundary and schema-ownership reconciliation — 2026-12-11
+
+Created `02-ARCHITECTURE/03-domain-boundaries-and-ownership.md` after checking the original DOCX sections 1, 4–5, 16.4, 16.6 and 37.2.
+
+### 15.1 Module-count and Messenger finding
+
+- Section 1 contains a genuine wording inconsistency: it says “eight modules” while listing nine names including Messenger.
+- Sections 4–5 enumerate eight product-domain folders/modules: Social, Quiz, Forum, Commerce, Jobs, Stock Media, Blog and Tools; they do not define a separate Messenger module folder.
+- Sections 16.4 and 16.6 place conversations/messages in the Social schema, and Section 37.2 explicitly assigns chat to Social ownership.
+- The new architecture note therefore proposes **eight product modules, with Messenger as a first-class Social capability**. This is a source-aligned reconciliation proposal, not an approved product-owner decision. DEC-001 and DEC-002 remain OPEN until approved.
+
+### 15.2 Growth schema ownership finding
+
+- The source table catalog defines `growth.referral_codes`, `growth.referrals`, `growth.affiliate_accounts` and `growth.affiliate_commissions`.
+- The Section 37.2 module-ownership paragraph does not name Growth as a schema owner.
+- The new note proposes a Growth capability as owner of referral/affiliate attribution records, with Wallet/Finance as the sole monetary ledger authority. DEC-006 remains OPEN pending Product, Finance and Engineering approval.
+
+### 15.3 Verification and limits
+
+The new domain-boundary file was fetched again from the working branch; its Messenger and Growth ownership sections were present. The Master Index and Documentation Readiness register link to the new proposal. This is a source-reconciliation improvement only: it does not approve a separate runtime, create an implementation, settle provider/legal requirements or authorize migrations. No source-level ambiguity was silently marked CLOSED.
