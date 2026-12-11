@@ -87,6 +87,7 @@ The documentation must not state or imply legal approval. These gates require qu
 
 The source intentionally leaves several numeric or market-specific values open. Do not fill them with arbitrary numbers.
 
+- **Operational specification documented:** [Production Operations, DR and Capacity Specification](07-IMPLEMENTATION/03-production-operations-dr-and-capacity-specification.md) defines deployment, observability, SLO, capacity, FinOps, per-service DR, incident and rollback requirements. Actual values and drill evidence remain OPEN.
 - Target launch market, region, provider quotas and deployment topology.
 - Measured traffic profile, concurrency, RPS, latency, error rate and infrastructure headroom.
 - Approved application SLOs, service-specific RPO/RTO, backup retention and restore-drill results.
