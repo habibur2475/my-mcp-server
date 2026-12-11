@@ -2,7 +2,11 @@
 
 English documentation translated and organized from **Documentation v4.0.docx** (internal title: **PROJECT_CONTEXT.md Version 4.2**).
 
-> **Reconciliation status:** The source-to-GitHub audit is in progress. See [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md). Do not treat a section as implementation-approved merely because it is present in this index.
+> **Reconciliation status:** The structural baseline is documented, but overall implementation readiness remains PARTIAL. See [Documentation Readiness](DOCUMENTATION-READINESS.md) and [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md). Presence in this index does not mean a requirement is approved, implemented or tested.
+
+## Readiness and Audit
+- [Documentation Completion and Implementation Readiness](DOCUMENTATION-READINESS.md)
+- [Source-to-GitHub Reconciliation Report](00-SOURCE-RECONCILIATION.md)
 
 ## 01 — Foundation
 - [01. Project Overview](01-FOUNDATION/01-project-overview.md)
