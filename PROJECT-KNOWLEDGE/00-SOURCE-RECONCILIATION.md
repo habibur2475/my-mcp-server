@@ -429,5 +429,5 @@ A structural scan of all 483 Page Catalog rows found two genuine duplicate URL g
 - Master Index: 37 relative links checked; all targets resolve on the working branch.
 - Freelancing standalone page file is absent; no Freelancing navigation tab remains. Gig routes and pages remain in Jobs; Buyer is the order-side customer context and Freelancer is a Jobs capability.
 - Two genuine Page Catalog route collisions remain OPEN: `/g/[slug]` and `/p/[id]`. Jobs legacy redirect/alias policy also remains OPEN.
-- Branch comparison: `docs/reconcile-v4.2` is 105 commits ahead of `main`, 0 behind; 32 files differ. No merge or pull request has been created.
+- Branch comparison: `docs/reconcile-v4.2` is 108 commits ahead of `main`, 0 behind; 32 files differ (freshly verified on 2026-12-11). No merge or pull request has been created.
 - This is documentation and structural verification only. It does not claim that APIs, UI, automated tests, migrations, security controls or production operations have been implemented or executed.
