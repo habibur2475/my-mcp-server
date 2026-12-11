@@ -499,4 +499,14 @@ The register carries forward the source's UUID/TIMESTAMPTZ and money-type rules,
 
 ### 16.4 Cross-document updates
 
-The Master Index now links the new register. The Documentation Readiness register now distinguishes the completed table-level tracking document from the still-open DDL and semantic-parity work. Re-fetch verification and branch comparison are required before this audit item is considered structurally verified.
+The Master Index now links the new register. The Documentation Readiness register now distinguishes the completed table-level tracking document from the still-open DDL and semantic-parity work. The four changed files were re-fetched from the working branch. The new register contains 152 rows and 152 unique schema-qualified names; the Master Index link, TECH-001/TECH-002 updates, audit section, Growth ownership warning and table-review template were verified. Branch comparison is recorded below.
+
+
+### 16.5 Post-write verification snapshot — 2026-12-11
+
+- Re-fetched the new table-level register, Master Index, Documentation Readiness register and this reconciliation report from `docs/reconcile-v4.2`.
+- Verified 152 table rows and 152 unique schema-qualified names in the new register.
+- Verified the Master Index link resolves in the saved Markdown; readiness entries TECH-001 and TECH-002 point to the new work and retain OPEN/PARTIAL status; audit section 16 is present.
+- Verified the register retains the unresolved Growth owner decision and includes the complete per-table review template.
+- Latest branch comparison against `main`: **122 commits ahead, 0 behind**. No merge or pull request was created. (The comparison response returned 34 changed files.)
+- This confirms saved documentation and structural checks only. It does not confirm exhaustive field parity, approved DDL, executed migrations, or implementation readiness.
