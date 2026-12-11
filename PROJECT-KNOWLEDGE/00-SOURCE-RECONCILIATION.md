@@ -607,3 +607,24 @@ Allocation weights, attribution windows, hold/release durations, fee/tax values,
 ### 20.3 Cross-document updates
 
 The Master Index links the new Finance control specification. GATE-002 and GATE-003 in Documentation Readiness now distinguish documented controls from policy and launch approval. This is documentation only; no ledger implementation, DDL or money movement is created.
+
+
+## 21. Launch compliance and privacy evidence register — 2026-12-11
+
+Created `06-PLATFORM-SYSTEMS/07-launch-compliance-and-privacy-evidence-register.md` from source Sections 19, 32, 37.5, 37.19–37.21.
+
+### 21.1 Added
+
+- Evidence requirements for jurisdiction, sub-product, official source/clause, effective/checked date, applicability, decision, owner, reviewer, approval, review trigger and customer-facing copy.
+- Launch-market matrix for entity/marketplace, payments/stored value, KYC/KYB/AML/sanctions, tax/accounting, consumer/e-commerce, privacy, cookies, children, UGC/IP, ads, SMS/marketing, employment/HR, security/government requests, international transfers and AI/automated decisions.
+- Feature kill-switch and launch-block rules.
+- Privacy engineering, user-rights/data lifecycle, advertising controls, moderation/appeals, provider due diligence and incident/lawful-request readiness.
+- Evidence record template and release acceptance gate.
+
+### 21.2 Limits preserved
+
+This is not a legal opinion or compliance certification. No law applicability, license, registration, consent basis, tax rate, retention duration, statutory deadline or provider eligibility is asserted. Bangladesh-qualified counsel and accountable domain owners must attach current official evidence and written approval. Real-money movement, paid/prize quiz, personalized ads and conditional HR/LMS remain gated.
+
+### 21.3 Cross-document updates
+
+The Master Index links the register. GATE-001 and GATE-004 through GATE-007 now point to its evidence requirements while retaining their approval/blocking semantics. No provider selection or legal approval is claimed.
