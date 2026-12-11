@@ -109,3 +109,42 @@ The implementation must remain as simple as possible while satisfying these rule
 ## 7. Current completion status
 
 This file records the initial structure and targeted-content findings only. It is **not** the final audit of every sentence, table row, route, permission, API or acceptance criterion. The next work must complete the detailed source comparison before broad edits are made.
+
+
+## 8. Detailed audit — Sections 1–7
+
+**Audit scope:** Source DOCX pages 1–12, Sections 1–7; compared with the six linked GitHub specification files. This is a document-consistency audit, not a runtime/security test.
+
+| Section | GitHub location | Status | Findings / disposition |
+|---|---|---|---|
+| 1. Project Overview | `01-FOUNDATION/01-project-overview.md` | PARTIAL — source ambiguity retained | The English translation preserves the source's “eight modules” wording while listing nine names. This is an inconsistency in the source itself. Do not silently change the count; product owner must confirm whether “eight” excludes Tools or is simply an outdated count. |
+| 2. Design Principles | `01-FOUNDATION/02-design-principles.md` | MATCHED | The nine principles and stated thresholds are represented. These are product targets, not proof that the implementation meets them. |
+| 3. Technology Stack | `02-ARCHITECTURE/01-technology-stack-and-architecture.md` | MATCHED WITH VERIFICATION LIMIT | Stack, phase restrictions, GCP-first policy, and conditional additions are represented. Exact versions and the source's statement that versions were verified on 2026-12-09 have not been independently checked in this documentation audit. Launch-region/provider/legal/cost checks remain gates, not completed facts. |
+| 4. High-Level Architecture | `02-ARCHITECTURE/01-technology-stack-and-architecture.md` | PARTIAL — corrected where unambiguous | The source architecture diagram omitted Blog even though Blog is a defined module in Section 1 and Section 15. The GitHub diagram now includes Blog. Messenger is listed in Section 1 but not in the Section 5 domain-module list; Sections 6–7 show messaging/inbox capabilities. Its bounded-context ownership remains OPEN rather than being guessed. |
+| 5. Monorepo Structure | `02-ARCHITECTURE/02-monorepo-structure.md` | MATCHED | Workspace, app/package boundaries, module ownership, generator, CI boundaries, and staged service extraction are represented. |
+| 6. UI Shell | `03-PLATFORM-EXPERIENCE/01-ui-shell.md` | MATCHED AFTER ALIGNMENT | The source Section 6 uses the generic label `packages/ui`, while Section 5 defines `packages/ui-core` and `packages/ui-web`. GitHub now follows the more specific Section 5 package boundary and records the alignment. |
+| 7. Platform Core | `03-PLATFORM-EXPERIENCE/02-platform-core.md` | PARTIAL — phase conflict resolved conservatively | The source lists Python AI moderation in Platform Core but prohibits Python/ML in Phase 0/1. GitHub now makes the baseline moderation workflow non-ML and gates AI moderation to a later approved phase with privacy/bias review, evaluation, acceptance tests and ADR. Video transcoding is likewise gated on an approved video feature. |
+
+### 8.1 Source-level issues that must remain visible
+
+1. **Module count:** “eight modules” vs. nine listed names. This requires product-owner confirmation; no count was silently altered.
+2. **Messenger ownership:** Messenger is named as a platform module in the overview but is absent as a separate domain module in the monorepo list. Current documentation treats it as an unresolved boundary, not a new service/module decision.
+3. **AI moderation phase:** The source's Platform Core mentions Python-based AI detection while the Phase 0/1 rules forbid Python/ML. The safe, low-complexity interpretation is non-ML moderation first; AI is conditional/later and requires explicit approval.
+4. **UI package naming:** Source Section 6's generic `packages/ui` label conflicts with the more precise `packages/ui-core` + `packages/ui-web` split in Section 5. GitHub is aligned to Section 5.
+5. **Version verification:** The source states that certain exact software versions were verified on 2026-12-09. That statement is source content, not independent verification by this audit.
+
+### 8.2 GitHub edits completed in this workstream
+
+- Added Blog to the Section 4 architecture diagram because it is explicitly a defined module elsewhere in the source.
+- Added an explicit OPEN architecture note for Messenger ownership; no separate Messenger service/module was invented.
+- Replaced the generic UI component package label with the two package names already defined by Section 5.
+- Clarified that the initial moderation workflow is non-ML and that AI moderation is a later gated option, resolving the Phase 0/1 Python conflict without adding a new runtime.
+- Gated video transcoding on approval of the video feature, consistent with the conditional media-worker policy in the stack.
+
+### 8.3 Verification
+
+The three edited Markdown files were fetched again from `docs/reconcile-v4.2` after the commits. Their saved content must be rechecked against the latest branch state before this workstream is marked fully closed. No changes were made to `main`.
+
+### 8.4 Exit status
+
+Sections 1–7 are **not fully closed** because the module-count and Messenger ownership decisions need product-owner confirmation, and exact software-version statements need independent verification. Other listed edits are documentation consistency corrections based on explicit source cross-references.
