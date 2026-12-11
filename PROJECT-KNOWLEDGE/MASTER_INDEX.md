@@ -45,5 +45,5 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 - Source filename: Documentation v4.0.docx
 - Internal source version: 4.2
 - Source last-updated date stated in the document: 09 Dec 2026
-- Translation status: Main sections 1–35 and 37 have been organized in English. The page catalog installments now cover TP001–TP466. The source page catalog has been transcribed and translated into the linked files; a final ID-by-ID audit and consistency review remains.
+- Translation status: Main sections 1–35 and 37 have been organized in English. The six linked page-catalog files contain 466 unique page rows covering TP001–TP466 with no missing or duplicate IDs in the row-level audit. This confirms ID coverage, not independent implementation or legal validation.
 - Source: [Original DOCX](../Documentation%20v4.0.docx)
