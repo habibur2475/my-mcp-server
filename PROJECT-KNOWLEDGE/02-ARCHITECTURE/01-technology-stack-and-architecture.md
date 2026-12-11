@@ -86,7 +86,7 @@ PLATFORM KERNEL (NestJS)
         |
 Module Contract: Manifest + Events + Public API
         |
-  Social | Quiz | Forum | Shop | Jobs | Stock Media | Tools
+  Social | Quiz | Forum | Shop | Jobs | Stock Media | Blog | Tools
   (NestJS modules; Go/Python workers only after measured need)
         |
 PORTS (interfaces)
@@ -107,6 +107,10 @@ DATA
   - Cloud SQL for PostgreSQL
   - pgvector / Redis / ClickHouse only after measured need
 ```
+
+### Diagram scope note
+
+The source lists Messenger alongside the product modules in Section 1, but the Section 5 monorepo module list does not define a separate Messenger module, while Sections 6–7 describe messaging/inbox as shared shell/platform capabilities. This document therefore does not invent a separate Messenger bounded context. Its final ownership boundary (Social module vs. shared messaging capability) remains an explicit architecture decision to settle before implementation.
 
 ## 4.1 NestJS module rules
 
