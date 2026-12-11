@@ -28,3 +28,20 @@ Each table uses these 12 columns: Page ID; Page Name; Route / URL; Access Level;
 - No standalone Freelancing page IDs exist in the supplied source. The separate Freelancing file is retained without invented entries.
 
 **Total:** 483 page rows; 0 duplicate IDs; 0 missing IDs.
+
+
+## Access classification and authorization boundary
+
+Access Level is classified from the page-family grouping in source Section 36 (Guest/Public, Authentication, Onboarding, User, Role-gated Creator/Provider, and Staff/Admin), then aligned with the layered authorization model in Section 29.
+
+- Public pages expose only published/public data and still apply privacy/visibility filters.
+- Authentication pages are state-dependent: some are pre-authentication; MFA, recovery and session-management actions require a valid challenge or active session.
+- Onboarding pages require an authenticated principal in the onboarding state. Registration never accepts a client-selected capability role.
+- User and wallet pages require an active principal and ownership/resource-scope checks. Sensitive financial/security actions require the applicable step-up, KYC and approval controls.
+- Creator/provider pages require the named capability plus membership/ownership of the specific store, company, publication, category, asset, campaign or other resource.
+- Staff pages require an explicit staff permission, assigned queue/resource scope, MFA/step-up and audit. “Admin” is not a universal bypass.
+- Rows marked OPEN identify role types not yet defined in the canonical Section 29 model (currently HR/People Operations, Instructor, Advertiser Account Member and Affiliate account). Do not implement those pages until the role/grant model is approved.
+- Required Role / Permission cells identify the access class. Exact action permission IDs must be assigned from the canonical Section 29 permission catalogue before endpoint implementation; a page's visibility is never the API authorization boundary.
+- Shared page-family security requirements are derived from Sections 29, 36.0 and 37.6–37.7. Page-specific data retention, legal and business rules still require owner approval.
+
+Fields such as Page Purpose, Components, State variants and Related Pages remain “Not specified in source” where the DOCX does not define them; they must not be invented as source facts.
