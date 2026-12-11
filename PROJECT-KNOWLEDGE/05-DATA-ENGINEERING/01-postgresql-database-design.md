@@ -180,3 +180,8 @@ Partitioning and sharding are different:
 - Meta TAO: https://engineering.fb.com/2013/06/25/core-infra/tao-the-power-of-the-graph/
 - Discord message storage: https://discord.com/blog/how-discord-stores-trillions-of-messages
 - Stripe idempotent requests: https://docs.stripe.com/api/idempotent_requests
+
+
+## 16.14 Canonical table catalog
+
+The source-aligned table-by-table field catalog is maintained in [`03-canonical-table-catalog.md`](./03-canonical-table-catalog.md). It covers the logical tables and source-stated fields/constraints in Documentation v4.0 Sections 16.5–16.11, plus the webhook and reconciliation records required by Section 37.2. It is not executable DDL. Do not treat a listed table as migration-ready until all Section 37.2 requirements (types, nullability, defaults, constraints, indexes, owner, retention/data class and query pattern) are reviewed and approved.
