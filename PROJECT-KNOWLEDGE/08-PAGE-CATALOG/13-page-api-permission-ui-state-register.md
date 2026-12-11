@@ -6,6 +6,9 @@
 
 ## 1. Purpose and interpretation
 
+For the page-by-page logical API capability derived from each source feature description, see [Page-to-API Capability Map](14-page-api-capability-map.md). The capability map does not define endpoint paths or schemas.
+
+
 This register gives every current Page ID a traceable page-family profile and records what is and is not yet defined. It deliberately does not invent API URLs, HTTP methods, request/response schemas, permission IDs, or implementation/test evidence.
 
 - **Source-defined:** facts explicitly present in the source Page Catalog or source sections.
