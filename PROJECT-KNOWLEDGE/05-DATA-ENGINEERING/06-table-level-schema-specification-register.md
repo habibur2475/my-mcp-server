@@ -76,7 +76,13 @@ Approvals and evidence:
 Status: OPEN | IN REVIEW | APPROVED | BLOCKED | DEFERRED
 ```
 
-## 4. Inventory status by schema
+## 4. Source-content parity audit
+
+A source-to-catalog comparison was performed against Documentation v4.0.docx, Sections 16.5–16.11 and the additional records in Section 37.2. The canonical catalog contains **152 unique table entries**, with no duplicate table names. The source-defined field lists, types, nullability markers, and explicitly stated constraints are carried into the catalog. The three additional Section 37.2 records are `platform.webhook_inbox`, `wallet.reconciliation_runs`, and `wallet.reconciliation_items`.
+
+This closes the **logical source transcription and inventory check** for the current catalog. It does **not** close migration readiness: where the source omits a column detail, default, FK action, complete index, owner, retention/data class, query pattern, or approval, that item remains OPEN. Do not infer these details from the source's examples or from another table.
+
+## 5. Inventory status by schema
 
 The table list below is extracted from the current Canonical Table Catalog. **OPEN** means no claim is made that every required DDL field or approval is present.
 
