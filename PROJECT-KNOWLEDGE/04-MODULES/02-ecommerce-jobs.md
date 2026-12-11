@@ -24,7 +24,12 @@
 
 ## 12. Jobs and Freelance Marketplace
 
-The Jobs module combines job discovery and application workflows with freelance/gig services and milestone-based work. The source page catalog includes separate job-seeker, employer/recruiter, freelancer/client and staff experiences.
+Jobs and Freelancing are **two distinct user-facing modules** in the platform navigation. They may share the Phase 0/1 Jobs bounded context and PostgreSQL `jobs.*` schema; a separate microservice or database schema is not implied.
+
+- **Jobs** owns job discovery, applications, employer/recruiter workflows and hiring pipelines.
+- **Freelancing** owns service/gig discovery, freelancer profiles, client orders, seller service management, contracts, milestones, delivery/revisions and disputes.
+
+The original Documentation v4.0 Page Catalog grouped Gigs under Jobs & Gigs. The standalone Freelancing page family is a user-directed product addition, recorded separately in `08-PAGE-CATALOG/07-freelancing.md`. Original TP293JOB08–TP295JOB10 and TP307JOB22 remain unchanged for source traceability.
 
 ### Main capabilities
 - Company and employer profiles; job listings; search, filters and saved jobs.
