@@ -473,3 +473,30 @@ Created `02-ARCHITECTURE/03-domain-boundaries-and-ownership.md` after checking t
 ### 15.3 Verification and limits
 
 The new domain-boundary file was fetched again from the working branch; its Messenger and Growth ownership sections were present. The Master Index and Documentation Readiness register link to the new proposal. This is a source-reconciliation improvement only: it does not approve a separate runtime, create an implementation, settle provider/legal requirements or authorize migrations. No source-level ambiguity was silently marked CLOSED.
+
+
+## 16. Table-level database specification reconciliation — 2026-12-11
+
+Created `05-DATA-ENGINEERING/06-table-level-schema-specification-register.md` after reviewing the source DOCX Sections 16.3–16.15 and 37.2, and the current PostgreSQL design, canonical table catalog and migration-readiness register.
+
+### 16.1 Inventory and scope
+
+- Parsed the current canonical table catalog and verified **152 unique schema-qualified table rows**: the 149 logical names attributed to Sections 16.5–16.11 plus `platform.webhook_inbox`, `wallet.reconciliation_runs` and `wallet.reconciliation_items` from Section 37.2.
+- The new register tracks all 152 rows individually by schema and records the source-defined owner boundary or an explicit ownership decision requirement.
+- Each table is marked OPEN for migration specification. This does not mean the source catalog has no useful field data; it means the per-table DDL, governance, query, lifecycle and approval evidence is not complete enough to claim migration readiness.
+
+### 16.2 Preserved source rules
+
+The register carries forward the source's UUID/TIMESTAMPTZ and money-type rules, same-schema/same-shard FK boundary, owner-controlled migrations, query-driven indexes/partitioning, expand/backfill/validate/switch/contract sequence, Prisma Migrate-only path, append-only financial/audit history, and no raw credential/card data in PostgreSQL. Missing defaults, relationships, retention periods, index definitions, shard counts and SLO values are not invented.
+
+### 16.3 Open items
+
+- TECH-001 remains OPEN: every table still needs a complete and reviewed migration record.
+- TECH-002 remains PARTIAL: table-name coverage is checked, but exhaustive field/constraint parity against the source has not been completed.
+- DEC-006 remains OPEN: Growth ownership still requires Product + Finance + Engineering approval.
+- Wallet money movement and Ads remain subject to their existing Finance/legal/provider/privacy/product gates.
+- No DDL, database migration, production approval or implementation was created.
+
+### 16.4 Cross-document updates
+
+The Master Index now links the new register. The Documentation Readiness register now distinguishes the completed table-level tracking document from the still-open DDL and semantic-parity work. Re-fetch verification and branch comparison are required before this audit item is considered structurally verified.
