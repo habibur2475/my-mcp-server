@@ -25,6 +25,7 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 - [08–10. Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md)
 - [11–12. E-Commerce and Jobs](04-MODULES/02-ecommerce-jobs.md)
 - [13–15. Stock Media, Tools and Blog](04-MODULES/03-stock-media-tools-blog.md)
+- [Trust & Safety, Moderation and Appeals Specification](04-MODULES/05-trust-safety-moderation-and-appeals.md)
 - [37.10–37.11. Organization, HRMS and LMS Conditional Workflows](04-MODULES/04-organization-hrms-lms-conditional-workflows.md)
 
 ## 05 — Data and Engineering
