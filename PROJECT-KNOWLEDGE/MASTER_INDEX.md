@@ -34,10 +34,12 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 
 ## 08 — Page Catalog
 - [36. Page Catalog — Structure, Access Rules and Selected Entries](08-PAGE-CATALOG/README.md)
+- [36.1–36.7. Core, Social and Quiz Catalog (Part 1)](08-PAGE-CATALOG/01-core-social-quiz.md)
+- [36.7–36.15. Quiz, Forum, Tools, Ads, Affiliate and Support (Part 2)](08-PAGE-CATALOG/02-quiz-forum-tools-ads-affiliate.md)
 
 ## Document control
 - Source filename: Documentation v4.0.docx
 - Internal source version: 4.2
 - Source last-updated date stated in the document: 09 Dec 2026
-- Translation status: Main sections 1–35 and 37 organized in English; complete row-by-row translation of page catalog TP001–TP466 remains in progress.
+- Translation status: Main sections 1–35 and 37 have been organized in English. The page catalog is partially translated in the linked installments; TP001–TP005, TP091–TP094, TP190–TP377 and TP430–TP466, plus any omitted rows, still require source verification and translation.
 - Source: [Original DOCX](../Documentation%20v4.0.docx)
