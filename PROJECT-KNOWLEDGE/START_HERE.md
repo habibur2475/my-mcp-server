@@ -8,6 +8,23 @@ This folder contains the English, topic-organized edition of the source document
 
 The documentation has a substantial English baseline and a recorded structural audit. It is **not yet fully implementation-ready**. Read the [Documentation Completion and Implementation Readiness](DOCUMENTATION-READINESS.md) overview and the [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md) before treating any requirement as approved. Open decisions, external evidence gates and implementation evidence are explicitly tracked.
 
+## Current detailed specifications
+
+The following cross-cutting specifications have been added and are linked from the [Master Index](MASTER_INDEX.md):
+
+- [Domain Boundaries and Data Ownership](02-ARCHITECTURE/03-domain-boundaries-and-ownership.md)
+- [Database Table-Level Specification Register](05-DATA-ENGINEERING/06-table-level-schema-specification-register.md)
+- [API, Event and Webhook Contracts](05-DATA-ENGINEERING/05-api-event-webhook-contract-register.md)
+- [Wallet, Finance and Revenue Controls](05-DATA-ENGINEERING/07-wallet-finance-and-revenue-controls.md)
+- [Authorization and Access Control](06-PLATFORM-SYSTEMS/06-authorization-access-control-specification.md)
+- [Launch Compliance and Privacy Evidence](06-PLATFORM-SYSTEMS/07-launch-compliance-and-privacy-evidence-register.md)
+- [Organization, HRMS and LMS Conditional Workflows](04-MODULES/04-organization-hrms-lms-conditional-workflows.md)
+- [Trust & Safety, Moderation and Appeals](04-MODULES/05-trust-safety-moderation-and-appeals.md)
+- [UI State and Acceptance Tests](07-IMPLEMENTATION/02-ui-state-and-acceptance-test-specification.md)
+- [Production Operations, DR and Capacity](07-IMPLEMENTATION/03-production-operations-dr-and-capacity-specification.md)
+
+These documents define requirements and evidence gates. They do not claim implementation, test execution, legal/provider approval or production readiness.
+
 ## How to use this documentation
 
 1. Start with [Project Overview](01-FOUNDATION/01-project-overview.md).
