@@ -44,11 +44,11 @@ These are not to be resolved by silently inventing requirements.
 | ID | Decision | Affected documentation / capability | Required closure evidence |
 |---|---|---|---|
 | DEC-001 | Confirm whether the product has eight or nine core modules; the source says eight but lists nine names | Sections 1, 4, Master Index | Product-owner decision and corrected canonical module list |
-| DEC-002 | Decide whether Messenger is a Social subdomain or a shared platform capability | Sections 1, 4–5, 8, platform core | Context ownership, data ownership and dependency decision |
+| DEC-002 | Confirm the source-aligned proposal that Messenger is a Social capability with Social-owned conversations/messages, while notification/media/search remain shared platform capabilities | Sections 1, 4–5, 8, 16.4/16.6/37.2 | Product + Social owner approval; see [Domain Boundaries and Data Ownership](02-ARCHITECTURE/03-domain-boundaries-and-ownership.md) |
 | DEC-003 | Resolve the two source route collisions: `/g/[slug]` and `/p/[id]` | Section 36 and traceability register | Product/UX-approved canonical route behavior; preserve source Page IDs |
 | DEC-004 | Confirm Jobs legacy redirect/alias policy | Jobs Page Catalog | Product/SEO decision and redirect acceptance rules |
 | DEC-005 | Define HR/People Operations, Instructor/Course Owner, Advertiser Account Member and Affiliate grant paths | Sections 29, 36, 37.7 | Scoped capability/membership definitions, grantor, eligibility, expiry, revocation and permissions |
-| DEC-006 | Assign ownership for `growth.*` tables | Sections 16 and 37.2 | Named owning module/team and migration authority |
+| DEC-006 | Confirm proposed Growth capability ownership for `growth.*` tables; Section 37.2 omits Growth from its owner list | Sections 16 and 37.2 | Product + Finance + Engineering approval of schema owner, settlement boundary and migration authority; see [Domain Boundaries and Data Ownership](02-ARCHITECTURE/03-domain-boundaries-and-ownership.md) |
 | DEC-007 | Select API contract authoring and generation source of truth | Sections 18, 37.3 | Approved Zod/OpenAPI/JSON Schema pipeline and drift-test rule |
 | DEC-008 | Select authorization library, if one is needed | Sections 29 and 37.7 | ADR and proof of concept; the Phase 0/1 boundary remains the in-process NestJS Authorization Module |
 | DEC-009 | Finalize brand name, logo, typography and icon library | Section 31 | Approved brand decision record and design tokens |
