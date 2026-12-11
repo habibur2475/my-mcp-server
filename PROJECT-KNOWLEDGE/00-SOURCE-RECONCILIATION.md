@@ -148,3 +148,38 @@ The three edited Markdown files were fetched again from `docs/reconcile-v4.2` af
 ### 8.4 Exit status
 
 Sections 1–7 are **not fully closed** because the module-count and Messenger ownership decisions need product-owner confirmation, and exact software-version statements need independent verification. Other listed edits are documentation consistency corrections based on explicit source cross-references.
+
+
+## 9. Detailed audit — Sections 8–15
+
+**Audit scope:** Source DOCX pages 12–20, Sections 8–15; compared with the three GitHub module specification files. This review checks the documented feature scope and phase constraints; it does not validate implementation or legal permissibility.
+
+| Section | GitHub location | Status | Findings / disposition |
+|---|---|---|---|
+| 8. Social | `04-MODULES/01-social-quiz-forum.md` | MATCHED — document scope | Core/advanced features, Messenger capabilities, groups/pages/events, later live/call/E2EE, creator tools and safety conditions are represented. Messenger's ownership boundary remains OPEN as recorded under Section 4/5. |
+| 9. Quiz | `04-MODULES/01-social-quiz-forum.md` | PARTIAL — policy decision open | Core and advanced quiz features are represented. The source includes “Prize/Entry Fee Quiz (Wallet)”; its legal, consumer-protection, age/market and non-gambling product model is not established by the documentation. Do not implement paid-entry/prize mechanics until a documented legal/product approval confirms the exact model and eligibility. |
+| 10. Forum | `04-MODULES/01-social-quiz-forum.md` | MATCHED — document scope | Categories, threads/replies, moderation, reputation, private communities, bounties and SEO features are represented. Permission details are to be centralized under Section 29 rather than duplicated here. |
+| 11. E-Commerce | `04-MODULES/02-ecommerce-jobs.md` | PARTIAL → feature coverage expanded | The previous GitHub summary omitted source capabilities including shipping/courier integration candidates, delivery/tax calculation, flash sales, bundles, pre-orders, loyalty/referrals, recommendations, verified reviews, seller analytics, fraud detection, multi-currency/tax, live commerce and social sharing. These are now recorded as advanced capabilities/options, not selected vendors or Phase 0 commitments. |
+| 12. Jobs | `04-MODULES/02-ecommerce-jobs.md` | PARTIAL → feature coverage expanded | The previous summary omitted the application pipeline, calendar/video interview scheduling, job alerts, company reviews, salary insights, resume builder, employer branding, sponsored jobs, ATS export, fake-job detection and verified-company badge. These are now represented. AI matching remains later/opt-in and subject to privacy/consent, bias review, user correction, measurable benefit and ADR. |
+| 13. Stock Media | `04-MODULES/03-stock-media-tools-blog.md` | PARTIAL → phase gates clarified | Asset types, marketplace, licensing, upload, secure delivery, contributor, legal/trust and growth capabilities are represented. Visual search (pgvector/OpenSearch), Python AI tagging and AI Generation Studio are now explicitly later/conditional; they are not Phase 0/1 dependencies. |
+| 14. Tools | `04-MODULES/03-stock-media-tools-blog.md` | MATCHED — document scope | Plugin architecture, client-side preference, categories and common tool features are represented. Each tool still needs a separate safety/privacy and data-processing review before implementation where it handles sensitive inputs or external services. |
+| 15. Blog | `04-MODULES/03-stock-media-tools-blog.md` | MATCHED — document scope, pending cross-system validation | Roles, editor/publishing, publications, newsletter/paywall, revenue models, reader-allocated membership pool, earnings integrity, partner program, moderation, discovery, integrations, API/events/permissions are represented. Finance, wallet, ads, privacy and role rules must still be reconciled with their canonical sections. |
+
+### 9.1 Open decisions / constraints
+
+1. **Paid-entry/prize quiz:** The source mentions it but does not define a legally approved, market-specific, non-gambling model. Keep the capability blocked from implementation until the product owner and qualified counsel approve a precise model. Do not assume that labeling a quiz “skill-based” makes every paid-entry prize model lawful.
+2. **Advanced ML/AI:** The source contains optional AI/ML features across Social, Quiz, Jobs, Stock Media and Blog, while Phase 0/1 prohibits Python/ML infrastructure. Treat these as later, separately approved capabilities; do not scaffold a Python service in MVP.
+3. **Provider examples:** Shipping aggregators and payment rails are candidates/examples only. No provider is selected until launch-market, merchant eligibility, payout, fees, settlement, refund and compliance checks are complete.
+4. **Financial integrity:** Quiz prizes, job escrow, seller payout, contributor royalties, blog earnings and ads revenue must use the canonical wallet/ledger and approved financial workflows. A module-level “earning” or “points” field must not become an independent financial authority.
+5. **Page/API/permission coverage:** The module feature summaries do not replace Page Catalog rows, API contracts, event schemas, authorization tests or acceptance gates. These are audited in later workstreams.
+
+### 9.2 GitHub edits completed in this workstream
+
+- Restored omitted advanced E-Commerce feature coverage while clearly marking integrations as candidates/options.
+- Restored omitted Jobs pipeline, interview, candidate/employer and trust features.
+- Added explicit phase/ADR/privacy gates for Stock Media visual search, AI tagging and AI Generation Studio.
+- No payment processor, shipping provider, AI provider or new runtime was selected.
+
+### 9.3 Verification and exit status
+
+The edited module files must be fetched again from `docs/reconcile-v4.2` and checked for the expected content before this workstream is closed. Sections 8–15 are **not fully closed** until the paid-entry quiz policy decision and cross-system finance/security/role checks are resolved.
