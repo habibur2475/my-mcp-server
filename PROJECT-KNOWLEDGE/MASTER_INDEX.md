@@ -15,6 +15,7 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 ## 02 — Architecture
 - [03–04. Technology Stack and High-Level Architecture](02-ARCHITECTURE/01-technology-stack-and-architecture.md)
 - [05. Monorepo Structure](02-ARCHITECTURE/02-monorepo-structure.md)
+- [Domain Boundaries and Data Ownership](02-ARCHITECTURE/03-domain-boundaries-and-ownership.md)
 
 ## 03 — Platform Experience
 - [06. UI Shell](03-PLATFORM-EXPERIENCE/01-ui-shell.md)
