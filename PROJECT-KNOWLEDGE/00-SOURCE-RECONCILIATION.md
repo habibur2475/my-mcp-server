@@ -699,3 +699,24 @@ Policy reason-code taxonomy, appeal windows, queue priority, staffing, child-saf
 ### 24.3 Cross-document updates
 
 The Master Index links the new Trust & Safety specification. The Documentation Readiness operations section references it while retaining policy/legal/implementation evidence as OPEN.
+
+
+## 25. Source-copy completion and structural parity audit — 2026-12-11
+
+A further comparison was performed using the uploaded Documentation v4.0.docx and the current documentation branch.
+
+### 25.1 Verified source-derived content
+
+- Canonical database catalog: **152 unique table entries**, no duplicate table names. Source-defined field lists and explicit constraints are transcribed; the three Section 37.2 supporting records are included.
+- Page catalog traceability: **483 unique Page IDs** in the Page/API/Permission/UI-State register.
+- Page-to-API capability map: **483 unique Page IDs**; its ID set exactly matches the traceability register (no missing or extra IDs).
+- Source route conflicts remain recorded rather than silently renamed.
+- The five source endpoint examples and five source event examples remain the only explicitly enumerated core examples in Section 37.3; the page capability map is not promoted to an invented endpoint inventory.
+
+### 25.2 What copying the source can and cannot close
+
+Copying source material closes transcription only where the source actually defines the information. The source does not provide a complete executable DDL specification for all tables, a full HTTP operation inventory with request/response schemas for every page, an approved action-level permission catalogue, final owner-approved page-state assignments, or executed test evidence. Those are not missing paragraphs that can safely be filled by copying; they require owner decisions, technical specification or implementation evidence.
+
+### 25.3 Current truthful conclusion
+
+The source-defined catalog and page-ID structures have been transcribed and structurally checked. The documentation set is organized and substantially complete as a source translation, but it is **not** a fully approved A–Z implementation specification. Open decisions and evidence gates remain explicit. No application code, executable database migration, provider integration, legal approval, production deployment or test execution is claimed.
