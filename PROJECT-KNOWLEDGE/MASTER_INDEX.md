@@ -59,6 +59,7 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 
 ## 08 — Implementation
 - [37. Implementation Specification & Acceptance Gates](07-IMPLEMENTATION/01-implementation-specification-acceptance-gates.md)
+- [36–37.12. UI State and Acceptance-Test Specification](07-IMPLEMENTATION/02-ui-state-and-acceptance-test-specification.md)
 - [37.2. Schema Migration Readiness Register](05-DATA-ENGINEERING/04-schema-migration-readiness.md)
 - [37.3. API, Event and Webhook Contract Readiness Register](05-DATA-ENGINEERING/05-api-event-webhook-contract-register.md)
 
