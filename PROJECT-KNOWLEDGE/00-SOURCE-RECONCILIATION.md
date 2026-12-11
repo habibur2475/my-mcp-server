@@ -583,3 +583,27 @@ The family matrix is a baseline, not proof that every Page ID has been assigned 
 ### 19.3 Cross-document updates
 
 The Master Index links the new specification. TECH-006 and TECH-007 in Documentation Readiness now identify the documented family-level baseline and remaining page-by-page/test evidence. No implementation or test execution is claimed.
+
+
+## 20. Wallet, Finance and revenue-control specification — 2026-12-11
+
+Created `05-DATA-ENGINEERING/07-wallet-finance-and-revenue-controls.md` from source Sections 15, 27–28, 32, 37.8–37.9 and 37.21.
+
+### 20.1 Added
+
+- Monetary value-type separation: Cash, Credits, Pending/Clearing, Escrow and XP/Points.
+- Double-entry ledger invariants, atomic posting transaction and Wallet-only posting authority.
+- Minor-unit money, basis-point fee and NUMERIC FX representation.
+- Refund, chargeback/dispute, payout and reconciliation lifecycles.
+- Deterministic revenue attribution/period close, immutable source references, rule versioning and adjustment/appeal controls.
+- Billing, entitlement, promotional credit and reward-budget controls.
+- Anti-abuse/fraud review and no silent/automatic clawback.
+- Finance test suite, financial metric definitions and market/provider/legal release gates.
+
+### 20.2 Open items preserved
+
+Allocation weights, attribution windows, hold/release durations, fee/tax values, payout thresholds/cadence, provider/rail/currency, accounting policy, reconciliation SLA and metric formulas remain OPEN. Real-money movement remains BLOCKED pending Finance, qualified Legal/Compliance, provider, KYC/AML/tax, privacy/security and operational evidence. No legal approval or provider eligibility is claimed.
+
+### 20.3 Cross-document updates
+
+The Master Index links the new Finance control specification. GATE-002 and GATE-003 in Documentation Readiness now distinguish documented controls from policy and launch approval. This is documentation only; no ledger implementation, DDL or money movement is created.
