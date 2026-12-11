@@ -45,3 +45,10 @@ Access Level is classified from the page-family grouping in source Section 36 (G
 - Shared page-family security requirements are derived from Sections 29, 36.0 and 37.6–37.7. Page-specific data retention, legal and business rules still require owner approval.
 
 Fields such as Page Purpose, Components, State variants and Related Pages remain “Not specified in source” where the DOCX does not define them; they must not be invented as source facts.
+
+
+## Page/API/Permission/UI-State Traceability
+
+A central working register maps all current 483 Page IDs to a derived page-family acceptance profile and records API contract, action permission, UI-state and test evidence gaps. It distinguishes source-defined facts from derived classifications and OPEN decisions. It does not invent endpoints, permission IDs or implementation evidence.
+
+- [Page-to-API, Permission & UI-State Traceability Register](13-page-api-permission-ui-state-register.md)
