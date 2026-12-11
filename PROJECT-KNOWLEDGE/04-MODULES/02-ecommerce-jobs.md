@@ -12,7 +12,13 @@
 ### Advanced capabilities
 - Multi-vendor marketplace: seller onboarding (KYC), store page, product/inventory management, bulk upload, commission rules and payout schedule.
 - Order state machine: Pending → Paid → Processing → Shipped → Delivered → Completed, with Cancelled/Returned/Refunded branches. Every transition has an event and audit record.
-- Inventory reservation: conditional atomic stock reservation in the checkout transaction, with idempotency and oversell protection.
+- Inventory reservation: conditional atomic stock reservation in the checkout transaction, with an expiry/state record, safe release/expiry retries, idempotency and oversell protection. A Redis lock is not the source of truth.
+- Escrow payment (release to the seller after delivery confirmation) and a dispute center.
+- Shipping aggregator integration candidates (Shippo, EasyPost or ShipEngine) plus a regional courier adapter; delivery-fee and duties/tax calculators. These are options, not selected providers.
+- Flash sales, bundles, pre-orders, subscriptions, loyalty points and referrals.
+- Personalized recommendations, recently viewed products and price-drop alerts.
+- Verified-buyer reviews and fake-review detection; seller analytics, admin fraud detection, multi-currency/tax support and Product structured data for SEO.
+- Live commerce and social sharing as later integrations with Social.
 - Multi-store checkout creates per-store orders; do not assume a single cross-vendor settlement transaction.
 - Payment provider integration remains behind PaymentPort. Provider selection depends on launch-country eligibility, merchant entity, payout coverage, fees and local compliance.
 
@@ -23,10 +29,13 @@ The Jobs module combines job discovery and application workflows with freelance/
 ### Main capabilities
 - Company and employer profiles; job listings; search, filters and saved jobs.
 - Candidate profiles, resumes, skills, applications and application status tracking.
-- Interview scheduling and communication.
+- Application pipeline: Applied → Screening → Interview → Offer → Hired/Rejected.
+- Interview scheduling (calendar sync/video link) and in-app communication.
 - Freelance gigs/services, client orders/contracts and milestone-based delivery.
 - Escrow-backed payment flow, delivery review, revisions, completion and dispute handling.
-- Employer plans, job-post credits, featured/boosted listings and recruiter/ATS seats.
+- Job alerts, company reviews, salary insights and resume builder (templates/PDF).
+- Employer branding, sponsored/featured jobs, subscription plans and ATS export.
+- Fake-job/scam detection and verified-company badges.
 - Platform fees and payout rules are configurable through the Fee Engine; percentages in the source are starting assumptions, not fixed rates.
 - KYC/KYB, tax and payout availability depend on the verified launch market and provider coverage.
 
