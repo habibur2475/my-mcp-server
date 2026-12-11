@@ -286,7 +286,7 @@ The 13 catalog files were fetched from `docs/reconcile-v4.2` and checked program
 | Rows with Required Role / Permission still marked “Not specified in source” | 0 |
 | Standalone Freelancing rows | 0 |
 
-The source has no separate Freelancing Page IDs; the empty file is retained rather than inventing pages. Freelance/gig workflows remain represented in the Jobs catalog/source.
+The source has no separate Freelancing Page IDs. The temporary standalone file introduced during reconciliation has been removed; gig workflows remain represented in the Jobs catalog/source.
 
 ### 12.2 Access classification added
 
