@@ -42,7 +42,7 @@ Grouping multiple numbered sections in one Markdown file is not inherently incor
 - The main product modules are represented in the module documentation.
 - Section 16 has a dedicated PostgreSQL design document.
 - Section 37 has a dedicated implementation and acceptance-gates document with subsections 37.0–37.21.
-- Section 36 has a Page Catalog split into 13 Markdown files, with 483 entries recorded in its README.
+- Section 36 has a Page Catalog split into 12 Markdown files, with 483 entries recorded in its README.
 - The repository records the source filename/internal-version discrepancy.
 
 ### 3.2 Confirmed issues requiring correction or explicit decision
@@ -55,7 +55,7 @@ Grouping multiple numbered sections in one Markdown file is not inherently incor
 | AUD-004 | Roles & Permissions | Current Section 29 summary captures layered roles and core principles, but the full permission catalogue, role-grant workflows, conflict rules and module-level access matrix need cross-checking against the source and Section 37.7. | Build one canonical authorization model and reference it from Page Catalog and module specifications. |
 | AUD-005 | Technology consistency | Earlier discussion proposed additional technologies (for example, a separate OPA-based design) that are not automatically approved by the source. | Retain source-selected defaults unless an ADR proves a change is needed. |
 | AUD-006 | Documentation navigation | The 37 source sections are grouped into fewer topic files. | Keep grouping only where it improves maintainability; preserve explicit numbered headings and a complete index. |
-| AUD-007 | Page Catalog | Section 36 includes guest/public, account, module, staff, affiliate/support and admin page groups. | Verify every source Page ID, route, section assignment and any Section 37 additions against all 13 catalog files. |
+| AUD-007 | Page Catalog | Section 36 includes guest/public, account, module, staff, affiliate/support and admin page groups. | Verify every source Page ID, route, section assignment and any Section 37 additions against all 12 category files. |
 
 ## 4. Authorization baseline to preserve during redesign
 
@@ -270,11 +270,11 @@ The role/navigation/branding/ads file, Section 37 implementation file and roadma
 
 ## 12. Detailed audit — Section 36 Page Catalog
 
-**Audit scope:** Source DOCX Section 36.0–36.16 and the 13 GitHub Page Catalog Markdown files, including Section 37.4 page additions TP467–TP483.
+**Audit scope:** Source DOCX Section 36.0–36.16 and the 12 GitHub Page Catalog category files, including Section 37.4 page additions TP467–TP483.
 
 ### 12.1 Page-row integrity
 
-The 13 catalog files were fetched from `docs/reconcile-v4.2` and checked programmatically:
+The 12 category files were fetched from `docs/reconcile-v4.2` and checked programmatically:
 
 | Check | Result |
 |---|---:|
@@ -324,7 +324,7 @@ The remaining required work is to build one canonical permission catalogue from 
 
 ### 12.5 Verification and exit status
 
-All 13 Page Catalog files were fetched again after updates. The audit confirmed 483 rows, 483 unique IDs, no malformed rows, no duplicate IDs, and no remaining “Not specified in source” values in the Access Level or Required Role / Permission columns. This verifies row structure and classification consistency, not that all final permission codes, route handlers or UI implementations exist.
+All 12 Page Catalog category files were fetched again after updates. The audit confirmed 483 rows, 483 unique IDs, no malformed rows, no duplicate IDs, and no remaining “Not specified in source” values in the Access Level or Required Role / Permission columns. This verifies row structure and classification consistency, not that all final permission codes, route handlers or UI implementations exist.
 
 Section 36 is **PARTIAL** until the canonical permission catalogue is complete, the OPEN role definitions are approved, and every protected API operation is mapped and tested.
 
