@@ -23,7 +23,7 @@ Each table uses these 12 columns: Page ID; Page Name; Route / URL; Access Level;
 
 - Existing source rows TP001–TP466 are preserved from the original Page Catalog tables.
 - Section 37.4 additions TP467–TP483 are included in their respective categories.
-- Fields absent from the source are marked `Not specified in source`; no inferred page requirements are presented as original source facts. Section 36.0 and 37.4 do define common and page-family UI states, but the complete per-Page-ID state mapping is still pending.
+- Fields absent from the source are marked `Not specified in source`; no inferred page requirements are presented as original source facts. Section 36.0 and 37.4 common/page-family state profiles are now mapped to every Page ID in the traceability register as derived acceptance classifications. Exact state transitions, page-specific API error mapping and executed E2E/visual/accessibility evidence remain OPEN.
 - The source groups Gigs under Jobs & Gigs. Buyer is the customer side of a gig order; Freelancer is the service-provider capability within Jobs. Neither is a separate top-level module.
 - Original Jobs gig IDs remain unchanged for source traceability.
 
