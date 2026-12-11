@@ -510,3 +510,28 @@ The Master Index now links the new register. The Documentation Readiness registe
 - Verified the register retains the unresolved Growth owner decision and includes the complete per-table review template.
 - Latest branch comparison against `main`: **122 commits ahead, 0 behind**. No merge or pull request was created. (The comparison response returned 34 changed files.)
 - This confirms saved documentation and structural checks only. It does not confirm exhaustive field parity, approved DDL, executed migrations, or implementation readiness.
+
+
+## 17. API, event and webhook contract specification expansion — 2026-12-11
+
+Expanded `05-DATA-ENGINEERING/05-api-event-webhook-contract-register.md` against the source DOCX Sections 18, 19 and 37.3.
+
+### 17.1 Added contract material
+
+- Operation-level specification requirements and lifecycle controls.
+- Completion matrix for all five source endpoint examples.
+- Stable error-code governance and status-family behavior.
+- Event specification requirements and source example payload prompts for the five source event examples.
+- Delivery/failure-state matrix covering outbox atomicity, duplicate delivery, transient failure, poison events, out-of-order callbacks and schema evolution.
+- Generic incoming provider webhook sequence and provider-specific approval checklist.
+- Realtime WebSocket/SSE, cache isolation and transport boundaries.
+- Contract test matrix for schema, authn/authz, state, idempotency, pagination, resilience, events, webhooks, privacy and observability.
+- Explicit closure status distinguishing documented rules from unapproved schemas and unimplemented runtime behavior.
+
+### 17.2 Source limits preserved
+
+The source contains five endpoint examples and five event examples, not a complete route/event inventory. The 483 Page IDs and capability map are not treated as concrete API routes. No endpoint names, permission IDs, provider algorithms, retry counts, payload schemas, cache durations or SLO values have been fabricated. The sample event data fields are explicitly marked as prompts, not approved schemas.
+
+### 17.3 Readiness and verification
+
+TECH-003, TECH-004 and TECH-005 were updated to reflect partial documentation and remaining owner/implementation evidence. The existing Master Index already links the API/Event/Webhook Contract Register. This documentation update does not create OpenAPI files, generated clients, runtime handlers, event consumers, provider adapters or test execution evidence.
