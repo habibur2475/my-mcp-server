@@ -44,12 +44,11 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 - [04. Blog](08-PAGE-CATALOG/04-blog.md)
 - [05. Shop](08-PAGE-CATALOG/05-shop.md)
 - [06. Jobs](08-PAGE-CATALOG/06-jobs.md)
-- [07. Freelancing](08-PAGE-CATALOG/07-freelancing.md)
-- [08. Stock Media](08-PAGE-CATALOG/08-stock-media.md)
-- [09. Tools](08-PAGE-CATALOG/09-tools.md)
-- [10. Ads](08-PAGE-CATALOG/10-ads.md)
-- [11. Affiliate](08-PAGE-CATALOG/11-affiliate.md)
-- [12. Platform Admin](08-PAGE-CATALOG/12-platform-admin.md)
+- [07. Stock Media](08-PAGE-CATALOG/08-stock-media.md)
+- [08. Tools](08-PAGE-CATALOG/09-tools.md)
+- [09. Ads](08-PAGE-CATALOG/10-ads.md)
+- [10. Affiliate](08-PAGE-CATALOG/11-affiliate.md)
+- [11. Platform Admin](08-PAGE-CATALOG/12-platform-admin.md)
 
 ## 08 — Implementation
 - [37. Implementation Specification & Acceptance Gates](07-IMPLEMENTATION/01-implementation-specification-acceptance-gates.md)
@@ -58,5 +57,5 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 - Source filename: Documentation v4.0.docx
 - Internal source version: 4.2
 - Source last-updated date stated in the document: 09 Dec 2026
-- Translation status: Main sections 1–35 and 37 have been organized in English. The 13 linked page-catalog files contain 483 page rows; the row-level audit must be consulted for the exact coverage status. This does not imply independent implementation, legal, or security validation.
+- Translation status: Main sections 1–35 and 37 have been organized in English. The 12 linked page-catalog files contain 483 page rows; the row-level audit must be consulted for the exact coverage status. This does not imply independent implementation, legal, or security validation.
 - Source: [Original DOCX](../Documentation%20v4.0.docx)
