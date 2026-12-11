@@ -4,4 +4,4 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 
 
-**Page count:** 0. Only source-supported details are populated. `Not specified in source` means the source does not define that field; no requirement is inferred.
+**Page count:** 0. Fields marked `Not specified in source` are not defined in the supplied source; no assumptions have been added.
