@@ -6,7 +6,7 @@ This folder contains the English, topic-organized edition of the source document
 
 ## Current audit status
 
-The source-to-GitHub reconciliation is in progress. Read the [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md) before relying on the documentation as a final implementation specification. Sections and page tables are being checked for completeness, consistency, access-control accuracy, and acceptance criteria.
+The documentation has a substantial English baseline and a recorded structural audit. It is **not yet fully implementation-ready**. Read the [Documentation Completion and Implementation Readiness](DOCUMENTATION-READINESS.md) overview and the [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md) before treating any requirement as approved. Open decisions, external evidence gates and implementation evidence are explicitly tracked.
 
 ## How to use this documentation
 
@@ -14,6 +14,7 @@ The source-to-GitHub reconciliation is in progress. Read the [Source Reconciliat
 2. Review [Design Principles](01-FOUNDATION/02-design-principles.md).
 3. Read the [Technology Stack and Architecture](02-ARCHITECTURE/01-technology-stack-and-architecture.md).
 4. Use the [Master Index](MASTER_INDEX.md) to navigate the documentation.
+5. Use [Documentation Readiness](DOCUMENTATION-READINESS.md) to see what is complete, what remains open, and what must be approved before implementation.
 
 ## Translation and fidelity policy
 
