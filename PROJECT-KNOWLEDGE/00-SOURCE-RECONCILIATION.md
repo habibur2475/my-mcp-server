@@ -431,3 +431,23 @@ A structural scan of all 483 Page Catalog rows found two genuine duplicate URL g
 - Two genuine Page Catalog route collisions remain OPEN: `/g/[slug]` and `/p/[id]`. Jobs legacy redirect/alias policy also remains OPEN.
 - Branch comparison: `docs/reconcile-v4.2` is 108 commits ahead of `main`, 0 behind; 32 files differ (freshly verified on 2026-12-11). No merge or pull request has been created.
 - This is documentation and structural verification only. It does not claim that APIs, UI, automated tests, migrations, security controls or production operations have been implemented or executed.
+
+
+## 14. Consolidated documentation-readiness register — 2026-12-11
+
+Created `DOCUMENTATION-READINESS.md` as the consolidated A–Z closure register. It separates documented requirements, structural verification, owner decisions, external evidence, implementation evidence and blocked capabilities. It consolidates the open product/architecture decisions, database/API/authorization/UI traceability work, legal/financial/provider gates and production operations evidence already identified in Sections 1–13.
+
+The register does not invent approvals or silently close unresolved source ambiguities. It defines the order and evidence required to close each area and states the current conclusion: the documentation baseline is substantial and structurally checked, but the complete ecosystem is not yet implementation-ready. Phase-specific work may proceed only where its requirements and gates are closed; paid-entry/prize mechanics, real-money movement, paid/personalized ads and other gated capabilities remain blocked pending qualified review and explicit approval.
+
+### 14.1 Current documentation status
+
+- Source sections 1–37 have corresponding documentation locations.
+- The Page Catalog has 483 unique Page IDs across 12 category files; the traceability and capability registers each cover the same 483 IDs.
+- The logical table catalog contains 149 source table names plus three Section 37.2 supporting records; migration-ready DDL and exhaustive semantic parity remain open.
+- The permission catalogue retains five source-defined examples; it is not a complete approved action-level catalogue.
+- Source ambiguities and unresolved route collisions remain visible; no routes or module boundaries were silently renamed.
+- Documentation status is not implementation, test, legal, security or production evidence.
+
+### 14.2 Verification required after this update
+
+Re-fetch `START_HERE.md`, `MASTER_INDEX.md`, `DOCUMENTATION-READINESS.md` and this report from the working branch. Verify all new relative links, preserve the existing page/table counts, and confirm that no source-level OPEN item was accidentally represented as approved. The documentation branch remains separate from `main`.
