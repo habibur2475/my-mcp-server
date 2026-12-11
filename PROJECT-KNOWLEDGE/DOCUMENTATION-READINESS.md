@@ -58,8 +58,8 @@ These are not to be resolved by silently inventing requirements.
 
 | ID | Work item | Required output before the affected implementation is considered ready |
 |---|---|---|
-| TECH-001 | Database migration specification | Per-table field/type/nullability/default/PK/FK/UNIQUE/CHECK/index/partition/retention/query-pattern definitions; reviewed migration SQL; migration and rollback evidence |
-| TECH-002 | Database semantic parity | Table-by-table and field-by-field comparison with source; documented disposition for every source ambiguity |
+| TECH-001 | Database migration specification | **DOCUMENTED PARTIALLY:** a 152-table table-level specification register now defines the required record and tracks each table as OPEN. Complete every per-table DDL record, obtain reviews, and attach migration/rollback evidence; see [Table-Level Schema Specification Register](05-DATA-ENGINEERING/06-table-level-schema-specification-register.md) |
+| TECH-002 | Database semantic parity | **PARTIAL:** 152 logical table names are represented; field/constraint parity is not exhaustively verified. Complete table-by-table comparison with Sections 16.5–16.11 and document every discrepancy; see [Canonical Table Catalog](05-DATA-ENGINEERING/03-canonical-table-catalog.md) and [Table-Level Schema Specification Register](05-DATA-ENGINEERING/06-table-level-schema-specification-register.md) |
 | TECH-003 | API inventory | Complete operation inventory with method, path, request/response schemas, error behavior, pagination, idempotency and versioning |
 | TECH-004 | API authorization mapping | Each protected operation mapped to exact permission, resource scope, ownership, entitlement/policy checks, audit event and tests |
 | TECH-005 | Event and webhook contracts | Event inventory, versioning, producer/consumer ownership, idempotency, outbox/inbox, signature verification, replay protection and retry/dead-letter policy |
