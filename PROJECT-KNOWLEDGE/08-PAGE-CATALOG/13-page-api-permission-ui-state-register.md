@@ -612,4 +612,6 @@ A structural scan of all 483 Page Catalog rows found **two actual duplicate rout
 
 The following Route-column values are descriptive embedded surfaces, not navigable URL paths; they should be interpreted as component/modal placement, not as literal routes: `Modal`, `Within a thread`, `Within Article`, `Within Editor` and `Within Product Detail`. The sitemap/robots and Jobs category/location rows each contain multiple intended paths in one cell; retain both paths when normalizing the table representation.
 
+The Jobs routes `/gigs` and `/talent/[username]` are source-defined current routes. Whether legacy aliases, redirects, canonical URL changes or backwards-compatibility handling are required is not specified; keep this as an OPEN routing decision and do not silently rename these routes.
+
 **Route scan result:** 483 rows; 478 distinct raw Route-cell values; 2 genuine URL collision groups; 5 repeated descriptive-surface rows (not URL collisions); 10 rows need route-cell formatting/interpretation review. No route has been renamed in this register. The two genuine collisions remain OPEN and block route-level acceptance until resolved.
