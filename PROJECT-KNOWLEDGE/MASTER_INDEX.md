@@ -23,12 +23,14 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 
 ## 05 — Data and Engineering
 - [16. PostgreSQL Database Design](05-DATA-ENGINEERING/01-postgresql-database-design.md)
+- [16.5–16.11. Canonical PostgreSQL Table Catalog](05-DATA-ENGINEERING/03-canonical-table-catalog.md)
 - [17–23. Runtime, API, Security, Performance, Testing, DevOps and i18n](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md)
 
 ## 06 — Platform Systems
 - [24–26. Ports & Adapters, Module Lifecycle and Ecosystem](06-PLATFORM-SYSTEMS/01-ports-modules-ecosystem.md)
 - [27–28. Revenue, Freemium and Economy](06-PLATFORM-SYSTEMS/02-revenue-wallet-economy.md)
 - [29–33. Roles, Navigation, Branding, Ads and Additional Systems](06-PLATFORM-SYSTEMS/03-roles-navigation-branding-ads-additional.md)
+- [29. Permission Catalogue — Source-Bounded Draft](06-PLATFORM-SYSTEMS/05-canonical-permission-catalogue.md)
 - [34–35. Roadmap, Success Checklist and Risks](06-PLATFORM-SYSTEMS/04-roadmap-risks-and-success-checklist.md)
 
 ## 07 — Page Catalog
