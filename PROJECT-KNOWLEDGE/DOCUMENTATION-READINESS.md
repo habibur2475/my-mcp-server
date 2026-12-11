@@ -95,6 +95,7 @@ The source intentionally leaves several numeric or market-specific values open. 
 - Incident owners, escalation contacts, response windows, evidence handling and tabletop results.
 - Notification provider guarantees, retry windows, retention and delivery-status semantics.
 - Data retention/deletion schedules, legal holds, privacy requests and audit-log access.
+- **Trust & Safety workflow documented:** [Trust & Safety, Moderation and Appeals Specification](04-MODULES/05-trust-safety-moderation-and-appeals.md) defines report, action, appeal, evidence, child-safety and cross-module requirements; policy windows, staffing, legal applicability and executed tests remain OPEN.
 - Security threat model, penetration/security test evidence, vulnerability response and release approvals.
 - Accessibility verification against rendered pages and assistive-technology testing.
 - Load, migration, rollback, disaster-recovery and production-readiness test evidence.
