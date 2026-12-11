@@ -30,6 +30,7 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 - [16. PostgreSQL Database Design](05-DATA-ENGINEERING/01-postgresql-database-design.md)
 - [16.5–16.11. Canonical PostgreSQL Table Catalog](05-DATA-ENGINEERING/03-canonical-table-catalog.md)
 - [16.3–37.2. Table-Level Schema Specification Register](05-DATA-ENGINEERING/06-table-level-schema-specification-register.md)
+- [27–28, 37.8–37.9. Wallet, Finance and Revenue Controls](05-DATA-ENGINEERING/07-wallet-finance-and-revenue-controls.md)
 - [17–23. Runtime, API, Security, Performance, Testing, DevOps and i18n](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md)
 
 ## 06 — Platform Systems
