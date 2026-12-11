@@ -2,6 +2,8 @@
 
 English documentation translated and organized from **Documentation v4.0.docx** (internal title: **PROJECT_CONTEXT.md Version 4.2**).
 
+> **Reconciliation status:** The source-to-GitHub audit is in progress. See [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md). Do not treat a section as implementation-approved merely because it is present in this index.
+
 ## 01 — Foundation
 - [01. Project Overview](01-FOUNDATION/01-project-overview.md)
 - [02. Design Principles](01-FOUNDATION/02-design-principles.md)
@@ -29,10 +31,7 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 - [29–33. Roles, Navigation, Branding, Ads and Additional Systems](06-PLATFORM-SYSTEMS/03-roles-navigation-branding-ads-additional.md)
 - [34–35. Roadmap, Success Checklist and Risks](06-PLATFORM-SYSTEMS/04-roadmap-risks-and-success-checklist.md)
 
-## 07 — Implementation
-- [37. Implementation Specification & Acceptance Gates](07-IMPLEMENTATION/01-implementation-specification-acceptance-gates.md)
-
-## 08 — Page Catalog
+## 07 — Page Catalog
 - [36. Page Catalog — Master Index](08-PAGE-CATALOG/README.md)
 - [00. Shared Pages](08-PAGE-CATALOG/00-shared-pages.md)
 - [01. Social](08-PAGE-CATALOG/01-social.md)
@@ -48,9 +47,12 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 - [11. Affiliate](08-PAGE-CATALOG/11-affiliate.md)
 - [12. Platform Admin](08-PAGE-CATALOG/12-platform-admin.md)
 
+## 08 — Implementation
+- [37. Implementation Specification & Acceptance Gates](07-IMPLEMENTATION/01-implementation-specification-acceptance-gates.md)
+
 ## Document control
 - Source filename: Documentation v4.0.docx
 - Internal source version: 4.2
 - Source last-updated date stated in the document: 09 Dec 2026
-- Translation status: Main sections 1–35 and 37 have been organized in English. The 13 linked page-catalog files contain 483 unique page rows covering TP001–TP483 with no missing or duplicate IDs in the row-level audit. This confirms ID coverage, not independent implementation or legal validation.
+- Translation status: Main sections 1–35 and 37 have been organized in English. The 13 linked page-catalog files contain 483 page rows; the row-level audit must be consulted for the exact coverage status. This does not imply independent implementation, legal, or security validation.
 - Source: [Original DOCX](../Documentation%20v4.0.docx)
