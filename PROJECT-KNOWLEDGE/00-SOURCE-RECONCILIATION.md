@@ -391,3 +391,15 @@ Section 37 is **PARTIAL**: all numbered subsections exist and the critical cross
 - Added `06-PLATFORM-SYSTEMS/05-canonical-permission-catalogue.md` as a source-bounded draft. It marks only the five explicitly named IDs as `SOURCE_EXAMPLE`; actions in the matrix without an ID remain `NOT DEFINED`.
 - Linked the draft from Section 29.8. The catalogue remains **PARTIAL** until all API routes/use cases are inventoried and their permission IDs, resource scopes, ownership, entitlement/policy checks, audit events and tests are approved.
 - Section 29.7 remains open for HR/People Operations, Instructor/Course Owner, Advertiser Account Member and Affiliate; no global Base Roles were invented for them.
+
+
+### 10.6 Section 37.4 Freelancing page-family correction — 2026-12-11
+
+- User explicitly required Freelancing to exist as a distinct named page/module family; an empty `07-freelancing.md` was not acceptable.
+- Reconciled the original source: Section 36.11 groups Gigs Home (TP293JOB08), Gig Detail (TP294JOB09), Talent Profile (TP295JOB10) and Gig Orders (TP307JOB22) under Jobs & Gigs. Section 12 describes one Jobs and Freelance Marketplace, while Section 29.2 explicitly defines Freelancer as a Capability Role acquired through profile + skill verification. Section 16 defines `jobs.gigs`, `jobs.contracts` and `jobs.milestones`.
+- Added 13 user-directed, append-only standalone Freelancing page IDs TP484FRE01–TP496FRE13, covering the dedicated landing/discovery, service detail, freelancer directory/profile, seller dashboard/service management, client/seller orders, contract/milestone workspace and dispute surface. These are clearly labelled as product additions, not original source rows.
+- Updated the Page Catalog README total from 483 to 496 rows. The existing Jobs gig rows and IDs remain unchanged for source traceability.
+- Updated the UI Shell module tabs and Jobs/Freelancing module description to show separate top-level experiences while retaining the shared Phase 0/1 `jobs.*` bounded context. No separate service/schema is implied.
+- Added Freelancing=Create Service to contextual Create navigation; seller access remains gated by the source-defined Freelancer capability role and server-side resource scope.
+- Exact Freelancing action permission IDs, route redirects from `/gigs` and `/talent`, service publication state machine, package schema and contract/milestone transition matrix remain OPEN. Escrow/payout/dispute money movement remains subject to provider/legal/KYC/Finance gates.
+- Page catalog count is now 496 (483 existing + 13 additions); IDs are append-only and must be revalidated for uniqueness across all 13 category files before closing Section 37.4.
