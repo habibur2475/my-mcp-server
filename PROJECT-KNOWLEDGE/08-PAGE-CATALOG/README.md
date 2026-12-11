@@ -1,21 +1,8 @@
 # Page Catalog — Master Index
 
-This directory contains **13 separate Markdown files**: one Shared Pages catalog and twelve standalone module catalogs. No module categories are merged. Each page entry uses the same 12-field specification:
+The Page Catalog is maintained in **13 separate Markdown files**. Each category has its own table; categories are not merged.
 
-1. Page ID
-2. Page Name
-3. Route / URL
-4. Access Level
-5. Required Role / Permission
-6. Page Purpose
-7. Required Components
-8. Required Features & Actions
-9. UI / UX Requirements
-10. Loading, Empty, Error & Success States
-11. Security Requirements
-12. Related Pages
-
-## Catalog files
+Each table uses these 12 columns: Page ID; Page Name; Route / URL; Access Level; Required Role / Permission; Page Purpose; Required Components; Required Features & Actions; UI / UX Requirements; Loading, Empty, Error & Success States; Security Requirements; Related Pages.
 
 | # | Category | File | Page entries |
 |---:|---|---|---:|
@@ -33,12 +20,11 @@ This directory contains **13 separate Markdown files**: one Shared Pages catalog
 | 11 | Affiliate | [11-affiliate.md](11-affiliate.md) | 6 |
 | 12 | Platform Admin | [12-platform-admin.md](12-platform-admin.md) | 37 |
 
-## Source and validation
+## Source accuracy
 
-- Source: `Documentation v4.0.docx` (internal title `PROJECT_CONTEXT.md`, version 4.2).
-- Original page IDs TP001–TP466 are retained; Section 37.4 additions TP467–TP483 are included as append-only IDs.
-- The source does not define standalone Freelancing page rows. Its separate file records this gap instead of inventing page entries.
-- Where the source does not separately specify a component inventory, state matrix, permission code or related-page map, the entry marks that item for design/IAM definition rather than presenting an assumption as source fact.
-- Shared state and security baselines are documented in `00-shared-pages.md`; module-specific implementation must still add page-family acceptance tests.
+- Existing source rows TP001–TP466 are preserved from the original Page Catalog tables.
+- Section 37.4 additions TP467–TP483 are included in their respective categories.
+- Fields absent from the source are marked `Not specified in source`; no inferred page requirements are presented as facts.
+- No standalone Freelancing page IDs exist in the supplied source. The separate Freelancing file is retained without invented entries.
 
-**Total page rows:** 483. **Duplicate IDs:** 0. **Missing IDs in TP001–TP483:** 0.
+**Total:** 483 page rows; 0 duplicate IDs; 0 missing IDs.
