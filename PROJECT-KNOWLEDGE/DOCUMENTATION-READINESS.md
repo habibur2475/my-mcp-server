@@ -43,7 +43,7 @@ These are not to be resolved by silently inventing requirements.
 
 | ID | Decision | Affected documentation / capability | Required closure evidence |
 |---|---|---|---|
-| DEC-001 | Confirm whether the product has eight or nine core modules; the source says eight but lists nine names | Sections 1, 4, Master Index | Product-owner decision and corrected canonical module list |
+| DEC-001 | Confirm the source-aligned proposal of eight product modules with Messenger as a Social capability; Section 1's nine-name list conflicts with Sections 4–5 and 16.4/16.6/37.2 | Sections 1, 4–5, 16.4/16.6/37.2 | Product-owner approval of the canonical module list; see [Domain Boundaries and Data Ownership](02-ARCHITECTURE/03-domain-boundaries-and-ownership.md) |
 | DEC-002 | Confirm the source-aligned proposal that Messenger is a Social capability with Social-owned conversations/messages, while notification/media/search remain shared platform capabilities | Sections 1, 4–5, 8, 16.4/16.6/37.2 | Product + Social owner approval; see [Domain Boundaries and Data Ownership](02-ARCHITECTURE/03-domain-boundaries-and-ownership.md) |
 | DEC-003 | Resolve the two source route collisions: `/g/[slug]` and `/p/[id]` | Section 36 and traceability register | Product/UX-approved canonical route behavior; preserve source Page IDs |
 | DEC-004 | Confirm Jobs legacy redirect/alias policy | Jobs Page Catalog | Product/SEO decision and redirect acceptance rules |
