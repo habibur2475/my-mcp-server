@@ -3,38 +3,41 @@
 English documentation translated and organized from **Documentation v4.0.docx** (internal title: **PROJECT_CONTEXT.md Version 4.2**).
 
 ## 01 — Foundation
-
 - [01. Project Overview](01-FOUNDATION/01-project-overview.md)
 - [02. Design Principles](01-FOUNDATION/02-design-principles.md)
 
 ## 02 — Architecture
-
 - [03–04. Technology Stack and High-Level Architecture](02-ARCHITECTURE/01-technology-stack-and-architecture.md)
 - [05. Monorepo Structure](02-ARCHITECTURE/02-monorepo-structure.md)
 
 ## 03 — Platform Experience
-
 - [06. UI Shell](03-PLATFORM-EXPERIENCE/01-ui-shell.md)
 - [07. Platform Core](03-PLATFORM-EXPERIENCE/02-platform-core.md)
 
-## Planned source sections
+## 04 — Product Modules
+- [08–10. Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md)
+- [11–12. E-Commerce and Jobs](04-MODULES/02-ecommerce-jobs.md)
+- [13–15. Stock Media, Tools and Blog](04-MODULES/03-stock-media-tools-blog.md)
 
-The source contains 37 numbered sections. These topics remain to be translated and organized.
+## 05 — Data and Engineering
+- [16. PostgreSQL Database Design](05-DATA-ENGINEERING/01-postgresql-database-design.md)
+- [17–23. Runtime, API, Security, Performance, Testing, DevOps and i18n](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md)
 
-| Source section | Topic |
-|---:|---|
-| 8–15 | Social, Quiz, Forum, E-Commerce, Jobs, Stock Media, Tools, Blog |
-| 16 | PostgreSQL Database Design |
-| 17–22 | Runtime, API, Security, Performance, Testing, DevOps |
-| 23–25 | Internationalization, Ports & Adapters, Module Lifecycle |
-| 26–33 | Ecosystem, Revenue, Economy, Roles, Navigation, Branding, Ads, Additional Systems |
-| 34–35 | Roadmap, Success Checklist and Risks |
-| 36 | Page Catalog |
-| 37 | Implementation Specification and Acceptance Gates |
+## 06 — Platform Systems
+- [24–26. Ports & Adapters, Module Lifecycle and Ecosystem](06-PLATFORM-SYSTEMS/01-ports-modules-ecosystem.md)
+- [27–28. Revenue, Freemium and Economy](06-PLATFORM-SYSTEMS/02-revenue-wallet-economy.md)
+- [29–33. Roles, Navigation, Branding, Ads and Additional Systems](06-PLATFORM-SYSTEMS/03-roles-navigation-branding-ads-additional.md)
+- [34–35. Roadmap, Success Checklist and Risks](06-PLATFORM-SYSTEMS/04-roadmap-risks-and-success-checklist.md)
+
+## 07 — Implementation
+- [37. Implementation Specification & Acceptance Gates](07-IMPLEMENTATION/01-implementation-specification-acceptance-gates.md)
+
+## 08 — Page Catalog
+- [36. Page Catalog — Structure, Access Rules and Selected Entries](08-PAGE-CATALOG/README.md)
 
 ## Document control
-
 - Source filename: Documentation v4.0.docx
 - Internal source version: 4.2
 - Source last-updated date stated in the document: 09 Dec 2026
-- Translation status: In progress
+- Translation status: Main sections 1–35 and 37 organized in English; complete row-by-row translation of page catalog TP001–TP466 remains in progress.
+- Source: [Original DOCX](../Documentation%20v4.0.docx)
