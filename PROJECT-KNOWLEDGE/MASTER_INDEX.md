@@ -26,6 +26,7 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 - [16.5–16.11. Canonical PostgreSQL Table Catalog](05-DATA-ENGINEERING/03-canonical-table-catalog.md)
 - [37.2. Schema Migration Readiness Register](05-DATA-ENGINEERING/04-schema-migration-readiness.md)
 - [17–23. Runtime, API, Security, Performance, Testing, DevOps and i18n](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md)
+- [37.3. API, Event and Webhook Contract Readiness Register](05-DATA-ENGINEERING/05-api-event-webhook-contract-register.md)
 
 ## 06 — Platform Systems
 - [24–26. Ports & Adapters, Module Lifecycle and Ecosystem](06-PLATFORM-SYSTEMS/01-ports-modules-ecosystem.md)
