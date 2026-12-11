@@ -4,13 +4,13 @@
 
 ## Rules
 
-- The **Source feature / action** column copies the Page Catalog's feature description (or purpose where no feature description exists). It is the basis for identifying the logical API capability.
+- The **Source feature / action excerpt** column reproduces up to the first 500 characters of the Page Catalog feature description (or the page-purpose text where no feature description exists). It is the evidence used to identify the logical API capability; consult the original Page Catalog row for the full text.
 - **Logical API owner** is the module/domain boundary; shared and platform-admin pages may depend on multiple domain APIs and must be resolved per page.
 - Exact endpoint paths, HTTP methods, request/response schemas, error contracts and generated-client operation IDs are **OPEN** until approved in the API/Event/Webhook Contract Register.
 - Do not derive endpoint URLs from UI routes. Do not introduce cross-module database access.
 - Action-level permission IDs and resource scopes are maintained in the separate Page/API/Permission/UI-State Traceability Register and canonical permission catalogue. Five source-defined permission IDs have proposed page links only; all require owner approval.
 
-| Page ID | Page name | Logical API owner | Source feature / action driving API dependency | Contract status |
+| Page ID | Page name | Logical API owner | Source feature / action excerpt (max 500 chars) | Contract status |
 |---|---|---|---|---|
 | TP001PUB01 | Landing | Cross-cutting platform APIs; resolve per feature | Hero and Sign Up CTA; showcase grid for eight modules; trending content; creator / seller earning opportunities; social proof; FAQ; footer. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP002PUB02 | Explore | Cross-cutting platform APIs; resolve per feature | Featured content by module (Quiz, Blog, Shop, Jobs, Stock); category chips; sign-in prompt. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
