@@ -121,9 +121,11 @@ The following source details are normative for contract authoring and must not b
 The linked [API, Event and Webhook Contract Readiness Register](../05-DATA-ENGINEERING/05-api-event-webhook-contract-register.md) tracks source-defined examples and unresolved contracts. Its presence does not mean the OpenAPI files, generated client, handlers or provider integration have been implemented.
 
 ## 37.4 Page ID and UI-state coverage
-Existing TP001–TP466 IDs are immutable; do not reuse or renumber. New IDs are append-only. Session/device screens and organization/HRMS/LMS/developer/admin workflows are additional surfaces; HRMS, LMS and Developer Platform are not MVP without product/phase approval.
 
-Additional page IDs:
+Existing TP001–TP466 IDs are immutable; do not reuse or renumber. New IDs are append-only. Section 37.4 additions TP467–TP483 remain unchanged. HRMS, LMS and Developer Platform are not MVP without product/phase approval.
+
+### Existing source-defined additions TP467–TP483
+
 - TP467AUTH18 Active Sessions & Devices — /settings/security/sessions
 - TP468AUTH19 Device Detail / Revoke — /settings/security/sessions/[deviceId]
 - TP469ORG01 Organization Overview — /org/[orgSlug]
@@ -142,7 +144,39 @@ Additional page IDs:
 - TP482DEV03 Webhook Delivery History — /developers/webhooks/[endpointId]/deliveries (later)
 - TP483ADM34 Launch Readiness & Compliance — /admin/launch-readiness (staff-only + MFA)
 
-Common UI states include skeleton/loading, empty/no results, stale/refreshing, field validation, saving/queued/processing, success/receipt, retryable/terminal error, offline/partial failure, expired session/step-up/401, forbidden/403, not found/404, conflict/409, rate limited/429, unavailable/503, locked/suspended, expired/cancelled/refunded and quarantined upload. Page-family-specific acceptance is required for auth, feed/search, money, media/UGC and admin/moderation. Loading/empty/error/403/404 alone is insufficient. Test shared states with E2E/visual/accessibility checks, keyboard, screen reader, focus, responsive and reduced-motion behavior.
+### User-directed standalone Freelancing additions TP484–TP496
+
+These entries are an explicit product addition requested during reconciliation; they are not original Documentation v4.0 Page IDs. Jobs and Freelancing are separate top-level user experiences, while the Phase 0/1 implementation may share the `jobs.*` bounded context/schema. No separate microservice or database schema is implied.
+
+- TP484FRE01 Freelancing Home — /freelancing
+- TP485FRE02 Freelance Service Search — /freelancing/search
+- TP486FRE03 Freelance Service Detail — /freelancing/services/[slug]
+- TP487FRE04 Freelancer Directory — /freelancing/freelancers
+- TP488FRE05 Freelancer Profile — /freelancing/freelancers/[username]
+- TP489FRE06 Freelancer Dashboard — /freelancing/seller
+- TP490FRE07 Manage Freelance Services — /freelancing/seller/services
+- TP491FRE08 Create Freelance Service — /freelancing/seller/services/new
+- TP492FRE09 Edit Freelance Service — /freelancing/seller/services/[gigId]/edit
+- TP493FRE10 Client Orders — /freelancing/client/orders
+- TP494FRE11 Seller Orders — /freelancing/seller/orders
+- TP495FRE12 Freelance Contract & Milestone Workspace — /freelancing/contracts/[contractId]
+- TP496FRE13 Freelance Dispute & Resolution — /freelancing/contracts/[contractId]/dispute
+
+Freelancer is a source-defined Capability Role (profile + skill verification) under Section 29.2. Exact per-action permission IDs, service review/publish states, package schema and contract transition matrix remain OPEN. Existing source IDs TP293JOB08–TP295JOB10 and TP307JOB22 remain unchanged in the Jobs catalog for traceability; route compatibility/redirects from /gigs and /talent must be decided before implementation.
+
+### Common UI-state and page-family acceptance
+
+Common states include skeleton/loading, empty/no results, stale/refreshing, field validation, saving/queued/processing, success/receipt, retryable/terminal error, offline/partial failure, expired session/step-up/401, forbidden/403, not found/404, conflict/409, rate limited/429, unavailable/503, locked/suspended, expired/cancelled/refunded and quarantined upload.
+
+Freelancing-specific acceptance additionally covers:
+- Public discovery: published-only visibility, filter/cursor state, no-results and stale-cursor recovery.
+- Seller workflows: draft/submitted/review/approved/rejected/paused states only after the state model is approved; seller ownership and optimistic-concurrency conflict.
+- Orders/contracts: buyer/seller visibility, pending/delivered/revision-requested/accepted/completed/cancelled/refunded/disputed/held states only where supported by the approved state machine.
+- Milestones: due/overdue/accepted states, amount/currency consistency and audit history.
+- Disputes: evidence upload/quarantine, restricted staff access, resolution/appeal states and retention policy.
+- All actions require server-side permission, resource-scope and state-transition checks. Frontend tab/page visibility is never authorization.
+
+Test keyboard, screen reader, focus, responsive layouts and reduced-motion behavior; run E2E/visual/accessibility tests for each page family. Money movement remains blocked until provider, market, KYC, legal and Finance gates pass.
 
 ## 37.5 Bangladesh launch compliance matrix — OPEN, not a legal conclusion
 Bangladesh is treated as a possible launch market for planning only. This is not a legal opinion that any particular law applies, that registration is or is not required, or that the product is compliant. Each row remains OPEN until Bangladesh-qualified counsel and the domain owner attach current official text/guidance, effective date, applicability analysis and written approval. Counsel identifies the applicable authority/source.
