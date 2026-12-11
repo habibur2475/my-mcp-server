@@ -652,3 +652,26 @@ No application SLO, RPO/RTO, peak RPS, concurrency, active-user capacity, node/D
 ### 22.3 Cross-document updates
 
 The Master Index links the new operational specification. The Documentation Readiness operations section now points to the documented requirements while retaining all actual numeric values and evidence as OPEN.
+
+
+## 23. Organization, HRMS and LMS conditional workflow specification — 2026-12-11
+
+Created `04-MODULES/04-organization-hrms-lms-conditional-workflows.md` from source Sections 29, 33, 36, 37.4 and 37.10–37.11.
+
+### 23.1 Added
+
+- Organization and membership lifecycle, single-use hashed invitations, scoped role preview, expiry/revocation audit and owner-transfer safeguards.
+- Membership/team/offboarding versioned events and access/session/key revocation boundary.
+- Organization workflow acceptance tests for replay, expiry, tenant isolation, ownership transfer and privilege escalation.
+- HRMS conditional schema/data boundary, restricted sensitive fields, joiner/mover/leaver/leave workflows, self-view/correction, no self-approval and payroll exclusion.
+- LMS conditional ownership, immutable course versions, enrollment/progress/assessment/certificate lifecycle, Quiz API reuse and Wallet-only financial settlement.
+- Page ID mapping for TP469ORG01–TP479LMS06 and explicit deferred status until phase approval.
+- Named owner decisions and release gates.
+
+### 23.2 Limits preserved
+
+Organization lifecycle requirements are source-defined; invitation expiry and grant hierarchy still need owner-approved values. HRMS and LMS remain conditional future scope, not MVP commitments. No new canonical runtime module, schema migration, HR/payroll capability, paid course flow or instructor payout is authorized.
+
+### 23.3 Cross-document updates
+
+The Master Index links the new conditional workflow document. DEC-010 in Documentation Readiness now records the completed conditional design documentation while retaining Product/Legal/Security approval as OPEN.
