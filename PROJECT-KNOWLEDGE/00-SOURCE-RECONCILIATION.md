@@ -628,3 +628,27 @@ This is not a legal opinion or compliance certification. No law applicability, l
 ### 21.3 Cross-document updates
 
 The Master Index links the register. GATE-001 and GATE-004 through GATE-007 now point to its evidence requirements while retaining their approval/blocking semantics. No provider selection or legal approval is claimed.
+
+
+## 22. Production operations, DR and capacity specification — 2026-12-11
+
+Created `07-IMPLEMENTATION/03-production-operations-dr-and-capacity-specification.md` from source Sections 17, 20–22 and 37.12–37.15.
+
+### 22.1 Added
+
+- GCP-first environment/deployment and CI/CD release sequence.
+- Observability contract and minimum service signals.
+- SLO/error-budget definition requirements.
+- Capacity/load model and k6 evidence requirements.
+- FinOps cost categories and ownership.
+- Per-service DR register for Cloud SQL, GCS, Identity Platform, GKE/Terraform/Artifact Registry, optional outbox/Pub/Sub, Wallet/payments, projections and notifications.
+- Backup/restore integrity, incident response, rollback/forward-fix and production-readiness checklist.
+- Security operations baseline and explicit operational decision register.
+
+### 22.2 Limits preserved
+
+No application SLO, RPO/RTO, peak RPS, concurrency, active-user capacity, node/DB sizing, monthly budget, unit cost, provider quota, alert threshold or incident deadline is invented. All require measured evidence and named approval. No cross-region data copy is approved without residency review. This does not claim production deployment, load test, restore drill or incident tabletop.
+
+### 22.3 Cross-document updates
+
+The Master Index links the new operational specification. The Documentation Readiness operations section now points to the documented requirements while retaining all actual numeric values and evidence as OPEN.
