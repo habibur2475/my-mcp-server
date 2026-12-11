@@ -52,3 +52,5 @@ Fields such as Page Purpose, Components, State variants and Related Pages remain
 A central working register maps all current 483 Page IDs to a derived page-family acceptance profile and records API contract, action permission, UI-state and test evidence gaps. It distinguishes source-defined facts from derived classifications and OPEN decisions. It does not invent endpoints, permission IDs or implementation evidence.
 
 - [Page-to-API, Permission & UI-State Traceability Register](13-page-api-permission-ui-state-register.md)
+
+- [Page-to-API Capability Map](14-page-api-capability-map.md) — source-feature-derived logical API capabilities for all 483 Page IDs; exact contracts remain OPEN.
