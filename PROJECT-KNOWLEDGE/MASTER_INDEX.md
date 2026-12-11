@@ -34,12 +34,16 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 
 ## 08 — Page Catalog
 - [36. Page Catalog — Structure, Access Rules and Selected Entries](08-PAGE-CATALOG/README.md)
-- [36.1–36.7. Core, Social and Quiz Catalog (Part 1)](08-PAGE-CATALOG/01-core-social-quiz.md)
-- [36.7–36.15. Quiz, Forum, Tools, Ads, Affiliate and Support (Part 2)](08-PAGE-CATALOG/02-quiz-forum-tools-ads-affiliate.md)
+- [36.0–36.6. Public, Authentication, Onboarding and Social (supplement)](08-PAGE-CATALOG/00-public-auth-onboarding-social-gaps.md)
+- [36.6–36.7. Core Social and Quiz Catalog (Part 1)](08-PAGE-CATALOG/01-core-social-quiz.md)
+- [36.7–36.8. Quiz and Forum Catalog (Part 2)](08-PAGE-CATALOG/02-quiz-forum-tools-ads-affiliate.md)
+- [36.9–36.10. Blog and Shop](08-PAGE-CATALOG/03-blog-and-shop.md)
+- [36.11–36.13. Jobs, Stock Media and Tools](08-PAGE-CATALOG/04-jobs-stock-tools.md)
+- [36.14–36.16. Ads, Affiliate, Support and Platform Admin](08-PAGE-CATALOG/05-ads-affiliate-support-admin.md)
 
 ## Document control
 - Source filename: Documentation v4.0.docx
 - Internal source version: 4.2
 - Source last-updated date stated in the document: 09 Dec 2026
-- Translation status: Main sections 1–35 and 37 have been organized in English. The page catalog is partially translated in the linked installments; TP001–TP005, TP091–TP094, TP190–TP377 and TP430–TP466, plus any omitted rows, still require source verification and translation.
+- Translation status: Main sections 1–35 and 37 have been organized in English. The page catalog installments now cover TP001–TP466. The source page catalog has been transcribed and translated into the linked files; a final ID-by-ID audit and consistency review remains.
 - Source: [Original DOCX](../Documentation%20v4.0.docx)
