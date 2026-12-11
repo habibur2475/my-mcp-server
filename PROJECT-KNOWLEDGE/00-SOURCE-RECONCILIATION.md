@@ -219,7 +219,7 @@ The edited module files must be fetched again from `docs/reconcile-v4.2` and che
 
 ### 10.3 Verification and exit status
 
-The updated database design file must be fetched again and checked for the inserted subsections. Section 16 remains **PARTIAL** until its source table catalog and detailed constraints are fully reconciled. Sections 17–23 are **document-matched** but retain production evidence gates and cross-reference validation. No changes were made to `main`.
+The updated database design file must be fetched again and checked for the inserted subsections. Section 16 remains **PARTIAL**: its source-aligned logical table catalog has now been added, but per-table migration-ready details and semantic field-by-field verification remain. Sections 17–23 are **document-matched** but retain production evidence gates and cross-reference validation. No changes were made to `main`.
 
 
 ## 11. Detailed audit — Sections 24–35
@@ -369,7 +369,7 @@ The npm package's current version does not, by itself, establish the exact histo
 
 ### 13.2 Exit status
 
-Section 37 is **PARTIAL**: all numbered subsections exist and the critical cross-system rules are represented, but the Section 16 full database catalogue, final Section 29 permission catalogue, exact endpoint contracts, provider tests, legal approvals, numeric SLO/RPO/RTO/capacity decisions and implementation evidence remain outstanding.
+Section 37 is **PARTIAL**: all numbered subsections exist and the critical cross-system rules are represented. The Section 16 logical table catalog has since been added, but per-table migration-ready details and semantic verification remain. The final Section 29 permission catalogue, exact endpoint contracts, provider tests, legal approvals, numeric SLO/RPO/RTO/capacity decisions and implementation evidence also remain outstanding.
 
 
 ### 10.4 Section 16 catalog reconciliation update — 2026-12-11
