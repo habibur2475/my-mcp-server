@@ -24,10 +24,12 @@ Each table uses these 12 columns: Page ID; Page Name; Route / URL; Access Level;
 
 - Existing source rows TP001–TP466 are preserved from the original Page Catalog tables.
 - Section 37.4 additions TP467–TP483 are included in their respective categories.
-- Fields absent from the source are marked `Not specified in source`; no inferred page requirements are presented as facts.
-- No standalone Freelancing page IDs exist in the supplied source. The separate Freelancing file is retained without invented entries.
+- Fields absent from the source are marked `Not specified in source`; no inferred page requirements are presented as original source facts.
+- TP484FRE01–TP496FRE13 are user-directed standalone Freelancing additions, not original Documentation v4.0 Page IDs.
+- The source grouped Gigs under Jobs & Gigs. The separate Freelancing catalog creates the requested top-level user experience while retaining the shared `jobs.*` data domain.
+- Original Jobs gig IDs remain unchanged for source traceability.
 
-**Total:** 483 page rows; 0 duplicate IDs; 0 missing IDs.
+**Total:** 496 page rows; 0 duplicate IDs; 0 missing IDs.
 
 
 ## Access classification and authorization boundary
