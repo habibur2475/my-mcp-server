@@ -87,6 +87,20 @@ This matrix is illustrative and must be expanded into the canonical permission c
 
 **Cross-reference:** Section 37.6 defines authentication/session lifecycle; Section 37.7 defines permission evaluation, conflict handling and delegation; Section 37.12 defines permission/IDOR acceptance tests. Section 36 Page Catalog must reference this canonical permission model rather than inventing page-specific roles.
 
+
+### 29.7 Role types requiring explicit approval
+
+The Page Catalog and later Section 37.4 additions reference some actors not yet defined as canonical capability/staff roles in this section. They are OPEN and must not be silently granted or implemented:
+
+| Referenced actor | Current gap | Required decision before implementation |
+|---|---|---|
+| HR / People Operations | HRMS employee-record and workflow pages exist, but no HR staff/capability role or field-level permission model is defined here. | Define organization-scoped HR roles, sensitive-field access, approval/delegation and audit rules. |
+| Instructor / Course Owner | LMS instructor studio exists, but Instructor is not included in the canonical capability-role list or acquisition workflow. | Define instructor verification, course ownership, review/publish permissions and learner-data boundaries. |
+| Advertiser Account Member | Ads Manager pages exist, but advertiser account membership/roles are not defined in the five-layer role examples. | Define advertiser owner/member roles, campaign/budget scope, verification and billing authority. |
+| Affiliate | Affiliate dashboard/pages exist, but an approved Affiliate grant path is not listed in the role-acquisition table. | Define application/approval, account scope, fraud/self-referral controls and payout eligibility. |
+
+These can be implemented as scoped capability or resource-membership grants if approved; do not add a new global Base Role for each. Exact role codes and permission IDs require an ADR/permission-catalogue update and tests.
+
 ## 30. Dynamic Navigation
 
 The App Shell uses a TopBar, Module Tab Bar and module-specific contextual navigation. On mobile, show contextual Bottom Navigation; on desktop, use a contextual left sidebar and right Widgets Panel (Trending/Suggestions).
