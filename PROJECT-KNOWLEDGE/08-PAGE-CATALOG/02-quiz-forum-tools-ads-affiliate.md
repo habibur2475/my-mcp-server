@@ -77,8 +77,14 @@
 | TP188FOR28 | Tags | `/admin/forum/tags` | Synonyms, merge and block. | Table with merge/rename. |
 | TP189FOR29 | Reputation Rules | `/admin/forum/reputation` | Reputation-point formulas and threshold-based rules. | Rule table and preview. |
 
+### Additional Forum Admin Pages
+
+| Page ID | Page | Route | Content / Requirements | Design Guidance |
+|---|---|---|---|---|
+| TP190FOR30 | Badges | `/admin/forum/badges` | Create / edit badges and define award criteria. | Badge grid + criteria form |
+| TP191FOR31 | Audit Log | `/admin/forum/audit` | Immutable record of moderation actions. | Immutable table; filters; export |
+
 ## Coverage
 
 - Quiz creator/admin: TP147QUIZ33–TP160QUIZ46.
-- Forum: TP161FOR01–TP189FOR29.
-- Remaining forum admin rows TP190 onward are documented in the subsequent catalog installment.
+- Forum: TP161FOR01–TP191FOR31.
