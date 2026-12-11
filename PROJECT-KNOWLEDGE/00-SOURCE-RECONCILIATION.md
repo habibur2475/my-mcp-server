@@ -560,3 +560,26 @@ The full permission ID catalogue cannot be completed from five source examples a
 ### 18.3 Cross-document updates
 
 The Master Index links the new specification. DEC-005 and TECH-009 in Documentation Readiness now reference it while retaining OPEN/PARTIAL status. This remains a documentation-only update.
+
+
+## 19. UI state and acceptance-test specification — 2026-12-11
+
+Created `07-IMPLEMENTATION/02-ui-state-and-acceptance-test-specification.md` from source Sections 6, 36, 37.4 and 37.12.
+
+### 19.1 Added
+
+- Shared UI state catalogue including stale/refreshing, queued/processing, step-up, offline/partial failure, conflict, rate-limit, unavailable, locked/suspended and quarantined upload.
+- Page-family matrix for Authentication, Profile, Feed/Social, Messenger, Quiz, Forum, Commerce, Jobs, Stock Media, Blog, Tools, Wallet/Billing, Ads, Support/Trust & Safety, Admin, Organization/HRMS, LMS and Developer Platform.
+- Source responsive breakpoints and shared design-system requirements.
+- Keyboard, screen-reader, focus, touch-target, contrast, reduced-motion and responsive acceptance.
+- Page-level state record template and Given/When/Then acceptance format.
+- Unit, integration, contract, E2E, visual, accessibility, security, performance and migration test layers.
+- Definition of Ready/Done and page-state closure workflow.
+
+### 19.2 Limits preserved
+
+The family matrix is a baseline, not proof that every Page ID has been assigned or tested. HRMS/LMS/Developer Platform remain conditional. Numeric coverage percentages remain proposed policy until Engineering approval. Rendered accessibility, E2E, visual, load and migration tests require implementation and execution evidence.
+
+### 19.3 Cross-document updates
+
+The Master Index links the new specification. TECH-006 and TECH-007 in Documentation Readiness now identify the documented family-level baseline and remaining page-by-page/test evidence. No implementation or test execution is claimed.
