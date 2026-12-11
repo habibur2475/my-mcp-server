@@ -327,3 +327,46 @@ The remaining required work is to build one canonical permission catalogue from 
 All 13 Page Catalog files were fetched again after updates. The audit confirmed 483 rows, 483 unique IDs, no malformed rows, no duplicate IDs, and no remaining “Not specified in source” values in the Access Level or Required Role / Permission columns. This verifies row structure and classification consistency, not that all final permission codes, route handlers or UI implementations exist.
 
 Section 36 is **PARTIAL** until the canonical permission catalogue is complete, the OPEN role definitions are approved, and every protected API operation is mapped and tested.
+
+
+## 13. Detailed audit — Section 37 Implementation Specification
+
+**Audit scope:** Source DOCX Sections 37.0–37.21 compared with `07-IMPLEMENTATION/01-implementation-specification-acceptance-gates.md`. All 22 numbered subsection headings (37.0 through 37.21) are present in GitHub. This is a heading/critical-rule audit; each contract, schema, acceptance test and numeric value still needs implementation-level verification.
+
+| Subsection | Status | Critical finding / gate |
+|---|---|---|
+| 37.0 Scope/status | MATCHED | Scope and status convention present. |
+| 37.1 Technology pins | PARTIAL — version timestamp corrected | Source claims Next.js 16.5.1 was verified on 09 Dec 2026. Current npm package metadata lists 16.5.1, but available release-history evidence places it after that date; the source's 09 Dec verification timestamp is therefore not established. The official Next.js support policy confirms 16.x Active LTS, not the exact patch's availability on 09 Dec. Cloud SQL PostgreSQL 18 support is documented by Google; active minor/instance edition must be checked against the target project. The GitHub docs now mark the Next.js pin/date NEEDS EVIDENCE rather than repeating the source claim as fact. |
+| 37.2 Database ERD/migrations | PARTIAL | Core schema ownership and seed order are present, but Section 16's full table/column/constraint catalogue still needs reconciliation. |
+| 37.3 API/events/webhooks | MATCHED — contracts not implemented | Endpoint contracts require auth, exact permission/scope, schemas, errors, idempotency, events, PII class and owner. The full contract files still need to be authored and validated. |
+| 37.4 Page/UI-state coverage | MATCHED — catalog permission codes incomplete | TP467–TP483 additions and page-family state coverage are present. Section 36 access classes have been populated, but exact permission IDs still need a canonical catalogue and endpoint mapping. |
+| 37.5 Bangladesh compliance | OPEN by design | This is explicitly a work checklist, not a legal conclusion. Money movement, payout, ads personalization, HR/LMS data and other material features remain blocked until qualified counsel and domain owners provide current evidence and written approval. |
+| 37.6 Authentication/session/device | OPEN decision retained | Identity Platform is credential/MFA authority, but server-session-cookie vs client-token model, revocation behavior, device/session visibility and recovery policy require provider tests and a Security ADR. |
+| 37.7 Permission/delegation | ALIGNED AFTER CORRECTION | Fail-closed evaluation, scope, explicit grants, entitlement separation, delegation limits, step-up, maker/checker and cache invalidation are present. Section 29 now defines the canonical five-layer model and in-process NestJS boundary. The authorization library and final permission catalogue remain OPEN. |
+| 37.8 Wallet/refund/chargeback | MATCHED — financial gates open | Double-entry invariants, immutable posted entries, idempotency, compensating refunds, unknown provider timeouts, payout lifecycle and reconciliation are present. No real-money flow until provider/legal/Finance approval. |
+| 37.9 Revenue attribution | MATCHED — parameters OPEN | Immutable source attribution, deterministic close, event dedupe, residual handling, review/appeal and linked adjustments are present. Weights, holds, windows and allocation rules remain OPEN; no values inferred from revenue examples. |
+| 37.10 Organizations/HRMS | MATCHED — HRMS conditional | Organization tenancy, invitations, membership lifecycle and owner-transfer safeguards are present. HRMS is explicitly not MVP; HR role and sensitive-field access remain OPEN. |
+| 37.11 LMS | MATCHED — conditional | LMS is not in the current core module list; enrollment, assessments, certificates and earnings require product/role/legal approval before scaffolding. |
+| 37.12 QA/release | MATCHED | Permission/IDOR tests, ledger invariants, migration rehearsal, security scans, accessibility, failure/retry/idempotency and rollback are present. Coverage percentages remain proposed team policy. |
+| 37.13 DR/RPO/RTO | OPEN | Service-specific targets and restore evidence require owner approval and drills; no invented values. |
+| 37.14 Capacity/FinOps | OPEN | No approved RPS, concurrency, infrastructure size, budget or unit cost. Require representative load profile, quota/zone evidence, latency, cost and headroom. |
+| 37.15 Security/incident response | MATCHED — operational evidence required | Data classification, threat model, secrets, least privilege, incident containment, evidence preservation, counsel-led notifications and tabletop exercise are present. Playbook owners/contact windows still need approval. |
+| 37.16 Analytics | MATCHED — event registry required | Analytics is explicitly not the ledger and not a reason to add ClickHouse in MVP. PII exclusions, event schema, dedupe, data-quality and source reconciliation are present. |
+| 37.17 Notifications | MATCHED — provider guarantees OPEN | In-app persistence/outbox and best-effort external delivery are distinguished; accepted is not delivered. Provider SLA/retry/retention settings remain OPEN. |
+| 37.18 Search | MATCHED — conditional engine | PostgreSQL FTS v1, visibility filters, rebuild/shadow/switch/rollback and OpenSearch evidence gate are present. |
+| 37.19 Ads | MATCHED — paid/personalized ads blocked pending gates | House Ads/Boost only in initial phase; full auction later; no paid/personalized delivery until legal/privacy/Finance approval. |
+| 37.20 Moderation/appeals | MATCHED — policy parameters OPEN | Report lifecycle, explicit action states, human review for high-impact enforcement, independent appeal, evidence access and tests are present. |
+| 37.21 Open Decision Register | MATCHED | Owners/evidence/approval register covers market law, providers, identity session, optional technology, HRMS/LMS/Ads, attribution, ads, notifications and moderation. |
+
+### 13.1 Version evidence checked during this audit
+
+- The npm package page currently lists Next.js 16.5.1: https://www.npmjs.com/package/next
+- Next.js official support policy lists 16.x as Active LTS: https://nextjs.org/support-policy
+- Google Cloud SQL version documentation supports PostgreSQL 18: https://cloud.google.com/sql/docs/postgres/db-versions
+- Google Cloud SQL release notes report the PostgreSQL 18.6 maintenance rollout: https://cloud.google.com/sql/docs/postgres/release-notes
+
+The npm package's current version does not, by itself, establish the exact historical publish timestamp or prove that the version was available on the source's stated 09 Dec check date. Confirm npm publish metadata and repository lockfile provenance before closing this finding. The Cloud SQL version list is provider-managed; record the target instance's active minor/edition at provisioning.
+
+### 13.2 Exit status
+
+Section 37 is **PARTIAL**: all numbered subsections exist and the critical cross-system rules are represented, but the Section 16 full database catalogue, final Section 29 permission catalogue, exact endpoint contracts, provider tests, legal approvals, numeric SLO/RPO/RTO/capacity decisions and implementation evidence remain outstanding.
