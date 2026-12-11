@@ -1,0 +1,111 @@
+# Source-to-GitHub Reconciliation — Documentation v4.2
+
+**Source file:** `Documentation v4.0.docx`  
+**Internal source title/version:** `PROJECT_CONTEXT.md v4.2`  
+**Repository:** `habibur2475/my-mcp-server`  
+**Baseline audited:** `main`  
+**Working branch:** `docs/reconcile-v4.2`  
+**Audit status:** Initial structural and targeted-content audit; detailed section-by-section reconciliation remains in progress.
+
+## 1. Source-of-truth rules
+
+1. The uploaded DOCX is the source of truth for product intent and decisions unless the user approves a change.
+2. The filename says v4.0, but the document's internal title says PROJECT_CONTEXT.md v4.2. Preserve this discrepancy in document control; do not silently rename the source version.
+3. Do not add tools, services, providers, scale promises, legal conclusions, or security mechanisms merely because they are fashionable.
+4. Preserve the source's Phase 0/1 lean-stack restrictions. Conditional technologies require a real feature trigger, measurable evidence, an owner, security/privacy/cost review, an ADR, and acceptance tests.
+5. Distinguish DECIDED, CONDITIONAL, and OPEN/TBD. Never convert an assumption into an approved production requirement.
+6. Where the source is silent, mark the decision as OPEN/TBD and identify the required owner/evidence rather than inventing a value.
+
+## 2. Current repository structure
+
+The repository groups the 37 numbered source sections into topic files:
+
+| Source sections | Current GitHub location | Initial status |
+|---|---|---|
+| 1–2 | `01-FOUNDATION/` | Present; grouped into two files |
+| 3–5 | `02-ARCHITECTURE/` | Present; 3–4 grouped, 5 separate |
+| 6–7 | `03-PLATFORM-EXPERIENCE/` | Present; grouped into two files |
+| 8–15 | `04-MODULES/` | Present; grouped into three files |
+| 16–23 | `05-DATA-ENGINEERING/` | Present; grouped into two files |
+| 24–33 | `06-PLATFORM-SYSTEMS/` | Present; grouped into four files |
+| 34–35 | `06-PLATFORM-SYSTEMS/04-roadmap-risks-and-success-checklist.md` | Present |
+| 36 | `08-PAGE-CATALOG/` | Present; README plus 13 category tables |
+| 37 | `07-IMPLEMENTATION/01-implementation-specification-acceptance-gates.md` | Present |
+
+Grouping multiple numbered sections in one Markdown file is not inherently incorrect. The important requirement is that every source section remains identifiable, complete, cross-linked, and consistent. The current Master Index places Section 37 before Section 36; this should be reordered to match the source sequence.
+
+## 3. Initial findings
+
+### 3.1 Confirmed structural matches
+
+- All source section numbers 1–37 have a corresponding location in the current documentation structure.
+- The main product modules are represented in the module documentation.
+- Section 16 has a dedicated PostgreSQL design document.
+- Section 37 has a dedicated implementation and acceptance-gates document with subsections 37.0–37.21.
+- Section 36 has a Page Catalog split into 13 Markdown files, with 483 entries recorded in its README.
+- The repository records the source filename/internal-version discrepancy.
+
+### 3.2 Confirmed issues requiring correction or explicit decision
+
+| ID | Area | Finding | Required action |
+|---|---|---|---|
+| AUD-001 | Master Index | Section 37 is listed before Section 36, unlike the source contents order. | Reorder navigation to 34, 35, 36, 37. |
+| AUD-002 | Page Catalog | Many rows use `Not specified in source` for Access Level, Role/Permission and Security Requirements. This is honest source preservation, but it is not a complete authorization design. | Derive page access from the approved Section 29 permission model and Section 37.7 rules; do not guess. |
+| AUD-003 | Security | Section 19 in the current GitHub file is a compact summary and does not, by itself, provide a complete operational security specification. | Reconcile it with Sections 16, 17, 18, 29 and 37.6, 37.7, 37.12, 37.15. |
+| AUD-004 | Roles & Permissions | Current Section 29 summary captures layered roles and core principles, but the full permission catalogue, role-grant workflows, conflict rules and module-level access matrix need cross-checking against the source and Section 37.7. | Build one canonical authorization model and reference it from Page Catalog and module specifications. |
+| AUD-005 | Technology consistency | Earlier discussion proposed additional technologies (for example, a separate OPA-based design) that are not automatically approved by the source. | Retain source-selected defaults unless an ADR proves a change is needed. |
+| AUD-006 | Documentation navigation | The 37 source sections are grouped into fewer topic files. | Keep grouping only where it improves maintainability; preserve explicit numbered headings and a complete index. |
+| AUD-007 | Page Catalog | Section 36 includes guest/public, account, module, staff, affiliate/support and admin page groups. | Verify every source Page ID, route, section assignment and any Section 37 additions against all 13 catalog files. |
+
+## 4. Authorization baseline to preserve during redesign
+
+The source establishes a layered model, not a single role selected during registration:
+
+1. Base roles.
+2. Capability roles.
+3. Resource-scoped memberships.
+4. Entitlements.
+5. Staff roles.
+
+Permission naming convention: `module:resource:action`.
+
+The source also requires server-side permission and scope checks, resource ownership checks, least privilege, staff audit, MFA for sensitive staff/admin access, and centralized role application/approval workflows.
+
+Section 37.7 adds explicit evaluation and conflict rules:
+- Fail closed.
+- Validate principal/account state, resource state, tenant/resource scope, active grant, requested permission, entitlement/limits and policy predicates.
+- Any explicit deny, invalid scope, conflict or missing policy data wins over allow.
+- Do not use “highest role wins”.
+- Entitlement does not grant permission; permission does not bypass a limit or legal policy.
+- Delegation must remain within the grantor's authority and scope.
+- Sensitive financial/high-impact actions require separation of duties/maker-checker where specified.
+- Revocation and role changes must invalidate or version-control cached grants.
+
+The implementation must remain as simple as possible while satisfying these rules. Do not introduce a second or third policy engine without a documented need and ADR.
+
+## 5. Required reconciliation sequence
+
+| Order | Workstream | Exit condition |
+|---:|---|---|
+| 1 | Source-to-GitHub section audit | Each section 1–37 is marked MATCHED, PARTIAL, MISSING, CONFLICT or OPEN, with evidence and file paths. |
+| 2 | Foundation and architecture | Product scope, principles, stack, architecture, monorepo and UI shell agree with the source. |
+| 3 | Platform core and modules | Module roles, features, APIs, events, data ownership and permissions are consistent. |
+| 4 | Data and engineering | Database, runtime, API, security, performance, testing and DevOps are cross-consistent. |
+| 5 | Platform systems | Ports, lifecycle, ecosystem, revenue, economy, roles, navigation, branding, ads and additional systems agree. |
+| 6 | Page Catalog | All source page IDs/routes are accounted for; access policies reference the canonical permission catalogue. |
+| 7 | Implementation specification | Acceptance gates reflect the approved architecture and decisions. |
+| 8 | Final verification | Links, references, duplicated rules, contradictions, missing IDs, and status labels are checked. |
+
+## 6. Change-control and verification rules
+
+- Work on branch `docs/reconcile-v4.2`; do not make unreviewed edits directly to `main`.
+- Update one logical workstream at a time.
+- Fetch the latest file and SHA before every update.
+- After each write, fetch the file again and verify the saved content.
+- Cross-file changes must be checked together before the workstream is marked complete.
+- Keep an explicit change log with the source section, reason, affected files and verification result.
+- Do not claim security is 100% guaranteed. Record concrete controls, tests, operational owners and residual risks.
+
+## 7. Current completion status
+
+This file records the initial structure and targeted-content findings only. It is **not** the final audit of every sentence, table row, route, permission, API or acceptance criterion. The next work must complete the detailed source comparison before broad edits are made.
