@@ -65,6 +65,25 @@ Webhook/reconciliation records required by the source:
 - wallet.reconciliation_items: run/external reference, internal reference, expected/observed amounts, currency, category, status and resolution reference.
 Store only required/redacted callback data or payload hash; retention and raw-body access require privacy/security approval.
 
+### 37.2.1 Migration-readiness acceptance gate
+
+The canonical table catalog is a logical inventory, not executable DDL. Before a table is included in a migration PR, its owner must complete the [Schema Migration Readiness Register](../05-DATA-ENGINEERING/04-schema-migration-readiness.md) for that exact table and attach reviewed SQL.
+
+A table is **READY FOR MIGRATION REVIEW** only when all of the following are evidenced:
+1. Every column has an explicit PostgreSQL type, NULL/NOT NULL, default (or explicit no-default), and generated/identity behavior where applicable.
+2. Primary, foreign, unique and check constraints are named and defined. FK targets are within the same owning schema and shard; every uniqueness rule is safe under the actual partition/shard key.
+3. Index DDL is tied to named query patterns and EXPLAIN/workload evidence. Include unique-key and FK-lookup coverage plus approved hot-path composite/partial indexes. GIN/trigram, partitioning and extensions require measured evidence and approval; do not add blanket indexes.
+4. The accountable schema owner, data class, retention/deletion/legal-hold rule, tenant/scope key and canonical read/write query patterns are recorded.
+5. Migration ordering/dependencies, expand/backfill/validate/switch/contract steps, checkpoint/reconciliation, rollback or forward-fix plan, and production safety are reviewed.
+6. Seed data is versioned, idempotent, owner-attributed and contains no guessed fees, taxes, credentials, secrets, demo users or unapproved provider configuration.
+7. Generated Prisma SQL is reviewed; migration is tested on a representative database, with backup/restore and rollback/forward-fix rehearsal appropriate to its risk.
+
+The source gives an initial logical ERD and migration/seed order, but it does not provide all seven evidence groups for every catalog table. Therefore the 152-row catalog is **NOT** blanket approval to generate or merge migrations. Uncompleted fields remain OPEN; do not infer them from neighboring tables.
+
+Webhook-specific acceptance: `platform.webhook_inbox` must enforce unique(provider_code, provider_event_id) and index the pending-work lookup on (state, next_attempt_at). Store the minimum required/redacted callback data or payload hash; raw-body retention/access remains subject to privacy and security approval.
+
+Finance-specific acceptance: wallet ledger entries are immutable after posting; enforce debit/credit balance per transaction and currency before posting, use linked reversal/compensating entries for corrections, and block all money movement until provider, market, legal and Finance gates pass.
+
 ## 37.3 API, event and webhook contracts
 Contract source: packages/contracts/openapi and packages/contracts/events. OpenAPI generates the TypeScript client. Every endpoint declares method/path, authentication, authorization permission/scope, request/response JSON Schema, validation, status/error codes, idempotency, pagination, side effects, event producer/consumer, PII class and owner.
 
