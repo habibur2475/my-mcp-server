@@ -419,3 +419,15 @@ Created `08-PAGE-CATALOG/13-page-api-permission-ui-state-register.md` with one t
 ### 12.6 Route/surface integrity scan
 
 A structural scan of all 483 Page Catalog rows found two genuine duplicate URL groups requiring product/UX decisions: `/g/[slug]` is assigned to TP092SOC19 (Group Page) and TP077SOC04 (Public Group); `/p/[id]` is assigned to TP075SOC02 (Public Post) and TP085SOC12 (Post Detail). These are recorded as CONFLICT in the Page-to-API/Permission/UI-State Traceability Register. No route was silently renamed. Other repeated Route-cell values such as `Modal` and `Within a thread` are embedded/modal surfaces rather than navigable URL paths. Two rows list multiple intended paths in a single cell and need formatting normalization without dropping either path. Route-level acceptance remains OPEN until the two genuine collisions are resolved. The Jobs source routes `/gigs` and `/talent/[username]` are retained; legacy redirect/alias policy is not specified and remains OPEN.
+
+
+### 13.5 Working-branch verification snapshot — 2026-12-11
+
+- Page Catalog: 12 category files; 483 rows; 483 unique Page IDs; no duplicate IDs; numeric TP001–TP483 sequence has no gaps. This verifies the current catalog's internal ID sequence, not a fresh semantic comparison of every row against the DOCX.
+- Page/API/Permission/UI-State Traceability Register: 483 rows; 483 unique IDs; nine data columns per row.
+- Page-to-API Capability Map: 483 rows; 483 unique IDs; its Page ID set matches the traceability register. Capability descriptions are source-feature excerpts (up to 500 characters); they are not endpoint contracts.
+- Master Index: 37 relative links checked; all targets resolve on the working branch.
+- Freelancing standalone page file is absent; no Freelancing navigation tab remains. Gig routes and pages remain in Jobs; Buyer is the order-side customer context and Freelancer is a Jobs capability.
+- Two genuine Page Catalog route collisions remain OPEN: `/g/[slug]` and `/p/[id]`. Jobs legacy redirect/alias policy also remains OPEN.
+- Branch comparison: `docs/reconcile-v4.2` is 105 commits ahead of `main`, 0 behind; 32 files differ. No merge or pull request has been created.
+- This is documentation and structural verification only. It does not claim that APIs, UI, automated tests, migrations, security controls or production operations have been implemented or executed.
