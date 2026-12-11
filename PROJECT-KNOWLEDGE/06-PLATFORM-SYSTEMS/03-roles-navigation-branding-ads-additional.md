@@ -2,24 +2,90 @@
 
 ## 29. Role and Permission System
 
-The source defines layered roles and permissions rather than relying on a single user-selected role. The Platform Core combines RBAC + ABAC and checks resource ownership for each operation.
+The platform uses additive, layered roles rather than a single role selected by the user at registration. The model combines RBAC with contextual policy checks (ABAC-style attributes) and resource ownership/scope checks. Authentication identifies the principal; the application authorization module decides what that principal may do.
 
-Role layers:
-- **Base:** default identity-level capabilities for an ordinary account.
-- **Capability:** role-based capabilities such as Creator, Seller, Instructor, Contributor or Freelancer, granted through an application/approval workflow where required.
-- **Resource-scoped:** access limited to a particular organization, store, company, group, publication or other resource.
-- **Entitlement:** plan/feature access granted by subscription, purchase or configured entitlement.
-- **Staff:** Moderator, Support, Finance and Admin access, separated from ordinary user capabilities and protected by staff security controls.
+### 29.1 Five role/access layers
 
-Permission naming convention: module:resource:action. Examples from the source include stock:asset:read and stock:asset:upload. Permission assignments have scope and may have start/expiry/revocation metadata. Role applications and approvals are managed centrally.
+1. **Base Role:** Guest → Member → Verified Member (email/phone/ID verification as applicable to the approved workflow).
+2. **Capability Role:** Module-level capability such as Quiz Creator, Forum Trusted/Expert, Seller, Contributor, Employer/Recruiter, Freelancer, Group/Page Admin or API Developer. Assignment follows the relevant application/approval workflow.
+3. **Resource-scoped Membership:** Membership bound to a specific resource, such as Store (Owner/Manager/Staff), Company (Owner/Hiring Manager/Interviewer), Group/Page (Admin/Moderator/Editor), Forum Category Moderator or Team Workspace (Owner/Admin/Member).
+4. **Entitlements:** Plan/purchase-derived limits and feature access, for example stock.download.monthly=300 or quiz.create.max=50. Entitlements are not roles and do not grant permission by themselves.
+5. **Staff Role:** Internal roles such as Support, Moderator, Reviewer (Content/Asset), Finance, Admin and Super Admin. Staff access is separately granted, scoped, audited and protected.
 
-Access principles:
-- Do not trust a role supplied by the client.
-- Derive actor identity from verified authentication context.
-- Check permission and resource scope server-side for every operation.
-- Staff actions are audited; sensitive staff/admin access requires MFA.
-- Use least privilege, time-bounded elevated access and review/revoke workflows.
-- Entitlements are separate from staff/user roles; a subscription does not grant staff authority.
+A person may hold multiple capability roles and scoped memberships at the same time. A grant must record its scope and, where applicable, start time, expiry, revocation state and approver. A user must never be allowed to grant themselves elevated access.
+
+### 29.2 Role acquisition and controls
+
+| Role | Grant / eligibility path in the source | Required control |
+|---|---|---|
+| Quiz Creator | Immediate after verified email | New creators' quizzes receive automatic review before publishing; trusted creators may be fast-tracked. |
+| Forum Expert | Reputation threshold or admin selection | Badge and moderation privileges; privileges remain policy/scope controlled. |
+| Seller | Application + KYC + Store setup | Product review, payout hold and level-based fee policy. |
+| Contributor | Application + approval of 5–10 sample assets + KYC/Tax | Upload review queue and royalty level. The sample count is a source starting rule, not an immutable constant. |
+| Employer/Recruiter | Company verification | Job-post limits and scam checks. |
+| Freelancer | Profile + skill verification | Gig/contract escrow workflow. |
+| Moderator/Reviewer | Staff appointment or trusted-community appointment | Limited to assigned category/queue; every action is audited. |
+| Writer | Immediate after verified email | New writers receive limited distribution; spam/plagiarism checks apply. |
+| Partner Writer | Partner Program application; at least 3 original articles, KYC/Tax form and no policy strike | Earnings hold and quality review; monetization may be suspended under policy. Criteria are source starting rules and require operational approval. |
+| Publication Editor | Invitation by Publication Owner | Access only within that Publication; actions are audited. |
+
+Granting a capability role does not automatically grant every action in that module. Resource ownership, organization/store/publication membership, entitlement, workflow state, region/KYC and other policy predicates still apply.
+
+### 29.3 Permission naming and authorization decision
+
+Permission format: `module:resource:action`.
+
+Examples:
+- `quiz:quiz:publish`
+- `shop:product:update`
+- `stock:asset:upload`
+- `jobs:application:review`
+- `wallet:payout:approve`
+
+**Fail-closed, server-side decision rule:** Allow only when all required conditions pass:
+1. The principal is authenticated and the account is active.
+2. The resource exists and is not blocked/suspended.
+3. The tenant/resource scope matches.
+4. An explicit, current, non-expired grant covers the requested permission.
+5. The relevant entitlement and limit are satisfied.
+6. Every policy predicate (ownership, resource status, KYC, region, trust and workflow state) passes.
+7. Required step-up authentication or dual approval succeeds.
+
+Any explicit deny, invalid scope, conflicting grant, missing policy data or failed step-up/dual approval results in Deny. No “highest role wins” rule applies. Entitlement alone never grants permission; a permission does not bypass a plan limit or legal policy. Multiple grants are additive only inside their own scopes.
+
+### 29.4 Authorization implementation boundary
+
+- Phase 0/1 uses one in-process authorization module inside the NestJS modular monolith. Do not create a separate policy microservice.
+- The authorization library is an OPEN technology decision: choose only after an ADR, a small proof of concept and contract/unit tests. Do not silently assume a specific policy engine.
+- The module exposes one application-owned authorization interface to controllers/use cases. Domain modules must not implement conflicting permission rules independently.
+- Every API operation checks authorization on the server. Frontend navigation/visibility is only a UX filter, never a security boundary.
+- Tests must cover allow, deny, missing grant, expired/revoked grant, wrong tenant/resource scope, ownership failure, entitlement limit, conflicting grants, suspended resource, step-up failure and dual-approval failure.
+- Permission grants, role changes, approvals, revocations and sensitive staff actions are auditable. Grant/revocation changes must invalidate or version-control any authorization cache.
+
+### 29.5 Example permission matrix
+
+This matrix is illustrative and must be expanded into the canonical permission catalogue and resource-scope rules before implementation. “Admin” still means an explicitly granted permission, not unrestricted access by title alone.
+
+| Action | Member | Creator/Seller/Contributor (own scope) | Moderator (assigned scope) | Admin / authorized staff |
+|---|---|---|---|---|
+| Play Quiz / Report content | Allow | Allow | Allow | Allow |
+| Create / publish Quiz | No | Allow within entitlement/limits | Takedown/review only if granted | Allow only with explicit grant |
+| List Product / Fulfil Order | No | Own Store only | Takedown/review only if granted | Allow only with explicit grant |
+| Upload Asset / View own earnings | No | Own assets/account only | Review/reject in assigned queue | Allow only with explicit grant |
+| Lock / Move Thread | Own-thread close only | Own-thread close only | Assigned category/community only | Allow only with explicit grant |
+| Approve payout | No | No | No | Finance-authorized maker/checker; two distinct principals |
+| Write / Publish Article / View earnings | No | Own article; monetization only if Partner-approved | Takedown/demonetize in assigned scope | Allow only with explicit grant |
+
+### 29.6 Staff security requirements
+
+- Least privilege and time-bound elevated access.
+- Impersonation only through an approved, reasoned, time-bound and fully logged workflow.
+- Immutable audit trail for staff actions.
+- Step-up authentication (MFA/2FA) for sensitive actions.
+- Finance payout approval requires separation of duties/dual approval; ordinary Admin role alone must not bypass this control.
+- Staff grants, review, expiry and revocation are centrally managed.
+
+**Cross-reference:** Section 37.6 defines authentication/session lifecycle; Section 37.7 defines permission evaluation, conflict handling and delegation; Section 37.12 defines permission/IDOR acceptance tests. Section 36 Page Catalog must reference this canonical permission model rather than inventing page-specific roles.
 
 ## 30. Dynamic Navigation
 
