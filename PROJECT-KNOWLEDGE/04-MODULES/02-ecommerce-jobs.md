@@ -22,22 +22,31 @@
 - Multi-store checkout creates per-store orders; do not assume a single cross-vendor settlement transaction.
 - Payment provider integration remains behind PaymentPort. Provider selection depends on launch-country eligibility, merchant entity, payout coverage, fees and local compliance.
 
-## 12. Jobs and Freelance Marketplace
+## 12. Jobs and Gig Marketplace
 
-Jobs and Freelancing are **two distinct user-facing modules** in the platform navigation. They may share the Phase 0/1 Jobs bounded context and PostgreSQL `jobs.*` schema; a separate microservice or database schema is not implied.
+Jobs is the single top-level module for employment listings and the gig/service marketplace. Gig discovery, provider profiles, orders, delivery, contracts, milestones and disputes remain inside the Jobs module and its `jobs.*` bounded context. There is no separate Freelancing module, module tab, manifest or service.
 
-- **Jobs** owns job discovery, applications, employer/recruiter workflows and hiring pipelines.
-- **Freelancing** owns service/gig discovery, freelancer profiles, client orders, seller service management, contracts, milestones, delivery/revisions and disputes.
+### Employment workflow
+- Job seekers discover vacancies, maintain their job profiles/resumes, apply and track applications.
+- Employers/recruiters manage company profiles, job postings, applicant pipelines, interviews, offers and hiring analytics through approved company-scoped memberships and permissions.
 
-The original Documentation v4.0 Page Catalog grouped Gigs under Jobs & Gigs. The standalone Freelancing page family is a user-directed product addition, recorded separately in `08-PAGE-CATALOG/07-freelancing.md`. Original TP293JOB08–TP295JOB10 and TP307JOB22 remain unchanged for source traceability.
+### Gig marketplace workflow
+- **Buyer:** an authenticated member who orders a gig/service. Buyer is the customer side of an order/contract, not a standalone global role.
+- **Freelancer:** the service provider/seller. Freelancer is a capability role granted through the approved profile and skill-verification workflow; seller actions are restricted to the provider's own gigs and contracts.
+- Public discovery and provider profiles are represented by the source Page Catalog entries Gigs Home (TP293JOB08), Gig Detail (TP294JOB09) and Talent Profile (TP295JOB10).
+- Buyer order history and delivery/revision/review workflow are represented by Gig Orders (TP307JOB22).
+- Gig Studio (TP321JOB36) is the seller workspace for creating/managing gigs and handling seller-side orders.
+- Gigs Moderation and Gig Disputes (TP331JOB46 and TP332JOB47) provide the staff review and dispute/mediation surfaces.
+- The source-defined `jobs.gigs`, `jobs.contracts` and `jobs.milestones` remain in the Jobs bounded context. Do not create separate module navigation, schema or microservice for Freelancing.
+- Exact buyer/seller action permissions, contract/milestone transition rules and any additional page requirements remain OPEN until approved in Sections 29 and 37.4.
 
 ### Main capabilities
 - Company and employer profiles; job listings; search, filters and saved jobs.
 - Candidate profiles, resumes, skills, applications and application status tracking.
 - Application pipeline: Applied → Screening → Interview → Offer → Hired/Rejected.
 - Interview scheduling (calendar sync/video link) and in-app communication.
-- Freelance gigs/services, client orders/contracts and milestone-based delivery.
-- Escrow-backed payment flow, delivery review, revisions, completion and dispute handling.
+- Gig discovery, provider profiles, buyer orders, seller gig management, delivery/revisions, contracts and milestone-based completion.
+- Escrow-backed payment flow, delivery review, revisions, completion and dispute handling, subject to legal/provider/Finance gates.
 - Job alerts, company reviews, salary insights and resume builder (templates/PDF).
 - Employer branding, sponsored/featured jobs, subscription plans and ATS export.
 - Fake-job/scam detection and verified-company badges.
