@@ -220,3 +220,49 @@ The edited module files must be fetched again from `docs/reconcile-v4.2` and che
 ### 10.3 Verification and exit status
 
 The updated database design file must be fetched again and checked for the inserted subsections. Section 16 remains **PARTIAL** until its source table catalog and detailed constraints are fully reconciled. Sections 17–23 are **document-matched** but retain production evidence gates and cross-reference validation. No changes were made to `main`.
+
+
+## 11. Detailed audit — Sections 24–35
+
+**Audit scope:** Source DOCX Sections 24–35 (Ports & Adapters, Module Lifecycle, Ecosystem, Revenue, Economy, Roles, Navigation, Branding, Ads, Additional Systems, Roadmap and Risks).
+
+| Section | GitHub location | Status | Findings / disposition |
+|---|---|---|---|
+| 24. Ports & Adapters | `06-PLATFORM-SYSTEMS/01-ports-modules-ecosystem.md` | MATCHED | Used integrations only, contract tests, vendor-neutral domain IDs, PostgreSQL source of truth and conditional adapter selection are represented. |
+| 25. Module Lifecycle | Same file, Section 25 | MATCHED | Manifest, module generator, schema ownership, feature-flagged release, disable/archive lifecycle, dependency boundaries, event compatibility and API deprecation are represented. Retention example remains illustrative. |
+| 26. Ecosystem | Same file, Section 26 | MATCHED — product/legal gates remain | Shared account/profile/wallet/subscription/notifications/search/reputation/Creator Hub and cross-module flows are represented. Wallet Earnings includes Quiz Prize; that depends on the unresolved paid-entry quiz policy in Section 9. |
+| 27. Revenue Model | `06-PLATFORM-SYSTEMS/02-revenue-wallet-economy.md` | MATCHED — assumptions only | Revenue streams, subscription tiers, example prices and percentages are represented as starting assumptions, not approved commercial terms. |
+| 28. Economy System | Same file, Section 28 | MATCHED — launch gates open | Cash/Credits/Pending/Escrow/XP separation, Fee Engine, payout/KYC/tax, anti-abuse, finance reconciliation and immutable ledger authority are represented. Real-money features remain disabled until market/provider/Finance/Legal gates are signed. |
+| 29. Roles & Permissions | `06-PLATFORM-SYSTEMS/03-roles-navigation-branding-ads-additional.md` | EXPANDED AND ALIGNED | The earlier GitHub summary lacked acquisition workflows, resource-scoped examples, sample permission matrix and implementation boundary. These are now included, including all five source layers, grant paths, fail-closed decision, in-process NestJS authorization module, open library ADR, scope tests, staff controls and Finance dual approval. Section 37.7 now explicitly references this canonical model. |
+| 30. Dynamic Navigation | Same file, Section 30 | EXPANDED | Added L1/L2/L3 navigation layers, resolution formula, module switching lifecycle, role/entitlement/flag/region filtering, customization, deep links, keyboard/accessibility and contextual Create behavior. |
+| 31. Branding & Color | Same file, Section 31 | EXPANDED | Added source module accent tokens, semantic colors, 60/30/10 and OKLCH guidance, contrast requirements, non-color cues, dynamic CSS token mapping, typography, icon, shape, motion and brand asset requirements. Actual component contrast still requires testing. |
+| 32. Ads | Same file, Section 32 | EXPANDED | Added native delivery flow, module ad formats, placement configuration shape, default-OFF rule, prohibited placements, Admin/Advertiser controls, user privacy controls, targeting restrictions, invalid-traffic and billing safeguards. Example numeric placement values remain unapproved placeholders. |
+| 33. Additional Systems | Same file, Section 33 | MATCHED — phase labels are planning guidance | Trust & Safety, Support, Unified Inbox, Reviews/Reputation, KYC, Admin/CMS, Growth, Developer Platform, Data/Experimentation, Privacy, IP/Legal, Search, Reliability/DR, FinOps and Mobile are represented. |
+| 34. Roadmap | `06-PLATFORM-SYSTEMS/04-roadmap-risks-and-success-checklist.md` | MATCHED — estimates only | Phase order, approximate durations, deliverables, core team and release gates are represented as planning assumptions, not commitments. |
+| 35. Risks & Checklist | Same file, Section 35 | CORRECTED | The source says “AI Filter from day one” in the risk table, which conflicts with its Phase 0/1 ban on Python/ML. GitHub now requires Report + Rate Limit for the first public release and gates AI filtering to a later approved feature with review, evaluation, measurable benefit and ADR. |
+
+### 11.1 Security/authorization decisions now made consistent
+
+- Keep one in-process NestJS authorization module for Phase 0/1; do not create a separate policy microservice.
+- Keep the authorization-library choice OPEN until an ADR and proof of concept select it. No unverified policy engine is declared as selected.
+- Use one canonical permission naming scheme: module:resource:action.
+- Keep Base Role, Capability Role, Resource-scoped Membership, Entitlement and Staff Role distinct.
+- Never treat a plan entitlement as permission or a navigation-hidden item as access control.
+- Enforce resource/tenant scope and ownership server-side; fail closed on missing/conflicting data.
+- Staff access is least-privilege, time-bound, audited and step-up protected; payout approval requires distinct Finance maker/checker principals.
+- Section 36 must reference the canonical Section 29 permission catalogue; do not invent page-specific role names.
+
+### 11.2 Remaining OPEN items
+
+1. Authorization library selection and proof-of-concept result.
+2. Final role/permission catalogue for every module and resource/action.
+3. Paid-entry/prize quiz policy and any connected wallet/revenue flow.
+4. Brand name/logo and final choice between Plus Jakarta Sans and Sora; Lucide vs. Phosphor icon library.
+5. Actual WCAG contrast verification in rendered components.
+6. Ads launch market, advertiser verification, permitted categories, targeting/consent, pricing, cadence, measurement and legal approvals.
+7. Finance/provider/legal approval for all real-money, escrow, payout, tax and fee settings.
+8. Confirm that the roadmap's Phase 0/1 scope is achievable with the available team and evidence; estimates are not guarantees.
+
+### 11.3 Verification and exit status
+
+The role/navigation/branding/ads file, Section 37 implementation file and roadmap file were fetched again after edits. The saved content was checked for the added role acquisition, fail-closed rule, Finance dual approval, navigation formula, brand tokens, ad controls, authorization cross-reference and AI phase gate. Sections 24–35 are **document-matched/expanded**, but the OPEN decisions above prevent treating the platform-wide systems as fully implementation-ready. No changes were made to `main`.
