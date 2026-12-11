@@ -29,7 +29,7 @@ The repository groups the 37 numbered source sections into topic files:
 | 16–23 | `05-DATA-ENGINEERING/` | Present; grouped into two files |
 | 24–33 | `06-PLATFORM-SYSTEMS/` | Present; grouped into four files |
 | 34–35 | `06-PLATFORM-SYSTEMS/04-roadmap-risks-and-success-checklist.md` | Present |
-| 36 | `08-PAGE-CATALOG/` | Present; README plus 13 category tables |
+| 36 | `08-PAGE-CATALOG/` | Present; README plus 12 category tables |
 | 37 | `07-IMPLEMENTATION/01-implementation-specification-acceptance-gates.md` | Present |
 
 Grouping multiple numbered sections in one Markdown file is not inherently incorrect. The important requirement is that every source section remains identifiable, complete, cross-linked, and consistent. The current Master Index places Section 37 before Section 36; this should be reordered to match the source sequence.
@@ -393,13 +393,12 @@ Section 37 is **PARTIAL**: all numbered subsections exist and the critical cross
 - Section 29.7 remains open for HR/People Operations, Instructor/Course Owner, Advertiser Account Member and Affiliate; no global Base Roles were invented for them.
 
 
-### 10.6 Section 37.4 Freelancing page-family correction — 2026-12-11
+### 10.6 Section 37.4 Jobs gig-marketplace classification correction — 2026-12-11
 
-- User explicitly required Freelancing to exist as a distinct named page/module family; an empty `07-freelancing.md` was not acceptable.
-- Reconciled the original source: Section 36.11 groups Gigs Home (TP293JOB08), Gig Detail (TP294JOB09), Talent Profile (TP295JOB10) and Gig Orders (TP307JOB22) under Jobs & Gigs. Section 12 describes one Jobs and Freelance Marketplace, while Section 29.2 explicitly defines Freelancer as a Capability Role acquired through profile + skill verification. Section 16 defines `jobs.gigs`, `jobs.contracts` and `jobs.milestones`.
-- Added 13 user-directed, append-only standalone Freelancing page IDs TP484FRE01–TP496FRE13, covering the dedicated landing/discovery, service detail, freelancer directory/profile, seller dashboard/service management, client/seller orders, contract/milestone workspace and dispute surface. These are clearly labelled as product additions, not original source rows.
-- Updated the Page Catalog README total from 483 to 496 rows. The existing Jobs gig rows and IDs remain unchanged for source traceability.
-- Updated the UI Shell module tabs and Jobs/Freelancing module description to show separate top-level experiences while retaining the shared Phase 0/1 `jobs.*` bounded context. No separate service/schema is implied.
-- Added Freelancing=Create Service to contextual Create navigation; seller access remains gated by the source-defined Freelancer capability role and server-side resource scope.
-- Exact Freelancing action permission IDs, route redirects from `/gigs` and `/talent`, service publication state machine, package schema and contract/milestone transition matrix remain OPEN. Escrow/payout/dispute money movement remains subject to provider/legal/KYC/Finance gates.
-- Page catalog count is now 496 (483 existing + 13 additions); IDs are append-only and must be revalidated for uniqueness across all 13 category files before closing Section 37.4.
+- The earlier reconciliation incorrectly introduced a standalone Freelancing module, navigation tab and page-catalog file. This was not part of the source structure and is withdrawn.
+- Documentation v4.0 groups Gigs under Jobs & Gigs. The existing source Page IDs TP293JOB08 (Gigs Home), TP294JOB09 (Gig Detail), TP295JOB10 (Talent Profile) and TP307JOB22 (Gig Orders) remain in the Jobs catalog and are the canonical page entries.
+- Buyer describes the authenticated customer side of a gig order/contract; it is not a separate global role. Freelancer is the service-provider capability role described by Section 29.2, not a separate module.
+- Seller-side gig management is represented by TP321JOB36 (Gig Studio); staff moderation and dispute handling remain TP331JOB46 and TP332JOB47.
+- Deleted the user-directed, non-source page family TP484FRE01–TP496FRE13 rather than preserving speculative duplicate pages. The Page Catalog returns to 483 rows across 12 category files; original source Page IDs remain unchanged.
+- Updated the Jobs module description, UI Shell navigation and Jobs Page Catalog notes to keep all gig workflows under Jobs. No separate Freelancing module, manifest, navigation item, schema or service is approved.
+- Buyer/seller action permissions, exact API contracts and contract/milestone transition rules remain OPEN for the Section 37.4 mapping. Financial movement remains subject to provider/legal/KYC/Finance gates.
