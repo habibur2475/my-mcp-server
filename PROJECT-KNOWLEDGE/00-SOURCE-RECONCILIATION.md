@@ -675,3 +675,27 @@ Organization lifecycle requirements are source-defined; invitation expiry and gr
 ### 23.3 Cross-document updates
 
 The Master Index links the new conditional workflow document. DEC-010 in Documentation Readiness now records the completed conditional design documentation while retaining Product/Legal/Security approval as OPEN.
+
+
+## 24. Trust & Safety, moderation and appeals specification — 2026-12-11
+
+Created `04-MODULES/05-trust-safety-moderation-and-appeals.md` from source Sections 7, 19, 29, 32, 36, 37.5 and 37.19–37.21.
+
+### 24.1 Added
+
+- Report intake, triage, assignment, evidence review, action/no-action and closure lifecycle.
+- Explicit moderation target/account states and immutable decision/audit requirements.
+- Human-review boundary for high-impact/permanent enforcement, payout/fraud conclusions and legal takedown.
+- Appeal lifecycle, reviewer conflict/independence and notification requirements.
+- Least-privilege evidence access, reporter safety, anti-retaliation and retention/legal-hold boundary.
+- Notice/takedown/counter-notice, repeat-infringer and creator-rights workflow requirements.
+- Child-safety escalation controls and market-specific approval requirements.
+- Cross-module enforcement ownership and test matrix.
+
+### 24.2 Limits preserved
+
+Policy reason-code taxonomy, appeal windows, queue priority, staffing, child-safety escalation, evidence retention, legal notice deadlines and automated classifier activation remain OPEN. No foreign-law compliance claim, legal deadline or deployed moderation capability is asserted.
+
+### 24.3 Cross-document updates
+
+The Master Index links the new Trust & Safety specification. The Documentation Readiness operations section references it while retaining policy/legal/implementation evidence as OPEN.
