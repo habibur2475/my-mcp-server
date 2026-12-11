@@ -1,6 +1,6 @@
 # Page Catalog — Master Index
 
-The Page Catalog is maintained in **13 separate Markdown files**. Each category has its own table; categories are not merged.
+The Page Catalog is maintained in **12 separate Markdown files**. Each category has its own table; categories are not merged.
 
 Each table uses these 12 columns: Page ID; Page Name; Route / URL; Access Level; Required Role / Permission; Page Purpose; Required Components; Required Features & Actions; UI / UX Requirements; Loading, Empty, Error & Success States; Security Requirements; Related Pages.
 
@@ -29,7 +29,7 @@ Each table uses these 12 columns: Page ID; Page Name; Route / URL; Access Level;
 - The source grouped Gigs under Jobs & Gigs. The separate Freelancing catalog creates the requested top-level user experience while retaining the shared `jobs.*` data domain.
 - Original Jobs gig IDs remain unchanged for source traceability.
 
-**Total:** 496 page rows; 0 duplicate IDs; 0 missing IDs.
+**Total:** 483 page rows; 0 duplicate IDs; 0 missing IDs.
 
 
 ## Access classification and authorization boundary
