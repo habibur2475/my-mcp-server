@@ -535,3 +535,28 @@ The source contains five endpoint examples and five event examples, not a comple
 ### 17.3 Readiness and verification
 
 TECH-003, TECH-004 and TECH-005 were updated to reflect partial documentation and remaining owner/implementation evidence. The existing Master Index already links the API/Event/Webhook Contract Register. This documentation update does not create OpenAPI files, generated clients, runtime handlers, event consumers, provider adapters or test execution evidence.
+
+
+## 18. Authorization and access-control specification — 2026-12-11
+
+Created `06-PLATFORM-SYSTEMS/06-authorization-access-control-specification.md` from source Sections 7, 19, 29, 36, 37.6, 37.7 and 37.12.
+
+### 18.1 Documented
+
+- Five separate access layers: Base Role, Capability Role, Resource-scoped Membership, Entitlement and Staff Role.
+- Source-defined role acquisition paths and controls.
+- The five permission identifiers explicitly named by the source, preserving the `shop` module segment.
+- Ordered fail-closed authorization evaluation, tenant/resource scope and ownership checks.
+- Delegation limits, temporary elevation, break-glass, impersonation and maker/checker separation.
+- Unresolved HR/People Operations, Instructor/Course Owner, Advertiser Account Member, Affiliate and other grant paths.
+- Authorization cache/revocation requirements without assuming Redis or a TTL.
+- Identity Platform mapping, session/device boundary and recovery flow.
+- Required audit events, security tests and implementation acceptance gate.
+
+### 18.2 Open items preserved
+
+The full permission ID catalogue cannot be completed from five source examples alone. Exact per-operation permissions must be derived from approved API operations and resource ownership. HR/LMS/Ads/Affiliate grant paths require owner decisions. The authorization library and identity session/revocation model require ADR/provider evidence. No authorization code or test execution is claimed.
+
+### 18.3 Cross-document updates
+
+The Master Index links the new specification. DEC-005 and TECH-009 in Documentation Readiness now reference it while retaining OPEN/PARTIAL status. This remains a documentation-only update.
