@@ -95,6 +95,34 @@ Module navigation is registered through the Module Manifest. The user can custom
 
 Navigation must respect permissions and feature flags. Hiding a tab is not an authorization control; APIs still enforce permissions.
 
+### 30.1 Navigation layers and resolution
+
+- **L1 — Module Tabs:** horizontally scrollable tabs below the TopBar; identify the active module; customizable reorder/hide/pin, active accent and badges.
+- **L2 — Contextual Navigation:** mobile Bottom Bar; tablet/desktop contextual left Sidebar; maximum five primary items and changes when L1 changes.
+- **L3 — In-page Navigation:** local sub-tabs, filters and breadcrumbs; remains inside the page/module rather than becoming Shell navigation.
+
+When a user selects an L1 tab, the Shell reads its Module Manifest, updates the module/theme token, renders the permitted L2 navigation, restores that module's last route and scroll position, then prefetches the next likely page. Skeleton precedes content.
+
+Resolved navigation formula:
+
+resolvedNav = ManifestNav ∩ (Role ∧ Entitlement ∧ FeatureFlag ∧ Region) → AdminDefaultOrder → UserOverride
+
+Admin controls include default tab order, module enable/disable by region/plan/role, “New” badges, A/B tests and announcement chips.
+
+### 30.2 Detailed navigation UX and accessibility
+
+- L2 has 3–5 items, each with a persistent icon and label; active item uses the module accent and may show unread/cart/notification badges.
+- Re-tapping the active item: first scrolls to top; a subsequent tap refreshes; if not at the module root, return to the root as specified by the module interaction.
+- Optional context-aware Create (+): Social=Post, Quiz=Create Quiz, Forum=Ask, Shop=List Product, Jobs=Post Job, Stock=Upload.
+- On downward scroll, TopBar may compact and L2 may hide; upward scroll restores them. L1 remains sticky.
+- Tab overflow uses edge fade and desktop arrows; auto-center the active tab and show a one-time swipe hint to new users.
+- Hidden tabs remain reachable through More; at least one module tab must remain visible.
+- Role-aware entries use manifest requirements (Seller → Seller Hub, Contributor → Contribute, Employer → Hiring). This is display logic only; API authorization remains mandatory.
+- Deep links use /{module}/{...}; browser Back follows the module history; shared URLs remain canonical.
+- Accessibility: tablist/tab semantics, aria-current, arrow/Home/End keyboard navigation, visible focus, 44px+ touch targets and reduced-motion support.
+- Desktop shortcuts: g + module key, / for Search, c for Create and ? for shortcut help.
+
+
 ## 31. Branding and Color System
 
 The source calls for a token-based design system: color, spacing (4px grid), radius, shadow and typography via CSS variables. Support Light, Dark and High-contrast themes. Fonts specified: Inter for UI, Plus Jakarta Sans for headings, Noto Sans family fallback for Bengali, Arabic, Devanagari and other scripts. Use font-display: swap.
@@ -102,6 +130,45 @@ The source calls for a token-based design system: color, spacing (4px grid), rad
 Shared UI components include Button, Input, Select, Modal, Drawer, Toast, Tabs, Card, Ads Card, Avatar, Badge, Skeleton, Table, DataGrid, Chart, RichTextEditor, ImageUploader, InfiniteList, EmptyState and ErrorState.
 
 Every list needs Skeleton Loading, Infinite Scroll/Virtualization, Empty State and Error + Retry states. Support accessibility and responsive layouts.
+
+
+### 31.1 Module accent tokens and design rules
+
+| Role / module | Initial token | Intended use |
+|---|---|---|
+| Brand Primary | Indigo #4F46E5 | Logo, global CTA and TopBar |
+| Neutral Ink | Slate #0F172A → #F8FAFC | Text, surfaces and borders; neutral remains dominant |
+| Social | Blue #2563EB | Social module accent |
+| Quiz | Violet #7C3AED | Quiz module accent |
+| Forum | Teal #0D9488 | Forum module accent |
+| Shop | Orange #EA580C | Shop module accent |
+| Jobs | Green #16A34A | Jobs module accent |
+| Stock Media | Rose #DB2777 | Stock module accent |
+| Tools | Graphite #475569 | Tools module accent |
+| Blog | Gold #CA8A04 (text: #A16207) | Blog module accent |
+| Semantic | Success #15803D; Warning #B45309; Danger #DC2626; Info #0369A1 | Status only, always paired with icon/label |
+
+These are initial source tokens, not proof of accessible contrast. Verify every foreground/background pair in the actual component states before release.
+
+Design rules:
+1. 60/30/10 is a visual starting ratio: neutral/surface-brand/accent; do not treat it as a rigid per-component requirement.
+2. Generate consistent accent scales in OKLCH with 50–950 tints/shades; verify contrast after generation.
+3. Meet WCAG 2.2 AA contrast: normal text ≥4.5:1; large text and relevant UI components ≥3:1. Choose black/white text over accents only after contrast testing.
+4. Never use color as the only signal; pair with icon, label or pattern.
+5. Keep accents to active tabs, primary actions, links, chart series and focus rings; do not flood card backgrounds with accent colors.
+6. Dark mode uses a separate surface scale (source examples #0B1020 → #1E293B); elevation uses lighter surfaces; adjust accents for contrast.
+7. Sponsored/Ad labels use neutral styling and explicit “Sponsored” text, not module brand color.
+
+Dynamic theming uses the Shell's data-module attribute to set CSS variables such as --accent-500, --accent-600 and --accent-soft. Components consume tokens, not module-specific hard-coded colors.
+
+### 31.2 Typography, icons, shape and motion
+
+- UI font: Inter; Heading/Display: Plus Jakarta Sans (or Sora, to be decided); Code: JetBrains Mono; fallback: Noto Sans for Bengali, Arabic and Devanagari. Type scale: 12/14/16/20/24/32/48; line-height 1.4–1.6.
+- Select one icon library (Lucide or Phosphor — decision still open), 24px grid, 1.5px stroke and one distinctive glyph per module.
+- Use a 4px spacing grid, 8/12/16px radius and two card-elevation levels.
+- Motion: 120–240ms ease-out; tab switch cross-fade + subtle slide; honor prefers-reduced-motion.
+- Keep illustration style consistent; use branded empty/error-state illustrations and inclusive real-world photography.
+- Brand asset set: primary/mono/icon-only logos, safe area, favicon, OG-image generator, app icon, brand guideline PDF and Figma library.
 
 ## 32. Ads Platform
 
@@ -114,6 +181,55 @@ The source describes a phased advertising system:
 - AdDemandPort allows the platform's own ad server by default and optional Google Ad Manager/Prebid adapters if justified.
 
 The later implementation specification adds required safeguards: market/legal/privacy/Finance approval before paid or personalized delivery; explicit sponsored disclosure; budget reservation and idempotency; event deduplication/validation; billable-event definitions; ledger-based charges/refunds/adjustments; user hide/report/“why shown” controls; audit trail; contextual/minimal privacy default; no sensitive-category or child targeting until explicit legal/consent review. Ad events alone do not debit a wallet.
+
+
+### 32.1 Native ad delivery contract
+
+1. A module feed/list API request arrives (for example, GET /social/feed?cursor=...).
+2. Feed Service reads an Admin-configured Ad Slot Plan.
+3. The NestJS AdDecision module filters eligible campaigns by targeting policy, budget, pacing, frequency cap and policy status. A sample auction score is Bid × Predicted CTR × Quality; the model/weights are not approved constants.
+4. The winning ad returns in the module's card schema as a sponsored variant and is inserted server-side into the feed response; do not require a separate client fetch.
+5. The module's own UI component renders it. Impression/click/hide/report use versioned event contracts. Viewability thresholds, time windows and analytics sink require product/privacy approval and measured volume.
+6. Pacing, billing and fraud checks update from validated events.
+
+### 32.2 Module ad formats
+
+| Surface | Ad formats described by the source |
+|---|---|
+| Social | Promoted post (text/image/video/carousel), Story Ad, Page Promotion |
+| Quiz | Sponsored/Branded Quiz, Prize Sponsor |
+| Forum | Promoted Thread/Announcement, Sponsored Category Banner |
+| Shop | Sponsored Product/Store, Search Ad |
+| Jobs | Promoted/Featured Job, Company Spotlight |
+| Stock Media | Sponsored Asset/Collection, Contributor Spotlight |
+| Tools | Sponsored Tool/App Listing |
+| Global Search | Sponsored Result |
+| Blog | Promoted Article, in-article native slot, Sponsored Newsletter |
+| Optional | Rewarded Video and limited Interstitial; not enabled by default |
+
+Boost is the simplest campaign entry point: the owner selects an existing post/product/job/asset/quiz, then audience, budget and payment. This does not bypass ad review, payment/provider eligibility or legal gates.
+
+### 32.3 Placement configuration and administration
+
+The source's example placement object (module, surface, enabled, firstAdAfter, pattern, minGapItems, maxAdsPerSession, floorCpm, exclude, regions, fallback) describes configuration shape only. Its sample cadence, caps, CPM floor, age and region values are unapproved placeholders. Ads remain OFF by default until product, privacy, legal and Finance approvals plus a measurement plan exist.
+
+Configuration is scoped by Module × Surface × Plan × Region × Role, supports feature-flag/config changes and A/B testing. Prohibited placements include Checkout, Payment/Wallet, Messenger Chat, Account/Security Settings and children's accounts.
+
+Admin capabilities: global kill switch; module/surface enable/disable; cadence/density caps; floor price; house-ad fallback; AI+human review queue; advertiser verification; blocked categories/keywords/domains; brand-safety rules; fill rate/eCPM/CTR/revenue per session/hide-report rate/retention reporting; credit limits, refunds/make-goods, invoices and tax controls.
+
+### 32.4 Advertiser controls, user controls and policy
+
+- Campaign structure: Campaign → Ad Set → Ad; objectives may include awareness, traffic, engagement, leads, sales, applications and downloads.
+- Targeting is future/disabled by default. Use contextual/minimized signals only after market/privacy review. Do not enable age, sensitive-category, behavior/module-interest, custom/lookalike, retargeting or cross-site-ID targeting until Legal/Privacy approves purpose/consent, age/region controls, opt-out and retention evidence.
+- Budget/bidding options described by the source include daily/lifetime budget, CPM/CPC/CPA, auto-bid, schedule and frequency cap; these are product options, not approved launch settings.
+- Creative uses module-specific templates and live preview; A/B variants require approved measurement.
+- Reporting may include impressions, reach, clicks, CTR, conversions, CPA, spend and frequency; export/API is a later advertiser capability.
+- User controls include “Why am I seeing this ad?”, Hide/Report and ad-topic/personalization preferences. Personalization/retargeting stays disabled by default, with consent/opt-out withdrawal history and contextual fallback.
+- Pro/Team ad-free entitlement must be enforced server-side.
+- Prohibited ad content includes fraud, misinformation, adult content, weapons/drugs, illegal products and hate content; landing pages require review.
+- Invalid traffic handling must be idempotent, deduplicated, server-side and auditable. Do not automatically refund solely on an unreviewed model decision.
+- Sponsored label and advertiser identity must be clear. Ad-library/archive/retention obligations depend on the approved market legal matrix.
+- AdDemandPort defaults to the platform's own ad server; Google Ad Manager/Prebid are optional adapters only if justified.
 
 ## 33. Additional Systems Required for Completeness
 
