@@ -266,3 +266,8 @@ Admin capabilities: global kill switch; module/surface enable/disable; cadence/d
 | Mobile Apps | Retention | PWA first; React Native (Expo) later | 7 |
 
 The phase labels are roadmap guidance from the source, not independent approval to implement every system.
+
+
+### 29.8 Canonical permission catalogue status
+
+The source-named permission examples and the actions shown in the Section 29.5 matrix are tracked in [`05-canonical-permission-catalogue.md`](./05-canonical-permission-catalogue.md). Only the five permission IDs explicitly named by the source are marked `SOURCE_EXAMPLE`; unnamed matrix actions remain `NOT DEFINED`. This draft is intentionally not a complete API authorization contract. Each API route/use case must be mapped to an approved permission ID, resource scope, ownership rule, entitlement/policy checks, audit event and tests before release.
