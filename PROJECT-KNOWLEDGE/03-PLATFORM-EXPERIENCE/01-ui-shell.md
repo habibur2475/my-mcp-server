@@ -3,13 +3,13 @@
 ## 6.1 Layout layers
 
 - **TopBar (always at the top, sticky):** Logo, global search, quick actions (Create +, Messages, Notifications, Cart, Wallet), Profile menu, and Theme/Language switch.
-- **Module Tab Bar (directly below the TopBar):** Social, Quiz, Forum, Shop, Jobs, Stock, Blog, and Tools. It scrolls horizontally and supports swipe/drag on mobile and desktop. The active tab is highlighted. Users can reorder tabs by drag-and-drop and hide/show them. Preferences are saved to the user profile and synchronized through the cloud.
+- **Module Tab Bar (directly below the TopBar):** Social, Quiz, Forum, Shop, Jobs, Freelancing, Stock, Blog, and Tools. It scrolls horizontally and supports swipe/drag on mobile and desktop. The active tab is highlighted. Users can reorder tabs by drag-and-drop and hide/show them. Preferences are saved to the user profile and synchronized through the cloud.
 - **Contextual Bottom Navigation:** The menu at the bottom changes according to the active module.
 - **Desktop layout:** Replace the Bottom Navigation with a contextual left sidebar and show a right-side Widgets Panel (Trending, Suggestions).
 
 ## 6.2 Technical implementation
 
-- **Module Registry:** Each module registers itself through a configuration object containing: id, label, icon, route, bottomNav[], permissions, and featureFlag. Adding a module should require one configuration file, not changes to Shell code.
+- **Module Registry:** Each module registers itself through a configuration object containing: id, label, icon, route, bottomNav[], permissions, and featureFlag. Freelancing has its own module manifest and route namespace; it shares the Jobs domain data in Phase 0/1 rather than requiring a separate service or database schema. Adding a module should require one configuration file, not changes to Shell code.
 - **Tab Bar:** Use CSS overflow-x: auto and scroll-snap-type: x proximity. Automatically center the active tab. Use dnd-kit for customization.
 - Save tab customization in user_preferences.tab_layout (JSONB).
 - Use route prefetching and module-level code splitting so tab changes feel immediate.
