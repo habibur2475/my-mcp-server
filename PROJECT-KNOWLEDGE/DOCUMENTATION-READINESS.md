@@ -52,7 +52,7 @@ These are not to be resolved by silently inventing requirements.
 | DEC-007 | Select API contract authoring and generation source of truth | Sections 18, 37.3 | Approved Zod/OpenAPI/JSON Schema pipeline and drift-test rule |
 | DEC-008 | Select authorization library, if one is needed | Sections 29 and 37.7 | ADR and proof of concept; the Phase 0/1 boundary remains the in-process NestJS Authorization Module |
 | DEC-009 | Finalize brand name, logo, typography and icon library | Section 31 | Approved brand decision record and design tokens |
-| DEC-010 | Approve exact module scope and phase for HRMS/LMS/Developer Platform and other conditional systems | Sections 33, 37.10–37.11 | Product scope decision, owner, data classification and acceptance criteria |
+| DEC-010 | Approve exact module scope and phase for HRMS/LMS/Developer Platform and other conditional systems | Sections 33, 37.10–37.11 | **DOCUMENTED AS CONDITIONAL:** Organization membership, HRMS and LMS workflows, ownership, states, tests and release gates are documented in [Organization, HRMS and LMS Conditional Workflows](04-MODULES/04-organization-hrms-lms-conditional-workflows.md). Product/Legal/Security owners must approve phase, scope, audience, data and roles before scaffold; HRMS/LMS remain deferred |
 
 ## 4. Technical and data contracts still requiring completion
 
