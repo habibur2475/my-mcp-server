@@ -599,3 +599,17 @@ A page row is not implementation-ready until its owner records:
 - Buyer is the customer side of a gig/order; Freelancer is a Jobs capability/provider. Neither creates a separate top-level Freelancing module.
 - Money-related flows remain subject to Finance, Security, Legal and provider approval gates.
 - This register complements, and does not supersede, the Page Catalog, Section 29 permission catalogue, API/Event/Webhook Contract Register, or Section 37 implementation gates.
+
+
+## 10. Route and surface integrity findings
+
+A structural scan of all 483 Page Catalog rows found **two actual duplicate route groups** requiring product/UX owner review. They are preserved as source data and must not be silently renamed:
+
+| Route | Page IDs | Page names | Status / required decision |
+|---|---|---|---|
+| `/g/[slug]` | TP092SOC19; TP077SOC04 | Group Page; Public Group | CONFLICT — confirm whether these are the same page, two states of one page, or distinct routes. |
+| `/p/[id]` | TP075SOC02; TP085SOC12 | Public Post; Post Detail | CONFLICT — confirm whether these are the same page, two states of one page, or distinct routes. |
+
+The following Route-column values are descriptive embedded surfaces, not navigable URL paths; they should be interpreted as component/modal placement, not as literal routes: `Modal`, `Within a thread`, `Within Article`, `Within Editor` and `Within Product Detail`. The sitemap/robots and Jobs category/location rows each contain multiple intended paths in one cell; retain both paths when normalizing the table representation.
+
+**Route scan result:** 483 rows; 478 distinct raw Route-cell values; 2 genuine URL collision groups; 5 repeated descriptive-surface rows (not URL collisions); 10 rows need route-cell formatting/interpretation review. No route has been renamed in this register. The two genuine collisions remain OPEN and block route-level acceptance until resolved.
