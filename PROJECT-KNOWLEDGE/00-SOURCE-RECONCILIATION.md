@@ -183,3 +183,40 @@ Sections 1–7 are **not fully closed** because the module-count and Messenger o
 ### 9.3 Verification and exit status
 
 The edited module files must be fetched again from `docs/reconcile-v4.2` and checked for the expected content before this workstream is closed. Sections 8–15 are **not fully closed** until the paid-entry quiz policy decision and cross-system finance/security/role checks are resolved.
+
+
+## 10. Detailed audit — Sections 16–23
+
+**Audit scope:** Source DOCX pages 20–45, Sections 16–23; compared with the two GitHub data/engineering files. This is a documentation review, not a database benchmark, cloud availability check, penetration test or legal opinion.
+
+| Section | GitHub location | Status | Findings / disposition |
+|---|---|---|---|
+| 16. PostgreSQL Database Design | `05-DATA-ENGINEERING/01-postgresql-database-design.md` | PARTIAL — detail restored, table catalog still incomplete | The GitHub file preserves the main schema ownership, money/ID rules, critical invariants, phase path and patterns, but it does not reproduce every table/column/constraint definition and every source index matrix row. I restored detailed query/index guidance, partition-vs-sharding rules, transaction/retry boundaries, connection-pool/security/backup/migration operations and phased database evolution. The full source table catalog remains to be reconciled table by table before Section 16 can close. |
+| 17. Server and Runtime | `05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md` | MATCHED — evidence gates remain open | Production baseline, edge path, workload placement, autoscaling guardrails and regional/cost/load-test gates are represented. Region/quota, provider terms, RTT, cost and load capacity are not independently proven by the document. |
+| 18. API Design | Same file, Section 18 | MATCHED — implementation detail remains in Section 37 | REST/OpenAPI, WebSocket/SSE, cursor pagination, error shape, versioning, shared validation, idempotency, rate limits, internal communication and caching are represented. Endpoint-by-endpoint contracts still belong in the implementation contract set. |
+| 19. Security and Privacy | Same file, Section 19 | MATCHED TO SOURCE; operational depth cross-referenced | The current summary contains the source's OWASP, identity/secrets, workload identity, encryption, WAF/bot/CAPTCHA, upload, payment, privacy and scanning controls. The source itself gives a high-level control list, not a complete threat model or operational security runbook. Detailed authentication and authorization rules must be reconciled with Sections 29 and 37.6–37.7; database privacy/roles with Section 16.15. |
+| 20. Performance and Reliability | Same file, Section 20 | MATCHED | Frontend/backend practices, conditional cache/queue, TBD application SLOs, backup/DR and restore-drill gates are represented. No capacity claim is approved until measured and signed. |
+| 21. Testing and Code Quality | Same file, Section 21 | MATCHED | Test pyramid, proposed 80%/95% coverage gates, lint/type/scan gates and Definition of Done are represented. Coverage percentages remain proposed team gates as stated by the source, not proof of achieved quality. |
+| 22. DevOps and Deployment | Same file, Section 22 | MATCHED | Environments, Terraform, GitHub Actions, Kubernetes rollout/rollback, managed GCP observability and prototype-vs-production distinction are represented. |
+| 23. International Release and Localization | Same file, Section 23 | MATCHED — market decisions open | English-first, ICU/next-intl, language roadmap, content language, currency/tax/provider and legal-market matrix are represented. Actual country applicability, currency, tax and provider eligibility remain open pending qualified review. |
+
+### 10.1 Source-level ambiguity / cross-section constraints
+
+1. **Full table catalog:** Source Section 16 contains detailed table/column/constraint definitions beyond the current GitHub summary. These must be mapped table-by-table to avoid losing required data fields or invariants.
+2. **Reading-event storage:** Source Section 16.2 says ClickHouse is deferred from Phase 0/1 until measured analytics volume requires it, but the schema catalog later mentions Blog reading events in ClickHouse without always repeating the phase gate. Preserve the Phase 0/1 prohibition; ClickHouse remains conditional/later only.
+3. **Security completeness:** Section 19 is a control summary. It must not be represented as a complete security architecture. Authorization decision logic, authentication/session lifecycle, database access and release gates are defined in Sections 16, 29 and 37 and must be mutually consistent.
+4. **Cloud deployment:** Delhi region, GKE/Cloud SQL versions, quotas, network path, price, latency and provider SLA/capacity must be independently verified before production approval. Documentation statements alone do not prove availability or suitability.
+5. **SLO/RPO/RTO:** Source deliberately leaves application SLO/load and service-specific RPO/RTO values TBD. Do not insert arbitrary numeric targets.
+
+### 10.2 GitHub edits completed in this workstream
+
+- Restored detailed query/index design, representative index patterns, keyset pagination and projection guidance.
+- Added a clear distinction between PostgreSQL partitioning and horizontal sharding, including routing-directory and safe shard-movement requirements.
+- Restored transaction/retry/consistency rules, idempotency and transactional outbox boundaries.
+- Restored connection-pool/PgBouncer compatibility checks, least-privilege DB roles, RLS caveat, privacy/legal-hold constraints, backup/PITR, migration and operational monitoring rules.
+- Restored the phased database evolution sequence and production-like measurement requirements.
+- No new database, cache, event bus, search engine, workflow engine or cloud provider was selected.
+
+### 10.3 Verification and exit status
+
+The updated database design file must be fetched again and checked for the inserted subsections. Section 16 remains **PARTIAL** until its source table catalog and detailed constraints are fully reconciled. Sections 17–23 are **document-matched** but retain production evidence gates and cross-reference validation. No changes were made to `main`.
