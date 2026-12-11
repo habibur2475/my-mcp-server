@@ -266,3 +266,64 @@ The updated database design file must be fetched again and checked for the inser
 ### 11.3 Verification and exit status
 
 The role/navigation/branding/ads file, Section 37 implementation file and roadmap file were fetched again after edits. The saved content was checked for the added role acquisition, fail-closed rule, Finance dual approval, navigation formula, brand tokens, ad controls, authorization cross-reference and AI phase gate. Sections 24–35 are **document-matched/expanded**, but the OPEN decisions above prevent treating the platform-wide systems as fully implementation-ready. No changes were made to `main`.
+
+
+## 12. Detailed audit — Section 36 Page Catalog
+
+**Audit scope:** Source DOCX Section 36.0–36.16 and the 13 GitHub Page Catalog Markdown files, including Section 37.4 page additions TP467–TP483.
+
+### 12.1 Page-row integrity
+
+The 13 catalog files were fetched from `docs/reconcile-v4.2` and checked programmatically:
+
+| Check | Result |
+|---|---:|
+| Total rows | 483 |
+| Unique Page IDs | 483 |
+| Duplicate IDs | 0 |
+| Rows with malformed 12-column table structure | 0 |
+| Rows with Access Level still marked “Not specified in source” | 0 |
+| Rows with Required Role / Permission still marked “Not specified in source” | 0 |
+| Standalone Freelancing rows | 0 |
+
+The source has no separate Freelancing Page IDs; the empty file is retained rather than inventing pages. Freelance/gig workflows remain represented in the Jobs catalog/source.
+
+### 12.2 Access classification added
+
+The previous Page Catalog left Access Level and Required Role / Permission blank-as-unknown for every row, even though Section 36.0 explicitly defines Guest, User, Role and Staff categories and Sections 36.6–36.14 split module pages into public, user, creator/provider and admin/moderator groups.
+
+The 483 rows now have a classification derived from those source groups and aligned with Section 29:
+
+- Guest/Public: published public information only; privacy/visibility filters still apply.
+- Authentication: state-dependent pre-authentication or signed-in step-up flow.
+- Onboarding: authenticated principal in onboarding state; no client-selected role.
+- Authenticated User: active account, own-account/resource scope and server-side ownership checks.
+- Wallet Owner: wallet/account ownership, action-specific permission and KYC/step-up/approval gates.
+- Role-gated: named capability plus membership/ownership of the specific resource.
+- Staff: explicit staff permission, assigned scope, MFA/step-up and audit.
+- Organization/HRMS/LMS/Developer: scoped access classifications; unresolved role definitions are visibly marked OPEN.
+
+Page Catalog security cells now contain shared baseline requirements derived from Sections 29, 36.0 and 37.6–37.7. This is not a substitute for endpoint-level authorization tests or page-specific legal/retention decisions.
+
+### 12.3 Roles that remain OPEN
+
+The source/added page rows reference actors not fully defined in the canonical Section 29 role catalogue:
+
+1. HR / People Operations for HRMS employee records and workflows.
+2. Instructor / Course Owner for LMS studio and course ownership.
+3. Advertiser Account Member for Ads Manager and campaign scope.
+4. Approved Affiliate account role/grant path.
+
+These are now explicitly recorded in Section 29.7 as OPEN. They must be defined as scoped capability/resource-membership grants, with eligibility, grantor, scope, expiry/revocation and permission IDs, before the relevant pages are implemented. Do not create global Base Roles or silently give them access.
+
+### 12.4 Permission-code limitation
+
+The Page Catalog now identifies the access class and the required capability/resource boundary. It does **not** yet claim that all 483 pages have final permission IDs. The source does not provide a complete page-by-page permission catalogue, and Section 29 currently contains examples plus the evaluation model.
+
+The remaining required work is to build one canonical permission catalogue from the module action requirements and Sections 16, 18, 29 and 37.3/37.7, then map each protected API operation and Page ID to exact permission codes and scopes. Until then, cells explicitly say the exact action permission must be assigned in Section 29 before implementation.
+
+### 12.5 Verification and exit status
+
+All 13 Page Catalog files were fetched again after updates. The audit confirmed 483 rows, 483 unique IDs, no malformed rows, no duplicate IDs, and no remaining “Not specified in source” values in the Access Level or Required Role / Permission columns. This verifies row structure and classification consistency, not that all final permission codes, route handlers or UI implementations exist.
+
+Section 36 is **PARTIAL** until the canonical permission catalogue is complete, the OPEN role definitions are approved, and every protected API operation is mapped and tested.
