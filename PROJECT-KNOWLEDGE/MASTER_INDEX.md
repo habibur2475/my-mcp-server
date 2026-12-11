@@ -10,16 +10,19 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 ## 02 — Architecture
 
 - [03–04. Technology Stack and High-Level Architecture](02-ARCHITECTURE/01-technology-stack-and-architecture.md)
+- [05. Monorepo Structure](02-ARCHITECTURE/02-monorepo-structure.md)
+
+## 03 — Platform Experience
+
+- [06. UI Shell](03-PLATFORM-EXPERIENCE/01-ui-shell.md)
+- [07. Platform Core](03-PLATFORM-EXPERIENCE/02-platform-core.md)
 
 ## Planned source sections
 
-The source contains 37 numbered sections. The following topics will be added as translation progresses.
+The source contains 37 numbered sections. These topics remain to be translated and organized.
 
 | Source section | Topic |
 |---:|---|
-| 5 | Monorepo Structure |
-| 6 | UI Shell |
-| 7 | Platform Core |
 | 8–15 | Social, Quiz, Forum, E-Commerce, Jobs, Stock Media, Tools, Blog |
 | 16 | PostgreSQL Database Design |
 | 17–22 | Runtime, API, Security, Performance, Testing, DevOps |
