@@ -2,7 +2,7 @@
 
 > Source: `PROJECT_CONTEXT.md`, internal document version 4.2, last updated 09 Dec 2026. The uploaded filename is `Documentation v4.0.docx`; the internal version label is preserved as recorded in the document.
 >
-> This file translates the page-catalog rows transcribed from source pages 63–76. Page IDs and route patterns are preserved. The source's TP001–TP005 rows and the Social rows TP091–TP094 are not included in this part because their complete source rows have not yet been transcribed; they must be added from the source rather than inferred.
+> This file translates the core page-catalog rows from the supplied source. The opening public pages and Social rows TP091–TP094 are provided in the companion supplement.
 
 ## 1. Public and Guest Pages
 
