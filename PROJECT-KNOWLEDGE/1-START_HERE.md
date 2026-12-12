@@ -104,6 +104,21 @@ A specification should normally cover the sections relevant to its subject:
 
 Do not force irrelevant sections into a document. Keep each specification focused and link to shared standards instead of copying them.
 
+### Cross-cutting completeness checks
+
+Where relevant, specifications must explicitly address:
+
+- Accessibility, responsive behaviour, localization, time zones, and regional formats.
+- SEO, public/private content visibility, metadata, and share previews.
+- Consent, privacy settings, data export, correction, retention, and deletion.
+- Billing, subscriptions, entitlements, refunds, disputes, tax responsibilities, and financial reconciliation.
+- Customer support, user reporting, appeals, service status, and incident communication.
+- Abuse prevention, moderation, auditability, rate limits, and operational controls.
+- Notifications, email/SMS/push preferences, delivery failures, and retry behaviour.
+- Backup, restore, business continuity, disaster recovery, and measurable service objectives.
+
+These are coverage requirements, not a decision to build every capability in the first release.
+
 ## 7. Status Labels
 
 Use these labels consistently in documentation and project tracking:
@@ -130,7 +145,7 @@ A file existing in GitHub does not mean its content is approved or implemented.
 
 ## 9. Important Current-State Note
 
-The repository currently contains the documentation structure and one populated foundational document: the Project Overview. The other specification files are placeholders until their contents are drafted, reviewed, and approved. See [Project Status](3-PROJECT_STATUS.md) for the verified breakdown.
+The repository contains three populated root guidance documents, the Project Overview, and three initial business-module scope charters. The three scope charters are drafts, not complete or approved module specifications. The remaining 75 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
 
 ---
 
