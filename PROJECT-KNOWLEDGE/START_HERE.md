@@ -22,8 +22,10 @@ The following cross-cutting specifications have been added and are linked from t
 - [Trust & Safety, Moderation and Appeals](04-MODULES/05-trust-safety-moderation-and-appeals.md)
 - [UI State and Acceptance Tests](07-IMPLEMENTATION/02-ui-state-and-acceptance-test-specification.md)
 - [Production Operations, DR and Capacity](07-IMPLEMENTATION/03-production-operations-dr-and-capacity-specification.md)
+- [Implementation Closure Pack — Decisions and Approval Records](09-IMPLEMENTATION-CLOSURE/01-decisions-and-approval-pack.md)
+- [Acceptance and Evidence Matrix](09-IMPLEMENTATION-CLOSURE/02-acceptance-and-evidence-matrix.md)
 
-These documents define requirements and evidence gates. They do not claim implementation, test execution, legal/provider approval or production readiness.
+These documents define requirements and evidence gates. The implementation closure pack adds proposed SQL, OpenAPI and event-schema artifacts plus approval/test records. It does not claim complete 152-table DDL, executed tests, legal/provider approval or production readiness.
 
 ## How to use this documentation
 
