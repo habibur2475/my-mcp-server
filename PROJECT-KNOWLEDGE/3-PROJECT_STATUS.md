@@ -6,13 +6,13 @@
 **Branch inspected:** `main`  
 **Repository:** `habibur2475/my-mcp-server`  
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
-**Documentation version:** 2.11
+**Documentation version:** 2.12
 
 ## 1. Overall Project State
 
 **Overall state:** Planning and Architecture
 
-The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Two business-module files contain substantive draft content: the Learning and Freelance Marketplace scope charters. Four architecture documents contain substantive draft content. Six Platform Core documents contain the Authentication and Users, Roles and Permissions, Organization and Tenancy, Notification System, Messaging System, and Search and Discovery drafts. One Security and Admin document contains the Security Architecture draft. Seven Infrastructure and DevOps documents contain Server and Runtime, Caching and Queues, Networking and CDN, Deployment and CI/CD, Monitoring and Observability, Backup and Disaster Recovery, and Performance and Optimization drafts. The remaining 54 category specification files are empty placeholders.
+The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Two business-module files contain substantive draft content: the Learning and Freelance Marketplace scope charters. Four architecture documents contain substantive draft content. Six Platform Core documents contain the Authentication and Users, Roles and Permissions, Organization and Tenancy, Notification System, Messaging System, and Search and Discovery drafts. One Security and Admin document contains the Security Architecture draft. Eight Infrastructure and DevOps documents contain Server and Runtime, Caching and Queues, Networking and CDN, Deployment and CI/CD, Monitoring and Observability, Backup and Disaster Recovery, Performance and Optimization, and Infrastructure Security and Hardening drafts. The remaining 54 category specification files are empty placeholders.
 
 A populated file is not necessarily an approved specification. No implementation, deployment, production readiness, or capacity target is claimed by this status report.
 
@@ -32,10 +32,10 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | Item | Verified count |
 |---|---:|
 | Documentation category folders | 10 |
-| Markdown files in category folders | 79 |
+| Markdown files in category folders | 80 |
 | Root navigation and status files | 3 |
-| **Total Markdown files** | **82** |
-| Files with substantive content | 28 |
+| **Total Markdown files** | **83** |
+| Files with substantive content | 29 |
 | Empty Markdown placeholders | 54 |
 
 ### Root documents
@@ -73,6 +73,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 - [Deployment and CI/CD](08-INFRASTRUCTURE-AND-DEVOPS/04-deployment-and-ci-cd.md) — Draft; build validation, release controls, deployment, rollback, and CI/CD security.
 - [Monitoring and Observability](08-INFRASTRUCTURE-AND-DEVOPS/05-monitoring-and-observability.md) — Draft; telemetry, structured logs, metrics, distributed tracing, dashboards, SLOs, alerting, and incident visibility.
 - [Performance and Optimization](08-INFRASTRUCTURE-AND-DEVOPS/07-performance-and-optimization.md) — Draft; performance measurement, frontend/backend/database optimization, media delivery, performance testing, and regression prevention.
+- [Infrastructure Security and Hardening](08-INFRASTRUCTURE-AND-DEVOPS/08-infrastructure-security-and-hardening.md) — Draft; infrastructure security baselines, privileged access, host and runtime hardening, vulnerability management, and configuration validation.
 
 ## 4. Folder-by-Folder Status
 
@@ -85,12 +86,12 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | [05-DATA-AND-API](05-DATA-AND-API/) | 7 | 0 | 7 |
 | [06-FINANCE-AND-ECONOMY](06-FINANCE-AND-ECONOMY/) | 6 | 0 | 6 |
 | [07-SECURITY-AND-ADMIN](07-SECURITY-AND-ADMIN/) | 7 | 1 | 6 |
-| [08-INFRASTRUCTURE-AND-DEVOPS](08-INFRASTRUCTURE-AND-DEVOPS/) | 7 | 7 | 0 |
+| [08-INFRASTRUCTURE-AND-DEVOPS](08-INFRASTRUCTURE-AND-DEVOPS/) | 8 | 8 | 0 |
 | [09-ENGINEERING-STANDARDS](09-ENGINEERING-STANDARDS/) | 7 | 0 | 7 |
 | [10-IMPLEMENTATION](10-IMPLEMENTATION/) | 10 | 0 | 10 |
-| **Category-folder total** | **79** | **25** | **54** |
+| **Category-folder total** | **80** | **26** | **54** |
 
-The three populated root documents are additional to the 79 category-folder files. Therefore, the repository has 28 files with substantive content and 54 empty placeholders.
+The three populated root documents are additional to the 80 category-folder files. Therefore, the repository has 29 files with substantive content and 54 empty placeholders.
 
 ## 5. Documentation State and Approval
 
@@ -122,6 +123,7 @@ The three populated root documents are additional to the 79 category-folder file
 | Networking and CDN | Populated | Draft; not approved |
 | Deployment and CI/CD | Populated | Draft; not approved |
 | Performance and Optimization | Populated | Draft; not approved |
+| Infrastructure Security and Hardening | Populated | Draft; not approved |
 | Remaining 54 category files | Empty placeholders | Not started |
 
 The Vision and Scope, Requirements, Business Model, User Journey, module scope charters, and architecture guidance remain drafts unless an explicit approval record says otherwise. A populated file is not automatically an approved specification.
@@ -151,7 +153,7 @@ The following documents still require drafting, review, and approval:
 - Data and API: database architecture, schema, migrations, data ownership, API contracts, events, and integrations.
 - Finance and Economy: financial architecture, ledger, payments, revenue, rewards, and reconciliation.
 - Security and Admin: Security Architecture and Authentication and Users are drafted and await review/approval. Privacy, fraud prevention, moderation, admin, advertising, and analytics remain pending.
-- Infrastructure and DevOps: Server and Runtime, Caching and Queues, Networking and CDN, Deployment and CI/CD, Monitoring and Observability, Backup and Disaster Recovery, and Performance and Optimization are drafted and await review/approval.
+- Infrastructure and DevOps: Server and Runtime, Caching and Queues, Networking and CDN, Deployment and CI/CD, Monitoring and Observability, Backup and Disaster Recovery, Performance and Optimization, and Infrastructure Security and Hardening are drafted and await review/approval.
 - Engineering Standards: documentation, coding, naming, architecture boundaries, testing, quality gates, and ADRs.
 - Implementation: roadmap, sequencing, source structure, routes, module specifications, API/database mapping, acceptance, release, risks, and AI/developer instructions.
 
