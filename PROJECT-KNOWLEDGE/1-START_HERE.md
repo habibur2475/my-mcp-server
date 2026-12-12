@@ -5,7 +5,7 @@
 **Project:** Unified Digital Ecosystem  
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
 **Current phase:** Planning and architecture  
-**Documentation version:** 2.8
+**Documentation version:** 2.9
 
 ---
 
@@ -47,7 +47,7 @@ Skill discovery depends on the AI product and agent host. These files do not gua
 11. [Roles and Permissions](03-PLATFORM-CORE/02-roles-and-permissions.md) — understand roles, permissions, scoped assignments, authorization decisions, module permissions, and privileged access. This specification is Draft and not approved.
 12. [Notification System](03-PLATFORM-CORE/04-notification-system.md) — understand the independent shared notification capability, centralized inbox, dynamic module/event integration, preferences, channel orchestration, reliability, and privacy boundaries. This specification is Draft and not approved.
 13. [Messaging System](03-PLATFORM-CORE/09-messaging-system.md) — understand the independent shared, context-bound messaging capability used by business modules, including conversation isolation, module integration, message history, and its event-based integration with Notification System. This specification is Draft and not approved.
-14. [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — understand the proposed hosting and runtime design, including Cloudflare R2 as the proposed primary object storage; application hosting remains undecided.
+14. [Search and Discovery](03-PLATFORM-CORE/05-search-and-discovery.md) — understand dynamic cross-module search providers, authorization-aware retrieval, search projections, filters, ranking, and discovery. This specification is Draft and not approved.\n24. [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — understand the proposed hosting and runtime design, including Cloudflare R2 as the proposed primary object storage; application hosting remains undecided.
 15. [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — understand backup protection, restore procedures, recovery objectives, and recovery testing.
 16. [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — understand cache boundaries, background jobs, queue reliability, retries, and event delivery.
 17. [Networking and CDN](08-INFRASTRUCTURE-AND-DEVOPS/03-networking-and-cdn.md) — understand DNS, network boundaries, CDN, TLS, and edge protection.

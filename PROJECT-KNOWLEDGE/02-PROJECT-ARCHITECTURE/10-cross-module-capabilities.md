@@ -3,7 +3,7 @@
 **Document status:** Draft — architecture guidance  
 **Approval status:** Not approved  
 **Owner:** To be assigned  
-**Related documents:** [Project Overview](../01-PROJECT-FOUNDATION/01-Project-Overview.md), [Module Boundaries](08-module-boundaries.md), [Roles and Permissions](../03-PLATFORM-CORE/02-roles-and-permissions.md), [Notification System](../03-PLATFORM-CORE/04-notification-system.md), [Messaging System](../03-PLATFORM-CORE/09-messaging-system.md), [Revenue and Commission](../06-FINANCE-AND-ECONOMY/04-revenue-and-commission.md)
+**Related documents:** [Project Overview](../01-PROJECT-FOUNDATION/01-Project-Overview.md), [Module Boundaries](08-module-boundaries.md), [Roles and Permissions](../03-PLATFORM-CORE/02-roles-and-permissions.md), [Notification System](../03-PLATFORM-CORE/04-notification-system.md), [Messaging System](../03-PLATFORM-CORE/09-messaging-system.md), [Search and Discovery](../03-PLATFORM-CORE/05-search-and-discovery.md), [Revenue and Commission](../06-FINANCE-AND-ECONOMY/04-revenue-and-commission.md)
 
 ---
 
@@ -44,7 +44,7 @@ Creator or contributor status must not grant automatic access to every module or
 |---|---|
 | Content creation, editing, publishing, and removal | The business module that owns the content type |
 | Shared notifications, recipient inbox records, notification preferences, and channel delivery | Notification System (independent Shared Platform Core capability); the originating module owns event validity, recipient eligibility, resource state, and business context |
-| Shared conversations, message history, delivery/read state, and context isolation | Messaging System (independent Shared Platform Core capability); the originating module owns the business context, participant eligibility, and context lifecycle |
+| Shared conversations, message history, delivery/read state, and context isolation | Messaging System (independent Shared Platform Core capability); the originating module owns the business context, participant eligibility, and context lifecycle |\n| Cross-module search, query orchestration, projections, and discovery contracts | Search and Discovery (independent Shared Platform Core capability); source modules own source records, visibility, authorization, and lifecycle |
 | Creator/contributor identity and public profile presentation | Shared identity/profile capabilities, with module-owned profile extensions where needed |
 | Audience, followers, subscribers, and engagement | The module that owns the relevant relationship or interaction |
 | Monetization eligibility and policy decisions | Shared policy/workflow capabilities with the relevant business and compliance owners |
@@ -82,7 +82,7 @@ Requirements:
 
 - Modules expose supported APIs, application services, or domain events for the data and actions they own.
 - Any module that enables notifications must use the shared Notification System through registered source, event, category, and context contracts; it must not create a separate notification inbox or write to Notification private tables.
-- Any module that enables private conversations must use the shared Messaging System through a registered context contract; it must not implement a separate messaging store or reuse a conversation from another module/resource context.
+- Any module that enables private conversations must use the shared Messaging System through a registered context contract; it must not implement a separate messaging store or reuse a conversation from another module/resource context.\n- Any module that exposes searchable resources must integrate through the shared Search and Discovery provider contract; it must not write to Search private storage or assume an indexed document grants access. The source module remains authoritative for visibility, authorization, and resource lifecycle.\n- Search results, suggestions, facets, counts, and discovery surfaces must apply current source-module authorization and preserve module/resource context.
 - Notification System owns notification records, inbox state, preferences, and delivery orchestration. The originating module owns event validity, recipient eligibility, and business state.
 - Messaging System owns conversation and message state. The originating module owns the context, participant eligibility, and context lifecycle.
 - Cross-module dashboards consume authorized APIs or derived analytics projections; they do not query another module's private tables.

@@ -330,9 +330,9 @@ Potential services include:
 - Wallet, financial ledger, and billing.
 - Subscription and entitlements.
 - Independent shared Notification System for centralized inbox, preferences, and channel delivery.
-- Independent shared Messaging System for context-bound conversations and message history.
+- Independent shared Messaging System for context-bound conversations and message history.\n- Independent shared Search and Discovery capability for cross-module search, authorized retrieval, and discovery orchestration.
 
-These capabilities integrate through versioned contracts and events but retain separate data ownership and state. Notification read state must not alter Messaging read state.
+These capabilities integrate through versioned contracts and events but retain separate data ownership and state. Notification read state must not alter Messaging read state. Search indexes are derived, non-authoritative projections; source modules retain ownership of resource visibility, authorization, and lifecycle.
 - Search and discovery.
 - Media storage and processing.
 - Moderation and reporting.
