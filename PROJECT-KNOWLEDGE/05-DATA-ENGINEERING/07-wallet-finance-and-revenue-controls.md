@@ -1,7 +1,7 @@
 # Wallet, Finance and Revenue-Control Specification
 
 **Status:** Financial control requirements documented; real-money capabilities remain BLOCKED pending Finance, qualified Legal/Compliance, provider and market approval.  
-**Sources:** Documentation v4.0.docx Sections 15, 27–28, 32, 37.8–37.9 and 37.21.  
+**Sources:** uploaded Documentation v4.0 (1).pdf Sections 15, 27–28, 32, 37.8–37.9 and 37.21.  
 **Related:** [PostgreSQL Database Design](01-postgresql-database-design.md), [Canonical Table Catalog](03-canonical-table-catalog.md), [Table-Level Schema Specification Register](06-table-level-schema-specification-register.md), [API/Event/Webhook Contract Register](05-api-event-webhook-contract-register.md).
 
 ## 1. Financial authority and separation of value types
