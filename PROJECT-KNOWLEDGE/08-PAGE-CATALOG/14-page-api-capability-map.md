@@ -208,10 +208,10 @@
 | TP176FOR16 | Reputation | forum | Karma, threshold-based privileges, badges and activity timeline. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP177FOR17 | Bookmarks | forum | Saved threads. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP178FOR18 | Review Queue | forum | For trusted users: suggested edits and first-post reviews; approve/reject. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
-| TP179FOR19 | Category Moderator Panel | forum | Pin, lock, move, merge and split threads; report queue limited to the moderator's category. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
+| TP179FOR19 | Category Mod Panel | forum | Pin, lock, move, merge and split threads; report queue limited to the moderator's category. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP180FOR20 | Wiki / Guide Editor | forum | Edit category guide and manage versions. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP181FOR21 | Category Insights | forum | Active members, response time and unanswered rate. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
-| TP182FOR22 | Moderator Dashboard | forum | Report queue, recent activity, warnings, reports, actions and logs. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
+| TP182FOR22 | Mod Dashboard | forum | Report queue, recent activity, warnings, reports, actions and logs. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP183FOR23 | Reports Queue | forum | Content with context, moderation actions (remove/warn/lock) and logs. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP184FOR24 | Thread Management | forum | Merge, split, move, pin, lock, delete and restore threads. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP185FOR25 | User Sanctions | forum | Warning, mute, suspend and ban; duration, reason and appeal. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
