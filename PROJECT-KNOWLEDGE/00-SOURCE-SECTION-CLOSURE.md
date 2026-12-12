@@ -25,7 +25,7 @@
 | 14 | Tools | [Stock Media, Tools and Blog](04-MODULES/03-stock-media-tools-blog.md) | SOURCE-PARITY REVIEWED |
 | 15 | Blog | [Stock Media, Tools and Blog](04-MODULES/03-stock-media-tools-blog.md) | SOURCE-PARITY REVIEWED |
 | 16 | Database | [PostgreSQL database design](05-DATA-ENGINEERING/01-postgresql-database-design.md); [Canonical table catalog](05-DATA-ENGINEERING/03-canonical-table-catalog.md); [Table-level register](05-DATA-ENGINEERING/06-table-level-schema-specification-register.md) | SOURCE-PARITY REVIEWED; migration-ready DDL remains OPEN |
-| 17 | Server and runtime | [Runtime, API, security, performance, DevOps and i18n](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md) | PENDING SOURCE-PARITY REVIEW |
+| 17 | Server and runtime | [Runtime, API, security, performance, DevOps and i18n](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md) | SOURCE-PARITY REVIEWED |
 | 18 | API | [Runtime/API specification](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md); [API/event/webhook register](05-DATA-ENGINEERING/05-api-event-webhook-contract-register.md) | PENDING SOURCE-PARITY REVIEW |
 | 19 | Security | [Runtime/API specification](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md); [Launch compliance and privacy](06-PLATFORM-SYSTEMS/07-launch-compliance-and-privacy-evidence-register.md) | PENDING SOURCE-PARITY REVIEW |
 | 20 | Performance | [Runtime/API specification](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md); [Production operations](07-IMPLEMENTATION/03-production-operations-dr-and-capacity-specification.md) | PENDING SOURCE-PARITY REVIEW |
