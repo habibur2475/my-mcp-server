@@ -34,7 +34,7 @@
 | 23 | Internationalization | [Runtime/API specification](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md) | SOURCE-PARITY REVIEWED |
 | 24–25 | Ports & Adapters and module lifecycle | [Ports, modules and ecosystem](06-PLATFORM-SYSTEMS/01-ports-modules-ecosystem.md) | SOURCE-PARITY REVIEWED |
 | 26 | Ecosystem | [Ports, modules and ecosystem](06-PLATFORM-SYSTEMS/01-ports-modules-ecosystem.md) | SOURCE-PARITY REVIEWED |
-| 27–28 | Revenue and economy | [Revenue, wallet and economy](06-PLATFORM-SYSTEMS/02-revenue-wallet-economy.md); [Wallet/finance controls](05-DATA-ENGINEERING/07-wallet-finance-and-revenue-controls.md) | PENDING SOURCE-PARITY REVIEW |
+| 27–28 | Revenue and economy | [Revenue, wallet and economy](06-PLATFORM-SYSTEMS/02-revenue-wallet-economy.md); [Wallet/finance controls](05-DATA-ENGINEERING/07-wallet-finance-and-revenue-controls.md) | SOURCE-PARITY REVIEWED; financial activation gates remain OPEN/BLOCKED |
 | 29 | Roles and permissions | [Roles/navigation/branding/ads](06-PLATFORM-SYSTEMS/03-roles-navigation-branding-ads-additional.md); [Authorization](06-PLATFORM-SYSTEMS/06-authorization-access-control-specification.md) | PENDING SOURCE-PARITY REVIEW |
 | 30–33 | Navigation, branding, ads and additional systems | [Roles/navigation/branding/ads](06-PLATFORM-SYSTEMS/03-roles-navigation-branding-ads-additional.md) | PENDING SOURCE-PARITY REVIEW |
 | 34–35 | Roadmap, risks and checklist | [Roadmap and risks](06-PLATFORM-SYSTEMS/04-roadmap-risks-and-success-checklist.md) | PENDING SOURCE-PARITY REVIEW |
