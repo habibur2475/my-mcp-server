@@ -31,6 +31,19 @@ HPA replica bounds, CPU/custom metrics and node counts remain TBD until represen
 - GKE regional clusters: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/regional-clusters
 - Cloud SQL HA: https://docs.cloud.google.com/sql/docs/postgres/high-availability
 
+### 17.6 Runtime versions, dependency pins and migration authority
+The source records the following release-time baseline as verified on **09 Dec 2026**; these are dated source decisions, not permanent claims about the latest available versions:
+
+- **Next.js:** exact source pin is **16.5.1**, with the patch version pinned in `pnpm-lock.yaml`. Recheck the official release and security advisories at release freeze. The source explicitly says not to use Canary/RC in production and requires an affected production deployment to be tested and upgraded to a patched 16.5.x release before production sign-off when a relevant security patch is released.
+- **PostgreSQL on Cloud SQL:** selected major version is **18**. Capture the active provider-supported minor/maintenance version in the deployment inventory; Cloud SQL may apply minor maintenance updates. PostgreSQL 19 is not selected for Cloud SQL in this source baseline because the source's 03 Dec 2026 Cloud SQL support check did not list it. A future major-version change requires a compatibility, extension, migration, backup/restore and load-test ADR.
+- **ORM and migration authority:** Prisma + Prisma Migrate is the single selected ORM/migration path. Review generated SQL. Do not introduce TypeORM or Atlas as a parallel migration path.
+- **Other exact patches:** Prisma, React, NestJS, Node.js and pnpm compatible patch versions must be verified against official compatibility information during repository bootstrap and pinned in the lockfile. This document does not invent unverified patch numbers.
+- **Container images:** pin base images by immutable digest and define a security-patch/upgrade policy with rollback testing in CI.
+- **Release evidence:** record the verification date, official source, lockfile/container digest, compatibility test result and approving owner. Recheck at release freeze; a dated source pin is not a substitute for current security review.
+
+### 17.7 Conditional technology activation
+The source's conditional-only list remains gated: Redis/Memorystore, Pub/Sub broker (PostgreSQL outbox first), OpenSearch, ClickHouse, Temporal, pgvector, Go/Python services, separate worker pools and additional analytics/observability systems. A proposal must identify the concrete feature or measured bottleneck, owner, acceptance test, cost/security/privacy impact and ADR before activation. A package appearing in a future design discussion does not authorize adding it to Phase 0/1.
+
 ## 18. API Design
 - REST with OpenAPI 3.1 at /api/v1/<module>/<resource>; realtime via WebSocket/SSE.
 - Cursor-based pagination; consistent error shape: { code, message, details, traceId }.
