@@ -388,11 +388,11 @@ Do not create a separate microservice, message broker, or complex real-time infr
 - [Notification System](../03-PLATFORM-CORE/04-notification-system.md)
 - [Security Architecture](../07-SECURITY-AND-ADMIN/01-security-architecture.md)
 - [Media and Storage](../03-PLATFORM-CORE/06-media-and-storage.md) — pending.
-- [Privacy and Data Lifecycle](../07-SECURITY-AND-ADMIN/02-privacy-and-data-lifecycle.md) — pending.
-- [Event Architecture](../05-DATA-AND-API/06-event-architecture.md) — pending.
+- [Privacy and Data Lifecycle](../07-SECURITY-AND-ADMIN/02-privacy-and-compliance.md) — pending.
+- [Event Architecture](../05-DATA-AND-API/06-event-driven-architecture.md) — pending.
 - [Database Architecture](../05-DATA-AND-API/01-database-architecture.md) — pending.
 - [API Standards and Contracts](../05-DATA-AND-API/05-api-standards-and-contracts.md) — pending.
-- [Moderation and Trust](../07-SECURITY-AND-ADMIN/04-moderation-and-trust.md) — pending.
+- [Moderation and Trust](../07-SECURITY-AND-ADMIN/04-moderation-and-governance.md) — pending.
 
 ---
 
