@@ -1,8 +1,8 @@
 # Project Knowledge — Start Here
 
-This folder contains the English, topic-organized edition of the source document **Documentation v4.0.docx**.
+This folder contains the English, topic-organized edition of the living source document **PROJECT_CONTEXT.md Version 4.2**.
 
-> **Source-version note:** The uploaded file name is “Documentation v4.0.docx”, but its internal title identifies the content as **PROJECT_CONTEXT.md Version 4.2**. This discrepancy is recorded rather than silently corrected.
+> **Authoritative source:** [Super Platform — Product & Technical Documentation (Google Docs)](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit). The checked-in `Documentation v4.0.docx` is a reference snapshot; its filename says v4.0 while its internal title says v4.2. Check the living source for updates before treating this translation as current.
 
 ## Current audit status
 
