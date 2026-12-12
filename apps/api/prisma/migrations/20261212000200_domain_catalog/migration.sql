@@ -137,6 +137,7 @@ CREATE TABLE "identity"."permissions" (
 );
 
 CREATE TABLE "identity"."role_permissions" (
+    "role_id" UUID NOT NULL,
     "permission_code" TEXT NOT NULL,
     CONSTRAINT "fk_role_permissions_permission_code" FOREIGN KEY ("permission_code") REFERENCES identity.permissions(permission_code),
     CONSTRAINT "pk_role_permissions" PRIMARY KEY ("role_id", "permission_code")
