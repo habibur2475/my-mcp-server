@@ -1,0 +1,81 @@
+name: Contract and database migration checks
+
+on:
+  pull_request:
+    paths:
+      - "apps/api/prisma/**"
+      - "packages/contracts/**"
+      - ".github/workflows/contract-and-migration-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/api/prisma/**"
+      - "packages/contracts/**"
+      - ".github/workflows/contract-and-migration-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-migration:
+    name: PostgreSQL ${{ matrix.postgres }} migration
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: ["16", "17", "18"]
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres }}
+        env:
+          POSTGRES_DB: migration_test
+          POSTGRES_USER: migration_test
+          POSTGRES_PASSWORD: migration_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U migration_test -d migration_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGDATABASE: migration_test
+      PGUSER: migration_test
+      PGPASSWORD: migration_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply migration to an empty database
+        run: psql -v ON_ERROR_STOP=1 -f apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql
+      - name: Run database invariant tests
+        run: psql -v ON_ERROR_STOP=1 -f apps/api/prisma/tests/0001_platform_foundation.test.sql
+
+  contract-validation:
+    name: OpenAPI and event schema validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned validators
+        run: python -m pip install PyYAML==6.0.3 jsonschema==4.26.0 openapi-spec-validator==0.7.2
+      - name: Validate OpenAPI 3.1 and JSON Schema
+        run: |
+          python - <<'PY'
+          import json
+          import yaml
+          from jsonschema import Draft202012Validator
+          from openapi_spec_validator import validate
+
+          with open("packages/contracts/openapi/openapi.yaml", encoding="utf-8") as file:
+              openapi = yaml.safe_load(file)
+          validate(openapi)
+
+          with open("packages/contracts/events/platform-events.schema.json", encoding="utf-8") as file:
+              event_schema = json.load(file)
+          Draft202012Validator.check_schema(event_schema)
+
+          print("OpenAPI and event JSON Schema are structurally valid.")
+          PY
