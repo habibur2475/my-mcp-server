@@ -10,8 +10,8 @@ The repository currently contains project documentation and proposed SQL/API/eve
 
 Run the SQL test file after applying the migration to a disposable PostgreSQL instance matching the approved target major version:
 
-- Migration: database/migrations/0001_platform_foundation.sql
-- Test: database/tests/0001_platform_foundation.test.sql
+- Migration: apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql
+- Test: apps/api/prisma/tests/0001_platform_foundation.test.sql
 
 | Test ID | Scenario | Expected result | Status |
 |---|---|---|---|
