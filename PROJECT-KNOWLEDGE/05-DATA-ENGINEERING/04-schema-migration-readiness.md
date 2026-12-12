@@ -104,7 +104,7 @@ Analytics, search, feed, counters and other projections are not financial author
 
 ## Proposed migration artifact and current limits
 
-A first review candidate is now available at [Prisma foundation migration](../../../../apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql), with a rollback-safe test fixture at [foundation SQL tests](../../../../apps/api/prisma/tests/0001_platform_foundation.test.sql).
+A first review candidate is now available at [Prisma foundation migration](../../apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql), with a rollback-safe test fixture at [foundation SQL tests](../../apps/api/prisma/tests/0001_platform_foundation.test.sql).
 
 The candidate defines 10 tables across platform and wallet: outbox_events, inbox_dedup, idempotency_keys, webhook_inbox, accounts, ledger_transactions, ledger_entries, balance_projections, reconciliation_runs and reconciliation_items. It also defines deferred double-entry validation and immutability guards for posted ledger rows.
 
