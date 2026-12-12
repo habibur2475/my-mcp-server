@@ -3,7 +3,7 @@
 > The central navigation map for the project's documentation. Use this file to find the authoritative specification for a subject.
 
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
-**Documentation version:** 2.3  
+**Documentation version:** 2.4  
 **Current phase:** Planning and architecture
 
 ## How to Use This Index
@@ -150,7 +150,7 @@ Runtime, networking, deployment, observability, recovery, and operational reliab
 | [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) | Cache policy, background jobs, queues, retries, and event delivery | Populated — Draft |
 | [Networking and CDN](08-INFRASTRUCTURE-AND-DEVOPS/03-networking-and-cdn.md) | DNS, network boundaries, CDN, TLS, and edge protection | Populated — Draft |
 | [Deployment and CI/CD](08-INFRASTRUCTURE-AND-DEVOPS/04-deployment-and-ci-cd.md) | Build, test, release, deployment, rollback, and CI/CD security | Populated — Draft |
-| [Monitoring and Observability](08-INFRASTRUCTURE-AND-DEVOPS/05-monitoring-and-observability.md) | Logs, metrics, traces, alerting, and service health | Placeholder |
+| [Monitoring and Observability](08-INFRASTRUCTURE-AND-DEVOPS/05-monitoring-and-observability.md) | Telemetry, logs, metrics, traces, dashboards, SLOs, alerts, and operational visibility | Populated — Draft |
 | [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) | Backup, restore, recovery objectives, and disaster testing | Populated — Draft |
 | [Performance and Optimization](08-INFRASTRUCTURE-AND-DEVOPS/07-performance-and-optimization.md) | Workload models, performance validation, and optimization | Placeholder |
 
