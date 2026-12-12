@@ -5,7 +5,7 @@
 **Project:** Unified Digital Ecosystem  
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
 **Current phase:** Planning and architecture  
-**Documentation version:** 2.9
+**Documentation version:** 3.0
 
 ---
 
@@ -55,9 +55,10 @@ Skill discovery depends on the AI product and agent host. These files do not gua
 19. [Deployment and CI/CD](08-INFRASTRUCTURE-AND-DEVOPS/04-deployment-and-ci-cd.md) — understand build validation, release controls, deployment, rollback, and CI/CD security. This specification is Draft and not approved.
 20. [Monitoring and Observability](08-INFRASTRUCTURE-AND-DEVOPS/05-monitoring-and-observability.md) — understand logs, metrics, tracing, dashboards, SLOs, alerting, and operational visibility. This specification is Draft and not approved.
 21. [Performance and Optimization](08-INFRASTRUCTURE-AND-DEVOPS/07-performance-and-optimization.md) — understand performance measurement, frontend/backend/database optimization, performance testing, and regression prevention. This specification is Draft and not approved.
-22. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
-23. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
-24. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
+22. [Infrastructure Security and Hardening](08-INFRASTRUCTURE-AND-DEVOPS/08-infrastructure-security-and-hardening.md) — understand infrastructure security baselines, privileged access, runtime hardening, vulnerability management, and configuration validation. This specification is Draft and not approved.
+23. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
+24. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
+25. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
 Do not treat an empty placeholder file as an approved specification.
 
 ## 4. Documentation Authority
@@ -175,7 +176,7 @@ A file existing in GitHub does not mean its content is approved or implemented.
 
 ## 10. Important Current-State Note
 
-The repository contains three populated root guidance documents, five populated Project Foundation documents, two populated business-module documents (Learning and Freelance Marketplace scope charters), four populated architecture documents, five populated Platform Core specifications (Authentication and Users; Roles and Permissions; Organization and Tenancy; Notification System; Messaging System), one populated Security and Admin specification (Security Architecture), and seven populated Infrastructure and DevOps specifications (Server and Runtime; Caching and Queues; Networking and CDN; Deployment and CI/CD; Monitoring and Observability; Backup and Disaster Recovery; Performance and Optimization). These substantive draft documents are not approved specifications. The remaining 55 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
+The repository contains three populated root guidance documents, five populated Project Foundation documents, two populated business-module documents (Learning and Freelance Marketplace scope charters), four populated architecture documents, five populated Platform Core specifications (Authentication and Users; Roles and Permissions; Organization and Tenancy; Notification System; Messaging System), one populated Security and Admin specification (Security Architecture), and eight populated Infrastructure and DevOps specifications (Server and Runtime; Caching and Queues; Networking and CDN; Deployment and CI/CD; Monitoring and Observability; Backup and Disaster Recovery; Performance and Optimization; Infrastructure Security and Hardening). These substantive draft documents are not approved specifications. The remaining 55 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
 
 ---
 
