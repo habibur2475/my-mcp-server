@@ -146,7 +146,7 @@ Runtime, caching, queues, networking, delivery pipelines, observability, recover
 
 | Document | Purpose | Current state |
 |---|---|---|
-| [Server and Runtime](08-INFRASTRUCTURE-AND-DEVOPS/01-server-and-runtime.md) | Runtime environments, compute, and application hosting | Placeholder |
+| [Server and Runtime](08-INFRASTRUCTURE-AND-DEVOPS/01-server-and-runtime.md) | Runtime environments, compute, and application hosting | Populated — Draft |
 | [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) | Caching, background jobs, queues, and workload isolation | Placeholder |
 | [Networking and CDN](08-INFRASTRUCTURE-AND-DEVOPS/03-networking-and-cdn.md) | Network boundaries, edge delivery, DNS, and CDN | Placeholder |
 | [Deployment and CI/CD](08-INFRASTRUCTURE-AND-DEVOPS/04-deployment-and-ci-cd.md) | Build, test, release, deployment, and rollback pipelines | Placeholder |
