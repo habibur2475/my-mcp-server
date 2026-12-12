@@ -1,6 +1,6 @@
 # API, Event and Webhook Contract Readiness Register
 
-> **Status: PARTIAL / CONTRACTS NOT IMPLEMENTED.** This register translates Documentation v4.0 Sections 18, 19 and 37.3 into reviewable requirements. It is not an OpenAPI specification and does not authorize endpoint implementation by itself.
+ > **Status: PARTIAL / PROPOSED CONTRACT ARTIFACTS ADDED.** This register translates Documentation v4.0 Sections 18, 19 and 37.3 into reviewable requirements. The checked-in OpenAPI and event schemas are proposed baselines; they are not owner-approved, generated from the final Zod source, or implemented.
 
 ## 1. Contract sources and schema governance
 
@@ -9,12 +9,12 @@
 | REST contract | OpenAPI 3.1 under `packages/contracts/openapi`; REST path pattern `/api/v1/<module>/<resource>` | DECIDED |
 | Generated client | OpenAPI generates the TypeScript client | DECIDED |
 | Shared validation | Section 18 requires shared Zod schemas for frontend/backend | DECIDED requirement; pipeline OPEN |
-| Canonical schema authoring | Source does not state whether OpenAPI/JSON Schema or Zod is the authoring source of truth | OPEN — Architecture/API owner decision |
+| Canonical schema authoring | Proposed: shared Zod schemas generate OpenAPI 3.1; OpenAPI generates the TypeScript client | PROPOSED — TECH-001 owner ADR and drift-test proof required |
 | Realtime | WebSocket/SSE | DECIDED options; per-use-case selection OPEN |
 | Internal service calls | HTTP/gRPC for synchronous contracts; Pub/Sub for async domain events; extraction is later | CONDITIONAL |
 | Frontend access | Frontend communicates only with API Gateway | DECIDED |
 
-**Required decision:** define one reproducible schema pipeline that prevents OpenAPI, JSON Schema, Zod runtime validation and generated TypeScript types from drifting. Do not introduce an unapproved library or assume a code-first/spec-first generator.
+**Required decision:** approve one reproducible schema pipeline that prevents OpenAPI, JSON Schema, Zod runtime validation and generated TypeScript types from drifting. The current OpenAPI file is a review artifact, not yet generated from the final Zod source. Do not introduce an unapproved generator package.
 
 ## 2. Mandatory endpoint contract fields
 
@@ -300,3 +300,10 @@ Test execution is implementation evidence and cannot be marked complete in a doc
 | Runtime/API client/tests | NOT IMPLEMENTED | Build only after phase-specific contract approval |
 
 **Current conclusion:** the contract documentation now describes the required endpoint, event, webhook, realtime, cache, error and test behavior. It still does not claim that the full endpoint inventory or exact payload schemas are approved, nor that API code, generated clients, event consumers or provider adapters exist.
+
+
+## 19. Checked-in contract artifacts
+
+- [OpenAPI 3.1 core API baseline](../../../../packages/contracts/openapi/openapi.yaml) defines the five source endpoint examples plus the generic incoming provider-webhook route. It is PROPOSED, not a complete 483-page API inventory. The payout operation is explicitly BLOCKED by GATE-002.
+- [CloudEvents event JSON Schemas](../../../../packages/contracts/events/platform-events.schema.json) define the five source event examples with minimal identifier/state payloads. Payload field choices, owners, PII class, replay and compatibility still require event-owner approval.
+- Contract tests and generated TypeScript/Zod artifacts do not yet exist. The [Acceptance and Evidence Matrix](../09-IMPLEMENTATION-CLOSURE/02-acceptance-and-evidence-matrix.md) defines the required cases; all are NOT RUN.
