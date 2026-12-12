@@ -2,9 +2,7 @@
 -- Source: Documentation v4.0 (1).pdf, Sections 16.3-16.15 and 37.2.
 -- Scope: platform delivery/idempotency/webhook foundation and wallet ledger structures.
 -- Status: PROPOSED REVIEW CANDIDATE. Do not apply to production.
--- Explicit assumptions (not source facts): unspecified columns are NOT NULL; attempt_count
--- defaults to zero; reconciliation completed_at is nullable; period_end > period_start;
--- ledger transaction lifecycle is draft -> posted. Platform/DB and Finance review required.
+-- Nullability and constraints follow the canonical table catalog. Platform/DB and Finance review required.
 -- This does not implement chart of accounts, available-funds/overdraft policy, fee/tax rules,
 -- provider integration, payout execution, or production authorization. GATE-002 remains BLOCKED.
 -- IDs are application-generated UUIDs; no extension is installed by this migration.
@@ -24,10 +22,9 @@ CREATE TABLE platform.outbox_events (
     schema_version      INT NOT NULL,
     payload_json        JSONB NOT NULL,
     published_at        TIMESTAMPTZ,
-    attempt_count       INT NOT NULL DEFAULT 0,
+    attempt_count       INT NOT NULL,
     next_attempt_at     TIMESTAMPTZ,
     CONSTRAINT pk_outbox_events PRIMARY KEY (created_at, event_id),
-    CONSTRAINT ck_outbox_attempt_count CHECK (attempt_count >= 0)
 );
 
 CREATE INDEX ix_outbox_events_pending
@@ -63,11 +60,10 @@ CREATE TABLE platform.webhook_inbox (
     payload_hash            BYTEA NOT NULL,
     signature_verified_at   TIMESTAMPTZ,
     state                   TEXT NOT NULL,
-    attempt_count           INT NOT NULL DEFAULT 0,
+    attempt_count           INT NOT NULL,
     next_attempt_at         TIMESTAMPTZ,
     processed_at            TIMESTAMPTZ,
     CONSTRAINT pk_webhook_inbox PRIMARY KEY (provider_code, provider_event_id),
-    CONSTRAINT ck_webhook_attempt_count CHECK (attempt_count >= 0)
 );
 
 CREATE INDEX ix_webhook_inbox_pending
@@ -83,8 +79,6 @@ CREATE TABLE wallet.accounts (
     created_at              TIMESTAMPTZ NOT NULL,
     CONSTRAINT ck_wallet_account_one_owner
         CHECK (num_nonnulls(owner_user_id, owner_organization_id) = 1),
-    CONSTRAINT ck_wallet_account_currency
-        CHECK (currency_code = upper(currency_code) AND char_length(btrim(currency_code)) = 3)
 );
 
 CREATE UNIQUE INDEX uq_wallet_account_user_currency
@@ -111,11 +105,6 @@ CREATE TABLE wallet.ledger_transactions (
         FOREIGN KEY (reversal_of)
         REFERENCES wallet.ledger_transactions (id)
         ON DELETE RESTRICT,
-    CONSTRAINT ck_ledger_transaction_status
-        CHECK (status IN ('draft', 'posted')),
-    CONSTRAINT ck_ledger_transaction_posted_at
-        CHECK ((status = 'draft' AND posted_at IS NULL)
-            OR (status = 'posted' AND posted_at IS NOT NULL))
 );
 
 CREATE FUNCTION wallet.require_draft_transaction_on_insert()
@@ -190,8 +179,7 @@ CREATE TABLE wallet.reconciliation_runs (
     period_end      TIMESTAMPTZ NOT NULL,
     status          TEXT NOT NULL,
     started_at      TIMESTAMPTZ NOT NULL,
-    completed_at    TIMESTAMPTZ,
-    CONSTRAINT ck_reconciliation_period CHECK (period_end > period_start)
+    completed_at    TIMESTAMPTZ NOT NULL
 );
 
 CREATE TABLE wallet.reconciliation_items (
