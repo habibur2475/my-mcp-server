@@ -41,9 +41,10 @@ Skill discovery depends on the AI product and agent host. These files do not gua
 5. [User Journey](01-PROJECT-FOUNDATION/05-user-journey.md) — understand user categories, primary journeys, cross-module flows, and shared experience requirements.
 6. [System Architecture](02-PROJECT-ARCHITECTURE/01-system-architecture.md) — understand the system layers, module boundaries, integration principles, and architecture evolution strategy.
 7. [Technology Stack](02-PROJECT-ARCHITECTURE/02-technology-stack.md) — understand the selected languages, frameworks, data technologies, and cross-language service strategy.
-8. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
-9. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
-10. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
+8. [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — understand the proposed hosting, environments, runtime topology, data services, operations, and recovery approach.
+9. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
+10. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
+11. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
 
 Do not treat an empty placeholder file as an approved specification.
 
@@ -162,7 +163,7 @@ A file existing in GitHub does not mean its content is approved or implemented.
 
 ## 10. Important Current-State Note
 
-The repository contains three populated root guidance documents, five populated Project Foundation documents, two initial business-module scope charters, and three populated architecture documents: the System Architecture draft, Technology Stack draft, and Cross-Module Capabilities guidance draft. The populated draft documents are not approved specifications. The remaining 69 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
+The repository contains three populated root guidance documents, five populated Project Foundation documents, two initial business-module scope charters, and four populated architecture documents: the System Architecture, Technology Stack, Infrastructure, and Cross-Module Capabilities drafts. The populated draft documents are not approved specifications. The remaining 68 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
 
 ---
 
