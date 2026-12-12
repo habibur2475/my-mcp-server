@@ -7,7 +7,7 @@ on:
       - "packages/contracts/**"
       - ".github/workflows/contract-and-migration-checks.yml"
   push:
-    branches: [main]
+    branches: [main, "implementation/**"]
     paths:
       - "apps/api/prisma/**"
       - "packages/contracts/**"
