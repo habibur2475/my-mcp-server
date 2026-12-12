@@ -185,3 +185,20 @@ Partitioning and sharding are different:
 ## 16.14 Canonical table catalog
 
 The source-aligned table-by-table field catalog is maintained in [`03-canonical-table-catalog.md`](./03-canonical-table-catalog.md). It covers the logical tables and source-stated fields/constraints in Documentation v4.0 Sections 16.5–16.11, plus the webhook and reconciliation records required by Section 37.2. It is not executable DDL. Do not treat a listed table as migration-ready until all Section 37.2 requirements (types, nullability, defaults, constraints, indexes, owner, retention/data class and query pattern) are reviewed and approved.
+
+
+## 16.15 Source subsection mapping and parity boundary
+
+The uploaded source numbers the database subsections 16.1–16.15. This Markdown document groups several related topics, so its local subsection numbers after 16.7 do not mirror every source subsection number one-to-one. The canonical field catalog is the authoritative transcription destination for source Sections 16.5–16.11.
+
+| Uploaded source subsection | Markdown destination |
+|---|---|
+| 16.1–16.4 | 16.1–16.4 above |
+| 16.5–16.11 | [Canonical Table Catalog](./03-canonical-table-catalog.md) and 16.5–16.7 above |
+| 16.12 Index and query performance | 16.9 Query and index design |
+| 16.13 Partitioning and horizontal sharding | 16.10 Partitioning and horizontal sharding |
+| 16.14 Transaction, retry and consistency boundary | 16.11 Transaction, retry and consistency boundaries |
+| 16.15 Connection, security, backup and operations | 16.12 Connection, database security, backup and migration operations |
+| 37.2 ERD, schema ownership, migration and seed order | [Table-Level Schema Specification Register](./06-table-level-schema-specification-register.md), [Canonical Table Catalog](./03-canonical-table-catalog.md), and [Schema Migration Readiness](./04-schema-migration-readiness.md) |
+
+Source parity is reviewed against the uploaded PDF. This does not make any of the 152 logical records migration-ready: nullability/defaults, complete keys and constraints, exact indexes, owner approval, retention/data class, query evidence, generated SQL and migration tests remain open wherever not explicitly specified and approved.
