@@ -720,3 +720,20 @@ Copying source material closes transcription only where the source actually defi
 ### 25.3 Current truthful conclusion
 
 The source-defined catalog and page-ID structures have been transcribed and structurally checked. The documentation set is organized and substantially complete as a source translation, but it is **not** a fully approved A–Z implementation specification. Open decisions and evidence gates remain explicit. No application code, executable database migration, provider integration, legal approval, production deployment or test execution is claimed.
+
+
+## 26. Runtime/version and conditional-technology source parity — 2026-12-12
+
+Rechecked source Sections 17 and 37.21 against `05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md`.
+
+### 26.1 Transcribed and clarified
+
+- Production runtime baseline: Next.js/NestJS + Fastify modular monolith, TypeScript-first, PostgreSQL on Cloud SQL, GCP-first deployment and managed observability.
+- Dated source version decisions: Next.js 16.5.1 and Cloud SQL PostgreSQL major 18, both explicitly requiring release-time revalidation; no claim that these remain the latest versions.
+- Prisma + Prisma Migrate remains the sole selected migration path; generated SQL review is required.
+- Compatible patch versions for Prisma, React, NestJS, Node.js and pnpm must be verified and pinned during repository bootstrap; immutable container digests and a patch/rollback policy are required.
+- Redis, Pub/Sub (outbox first), OpenSearch, ClickHouse, Temporal, pgvector, Go/Python services and separate worker pools remain conditional and require a measured need, owner, acceptance evidence and ADR.
+
+### 26.2 Limits preserved
+
+No package lockfile, container build, compatibility test, current security-advisory check, cloud-region/quota check, load test or production deployment was executed by this documentation update. Those remain implementation/release evidence, not documentation claims. The source's numeric coverage gates are retained as proposed project gates, not evidence of test coverage already achieved.
