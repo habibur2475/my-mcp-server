@@ -360,6 +360,10 @@ BEGIN
         RAISE EXCEPTION 'Posted ledger transactions are immutable'
             USING ERRCODE = '55000';
     END IF;
+
+    IF TG_OP = 'DELETE' THEN
+        RETURN OLD;
+    END IF;
     RETURN NEW;
 END;
 $function$;
