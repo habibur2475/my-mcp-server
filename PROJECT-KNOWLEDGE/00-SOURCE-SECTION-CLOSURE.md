@@ -38,7 +38,7 @@
 | 29 | Roles and permissions | [Roles/navigation/branding/ads](06-PLATFORM-SYSTEMS/03-roles-navigation-branding-ads-additional.md); [Authorization](06-PLATFORM-SYSTEMS/06-authorization-access-control-specification.md) | SOURCE-PARITY REVIEWED; permission coverage/grant decisions remain OPEN |
 | 30–33 | Navigation, branding, ads and additional systems | [Roles/navigation/branding/ads](06-PLATFORM-SYSTEMS/03-roles-navigation-branding-ads-additional.md) | SOURCE-PARITY REVIEWED; Ads remain OFF pending approvals |
 | 34–35 | Roadmap, risks and checklist | [Roadmap and risks](06-PLATFORM-SYSTEMS/04-roadmap-risks-and-success-checklist.md) | SOURCE-PARITY REVIEWED; phase durations remain estimates |
-| 36 | Page catalog | [Page catalog index](08-PAGE-CATALOG/README.md) and 12 category files | STRUCTURAL ID PARITY VERIFIED (483/483); TP001–TP270 SEMANTICALLY REVIEWED; TP271–TP466 OPEN |
+| 36 | Page catalog | [Page catalog index](08-PAGE-CATALOG/README.md) and 12 category files | STRUCTURAL ID PARITY VERIFIED (483/483); TP001–TP330 SEMANTICALLY REVIEWED; TP331–TP466 OPEN |
 | 37 | Implementation specification and acceptance gates | [Implementation specification](07-IMPLEMENTATION/01-implementation-specification-acceptance-gates.md) and related detailed registers | SUBSECTIONS 37.0–37.21 SOURCE-PARITY REVIEWED; implementation and owner approvals remain OPEN |
 
 ## Closure procedure for every section
