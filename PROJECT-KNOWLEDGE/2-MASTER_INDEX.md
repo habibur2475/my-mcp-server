@@ -132,7 +132,7 @@ Security controls, privacy, abuse prevention, moderation, administration, advert
 
 | Document | Purpose | Current state |
 |---|---|---|
-| [Security Architecture](07-SECURITY-AND-ADMIN/01-security-architecture.md) | Threat modelling, security boundaries, and technical controls | Placeholder |
+| [Security Architecture](07-SECURITY-AND-ADMIN/01-security-architecture.md) | Security principles, threat modelling, trust boundaries, and technical controls | Populated — Draft |
 | [Privacy and Compliance](07-SECURITY-AND-ADMIN/02-privacy-and-compliance.md) | Privacy principles, data rights, retention, and compliance planning | Placeholder |
 | [Fraud and Abuse Prevention](07-SECURITY-AND-ADMIN/03-fraud-and-abuse-prevention.md) | Risk controls, abuse detection, and investigation workflows | Placeholder |
 | [Moderation and Governance](07-SECURITY-AND-ADMIN/04-moderation-and-governance.md) | Content policies, moderation operations, and governance | Placeholder |
