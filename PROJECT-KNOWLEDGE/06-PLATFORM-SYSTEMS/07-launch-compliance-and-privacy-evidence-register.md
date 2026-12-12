@@ -1,7 +1,7 @@
 # Launch Compliance and Privacy Evidence Register
 
 **Status:** OPEN — this is a work register, not legal advice, legal opinion, regulatory assessment or compliance certification.  
-**Source:** Documentation v4.0.docx Sections 19, 32, 37.5, 37.19–37.21.  
+**Source:** uploaded Documentation v4.0 (1).pdf Sections 19, 32, 37.5, 37.19–37.21.  
 **Initial market context:** Bangladesh is a proposed launch-market context in the source; applicability must be determined by Bangladesh-qualified counsel and the responsible domain owner.
 
 ## 1. Purpose and mandatory evidence rule
