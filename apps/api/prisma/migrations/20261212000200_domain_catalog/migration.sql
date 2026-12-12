@@ -1,10 +1,9 @@
 -- Migration: 20261212000200_domain_catalog
 -- Source: PROJECT-KNOWLEDGE/05-DATA-ENGINEERING/03-canonical-table-catalog.md
 -- Scope: remaining 142 of 152 canonical catalog tables; foundation migration creates the other 10.
--- Nullability: catalog fields marked NULL are nullable; unmarked fields are NOT NULL, per catalog notation.
--- Defaults: none are invented. FKs, PKs, UNIQUE and CHECK constraints are emitted only when source-defined.
--- No speculative indexes, cascades, enum restrictions, partitioning or business rules are added.
--- Review required: validate target PostgreSQL/Cloud SQL version, table ownership, retention, query indexes, and cross-shard FK policy.
+-- Nullability: fields marked NULL are nullable; unmarked fields are NOT NULL, following catalog notation.
+-- No defaults or constraints beyond those explicitly represented in the catalog are invented.
+-- Review cross-shard FK policy, table ownership, retention, query indexes and actual Cloud SQL version before production.
 
 BEGIN;
 
@@ -119,8 +118,6 @@ CREATE TABLE "identity"."organization_members" (
     CONSTRAINT "pk_organization_members" PRIMARY KEY ("organization_id", "user_id")
 );
 
-CREATE UNIQUE INDEX "uq_roles_org_code" ON identity.roles (organization_id, code) WHERE organization_id IS NOT NULL;
-CREATE UNIQUE INDEX "uq_roles_global_code" ON identity.roles (code) WHERE organization_id IS NULL;
 CREATE TABLE "identity"."roles" (
     "id" UUID NOT NULL,
     "organization_id" UUID,
@@ -688,7 +685,6 @@ CREATE TABLE "commerce"."order_items" (
     CONSTRAINT "pk_order_items" PRIMARY KEY ("order_id", "line_no")
 );
 
-CREATE UNIQUE INDEX "uq_payment_intents_provider_ref" ON commerce.payment_intents (provider, provider_intent_ref) WHERE provider_intent_ref IS NOT NULL;
 CREATE TABLE "commerce"."payment_intents" (
     "id" UUID NOT NULL,
     "order_id" UUID NOT NULL,
@@ -749,7 +745,6 @@ CREATE TABLE "commerce"."returns" (
     CONSTRAINT "pk_returns" PRIMARY KEY ("id")
 );
 
-CREATE UNIQUE INDEX "uq_reviews_order_item" ON commerce.reviews (order_item_id);
 CREATE TABLE "commerce"."reviews" (
     "id" UUID NOT NULL,
     "product_id" UUID NOT NULL,
@@ -1135,8 +1130,6 @@ CREATE TABLE "blog"."reactions" (
     CONSTRAINT "pk_reactions" PRIMARY KEY ("post_id", "user_id", "reaction_type")
 );
 
-CREATE UNIQUE INDEX "uq_author_subscriptions_author" ON blog.author_subscriptions (subscriber_id, author_id) WHERE author_id IS NOT NULL;
-CREATE UNIQUE INDEX "uq_author_subscriptions_publication" ON blog.author_subscriptions (subscriber_id, publication_id) WHERE publication_id IS NOT NULL;
 CREATE TABLE "blog"."author_subscriptions" (
     "id" UUID NOT NULL,
     "subscriber_id" UUID NOT NULL,
@@ -1144,8 +1137,8 @@ CREATE TABLE "blog"."author_subscriptions" (
     "publication_id" UUID,
     "status" TEXT NOT NULL,
     "created_at" TIMESTAMPTZ NOT NULL,
-    CONSTRAINT "ck_author_subscriptions_one_target" CHECK (num_nonnulls(author_id, publication_id) = 1),
-    CONSTRAINT "pk_author_subscriptions" PRIMARY KEY ("id")
+    CONSTRAINT "pk_author_subscriptions" PRIMARY KEY ("id"),
+    CONSTRAINT "ck_author_subscriptions_one_target" CHECK (num_nonnulls("author_id", "publication_id") = 1)
 );
 
 CREATE TABLE "blog"."newsletter_issues" (
@@ -1392,7 +1385,6 @@ CREATE TABLE "growth"."referral_codes" (
     CONSTRAINT "pk_referral_codes" PRIMARY KEY ("id")
 );
 
-CREATE UNIQUE INDEX "uq_referrals_referee" ON growth.referrals (referee_user_id);
 CREATE TABLE "growth"."referrals" (
     "id" UUID NOT NULL,
     "code_id" UUID NOT NULL,
@@ -1593,5 +1585,12 @@ CREATE TABLE "platform"."shard_directory" (
     CONSTRAINT "pk_shard_directory" PRIMARY KEY ("entity_kind", "logical_shard_id")
 );
 
--- Source-defined pending webhook index is created by the foundation migration.
+CREATE UNIQUE INDEX "uq_roles_org_code" ON "identity"."roles" ("organization_id", "code") WHERE "organization_id" IS NOT NULL;
+CREATE UNIQUE INDEX "uq_roles_global_code" ON "identity"."roles" ("code") WHERE "organization_id" IS NULL;
+CREATE UNIQUE INDEX "uq_payment_intents_provider_ref" ON "commerce"."payment_intents" ("provider", "provider_intent_ref") WHERE "provider_intent_ref" IS NOT NULL;
+CREATE UNIQUE INDEX "uq_reviews_order_item" ON "commerce"."reviews" ("order_item_id");
+CREATE UNIQUE INDEX "uq_author_subscriptions_author" ON "blog"."author_subscriptions" ("subscriber_id", "author_id") WHERE "author_id" IS NOT NULL;
+CREATE UNIQUE INDEX "uq_author_subscriptions_publication" ON "blog"."author_subscriptions" ("subscriber_id", "publication_id") WHERE "publication_id" IS NOT NULL;
+CREATE UNIQUE INDEX "uq_referrals_referee" ON "growth"."referrals" ("referee_user_id");
+
 COMMIT;
