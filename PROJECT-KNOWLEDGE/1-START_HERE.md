@@ -47,9 +47,10 @@ Skill discovery depends on the AI product and agent host. These files do not gua
 11. [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — understand the proposed hosting and runtime design, including Cloudflare R2 as the proposed primary object storage; application hosting remains undecided.
 12. [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — understand backup protection, restore procedures, recovery objectives, and recovery testing.
 13. [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — understand cache boundaries, background jobs, queue reliability, retries, and event delivery.
-14. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
-15. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
-16. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
+14. [Networking and CDN](08-INFRASTRUCTURE-AND-DEVOPS/03-networking-and-cdn.md) — understand DNS, edge delivery, CDN caching, origin protection, and network security.
+15. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
+16. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
+17. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
 
 Do not treat an empty placeholder file as an approved specification.
 
@@ -168,7 +169,7 @@ A file existing in GitHub does not mean its content is approved or implemented.
 
 ## 10. Important Current-State Note
 
-The repository contains three populated root guidance documents, five populated Project Foundation documents, two initial business-module scope charters, four populated architecture documents, two populated Platform Core specifications (Authentication and Users; Roles and Permissions) and one populated Security and Admin specification (Security Architecture), and three populated Infrastructure and DevOps specifications (Server and Runtime; Caching and Queues; Backup and Disaster Recovery). These substantive draft documents are not approved specifications. The remaining 62 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
+The repository contains three populated root guidance documents, five populated Project Foundation documents, two initial business-module scope charters, four populated architecture documents, two populated Platform Core specifications (Authentication and Users; Roles and Permissions) and one populated Security and Admin specification (Security Architecture), and four populated Infrastructure and DevOps specifications (Server and Runtime; Caching and Queues; Networking and CDN; Backup and Disaster Recovery). These substantive draft documents are not approved specifications. The remaining 62 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
 
 ---
 
