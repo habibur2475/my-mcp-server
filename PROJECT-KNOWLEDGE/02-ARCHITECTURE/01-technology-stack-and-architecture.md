@@ -14,7 +14,7 @@ Do not add a separate Envoy Gateway. Google Cloud Identity Platform handles sign
 
 | Area | Selection | Rationale / condition |
 |---|---|---|
-| Web | Next.js 16.5.1 (source-stated pin; the 2026-12-09 verification timestamp is under review because the available release evidence post-dates that date; see Section 37.1) + React + strict TypeScript | SSR/streaming, SEO, and a large ecosystem |
+| Web | Next.js 16.5.1 (exact patch pin and 2026-12-09 verification date as stated by the source; not independently re-verified in this documentation pass; see Section 37.1) + React + strict TypeScript | SSR/streaming, SEO, and a large ecosystem |
 | Styling/UI | Tailwind CSS + Radix/shadcn + design tokens | Fast development, accessibility, reuse |
 | Data fetching | TanStack Query + Zod + generated OpenAPI client | Type safety and simpler caching |
 | Mobile | Responsive web/PWA first; React Native (Expo) only after mobile demand is validated | Code reuse |
@@ -128,4 +128,4 @@ Add DTO/validation (Zod or class-validator) and domain events as appropriate.
 
 ## Source-version note
 
-The uploaded file is named Documentation v4.0.docx, while its internal title identifies it as PROJECT_CONTEXT.md Version 4.2. Version references and exact technology versions above are reproduced from the document and have not been independently re-verified.
+This translation was checked against the uploaded **Documentation v4.0 (1).pdf** (117 pages), whose internal title identifies it as **PROJECT_CONTEXT.md Version 4.2**. The filename and internal title differ. Exact technology versions and dated verification statements are reproduced as source claims; they are not represented here as independently re-verified current vendor facts.
