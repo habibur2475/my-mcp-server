@@ -97,7 +97,7 @@ Analytics, search, feed, counters and other projections are not financial author
 
 - Logical table-name coverage: 152 catalog rows were previously checked; 149 names correspond to Section 16.5–16.11, plus three Section 37.2 webhook/reconciliation records.
 - Field/constraint equivalence: **PARTIAL**. Only targeted spot corrections have been independently checked; no exhaustive field-by-field equivalence claim is made.
-- Migration readiness: **OPEN**. The source does not supply every per-table nullability/default/FK/index/retention/query-pattern detail and does not contain approved executable DDL.
+- Migration readiness: **OPEN**. A proposed SQL migration now covers only ten platform delivery/wallet/reconciliation tables. GitHub Actions is configured to test it against PostgreSQL 16/17/18, but no successful run artifact is recorded yet. The source does not supply every per-table nullability/default/FK/index/retention/query-pattern detail; the other 142 catalog entries do not have complete reviewed DDL.
 - Growth ownership: **NEEDS DECISION** because the catalog includes `growth.*` but the Section 37.2 owner prose omits a growth owner.
 - No production migration is approved by this document.
 
