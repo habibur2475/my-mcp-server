@@ -52,6 +52,7 @@ System structure, technology choices, application layers, module boundaries, and
 | [Backend Architecture](02-PROJECT-ARCHITECTURE/06-backend-architecture.md) | Backend layers, modules, services, and API boundaries | Placeholder |
 | [Platform Core](02-PROJECT-ARCHITECTURE/07-platform-core.md) | Shared kernel and platform-level capabilities | Placeholder |
 | [Module Boundaries](02-PROJECT-ARCHITECTURE/08-module-boundaries.md) | Module ownership, dependencies, and integration rules | Placeholder |
+| [Cross-Module Capabilities](02-PROJECT-ARCHITECTURE/10-cross-module-capabilities.md) | Shared capabilities across modules, including creator participation and monetization boundaries | Draft — architecture guidance |
 | [Scalability and Capacity](02-PROJECT-ARCHITECTURE/09-scalability-and-capacity.md) | Workload modelling, scaling strategy, and capacity validation | Placeholder |
 
 ## 03 — Platform Core
@@ -86,7 +87,6 @@ Independent product domains. Each module must have clear ownership, permissions,
 | [Message](04-BUSINESS-MODULES/07-message.md) | User-facing direct and group conversations; may remain within Social until a separate module is justified | Placeholder |
 | [E-commerce](04-BUSINESS-MODULES/08-ecommerce.md) | Catalogues, sellers, orders, payments, and marketplace workflows | Placeholder |
 | [Stock Media](04-BUSINESS-MODULES/09-stock-media.md) | Creative digital assets, licensing, and asset marketplace | Placeholder |
-| [Creator Economy](04-BUSINESS-MODULES/13-creator-economy.md) | Creator profiles, monetization, memberships, subscriptions, and audience analytics | Scope charter — Draft |
 | [Tools](04-BUSINESS-MODULES/10-tools.md) | Productivity and utility tools provided by the platform | Placeholder |
 
 ## 05 — Data and API
@@ -183,9 +183,9 @@ Execution planning, implementation sequencing, route and module mapping, accepta
 2. Update this index whenever a document is added, renamed, moved, or removed.
 3. Update the status label when a document changes state.
 4. Keep shared messaging/notification infrastructure separate from ownership of user-facing conversations; do not duplicate message delivery or notification logic.
-5. Treat Learning, Freelance Marketplace, and Creator Economy scope charters as drafts until their full specifications are reviewed and approved.
-4. Do not mark a document Approved until it has been reviewed and explicitly accepted.
-5. Keep detailed requirements in their owning documents; this index is for navigation, not a duplicate specification.
-6. Record significant architectural changes in the Architecture Decision Records document when that process is established.
+5. Treat Learning and Freelance Marketplace scope charters as drafts until their full specifications are reviewed and approved.
+6. Do not mark a document Approved until it has been reviewed and explicitly accepted.
+7. Keep detailed requirements in their owning documents; this index is for navigation, not a duplicate specification.
+8. Record significant architectural changes in the Architecture Decision Records document when that process is established.
 
 **Related navigation:** [Start Here](1-START_HERE.md) · [Project Status](3-PROJECT_STATUS.md) · [Project Overview](01-PROJECT-FOUNDATION/01-Project-Overview.md)
