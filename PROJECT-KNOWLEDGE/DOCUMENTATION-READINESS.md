@@ -176,5 +176,5 @@ The following artifacts are present on the current implementation review branch:
 - Product/technical decision proposals and blank Legal/Finance sign-off records: 09-IMPLEMENTATION-CLOSURE/01-decisions-and-approval-pack.md
 - Acceptance and evidence matrix: 09-IMPLEMENTATION-CLOSURE/02-acceptance-and-evidence-matrix.md
 
-**Current truth:** this is a useful implementation baseline, not a completed project closure. The SQL candidate covers 10 tables, not all 152; the migration and SQL tests have not been run; OpenAPI/event payloads are proposed and not generated/implemented; owner decisions are not approved; Legal/Finance/provider sign-offs are blank; all runtime test evidence remains NOT RUN. Real-money movement remains BLOCKED, ads remain OFF, and conditional HRMS/LMS/Developer Platform work remains deferred.
+**Current truth:** the SQL baseline now contains executable DDL for all 152 catalog tables and passed disposable-database CI on PostgreSQL 16/17/18. This does not close the whole project: API runtime, event delivery, Prisma parity, Cloud SQL/staging, restore, load, security and accessibility evidence remain open; owner decisions are proposed; Legal/Finance/provider sign-offs are blank. Real-money movement remains BLOCKED, ads remain OFF, and conditional HRMS/LMS/Developer Platform work remains deferred.
 
