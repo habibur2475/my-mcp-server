@@ -3,7 +3,7 @@
 > The central navigation map for the project's documentation. Use this file to find the authoritative specification for a subject.
 
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
-**Documentation version:** 2.2  
+**Documentation version:** 2.3  
 **Current phase:** Planning and architecture
 
 ## How to Use This Index
@@ -74,7 +74,7 @@ Cross-cutting capabilities shared by the application and its business modules.
 | [Authentication and Users](03-PLATFORM-CORE/01-authentication-and-users.md) | Identity, registration, sign-in, sessions, profiles, and account lifecycle | Populated — Draft |
 | [Roles and Permissions](03-PLATFORM-CORE/02-roles-and-permissions.md) | Data-driven roles, permission catalog, scoped assignments, authorization enforcement, and privileged access | Populated — Draft |
 | [Organization and Tenancy](03-PLATFORM-CORE/03-organization-and-tenancy.md) | Tenant isolation, organizations, memberships, hierarchy, teams, invitations, and tenant context | Populated — Draft |
-| [Messaging and Notifications](03-PLATFORM-CORE/04-messaging-and-notifications.md) | Shared communication infrastructure, notification preferences, and delivery services | Placeholder |
+| [Messaging and Notifications](03-PLATFORM-CORE/04-messaging-and-notifications.md) | Shared notification inbox, preferences, channel delivery, reliability, and cross-module communication contracts; conversation content remains owned by Social/Message | Populated — Draft |
 | [Search and Discovery](03-PLATFORM-CORE/05-search-and-discovery.md) | Global search, indexing, ranking, and discovery | Placeholder |
 | [Media and Storage](03-PLATFORM-CORE/06-media-and-storage.md) | Uploads, processing, object storage, and media delivery | Placeholder |
 | [Workflow and Automation](03-PLATFORM-CORE/07-workflow-and-automation.md) | Configurable workflows, triggers, and automation | Placeholder |
