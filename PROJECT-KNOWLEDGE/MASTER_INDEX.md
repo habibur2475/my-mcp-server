@@ -5,6 +5,7 @@ English documentation translated and organized from the living [Google Docs sour
 > **Reconciliation status:** The structural baseline is documented, but overall implementation readiness remains PARTIAL. See [Documentation Readiness](DOCUMENTATION-READINESS.md) and [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md). Presence in this index does not mean a requirement is approved, implemented or tested.
 
 ## Readiness and Audit
+- [Source Section-by-Section Closure Register](00-SOURCE-SECTION-CLOSURE.md)
 - [Documentation Completion and Implementation Readiness](DOCUMENTATION-READINESS.md)
 - [Source-to-GitHub Reconciliation Report](00-SOURCE-RECONCILIATION.md)
 
