@@ -6,7 +6,7 @@
 - Product listings, categories, brands, search, filters (price, rating, brand, delivery) and sorting.
 - Product details: gallery, variants (size/color), stock, description, specifications, reviews/ratings and Q&A.
 - Cart, wishlist, checkout (guest and signed-in user), address book and coupons.
-- Payment methods are undecided per the counsel-approved launch market and merchant/provider onboarding. Do not promise or enable any named payment rail until eligibility, settlement/payout, fees, refunds and compliance are verified. Never store card PAN/CVV in the platform database.
+- Payment methods are undecided per the counsel-approved launch market and merchant/provider onboarding. Do not promise or enable Card, Apple/Google Pay, PayPal, bKash, UPI, PIX, COD or Wallet rails until eligibility, settlement/payout, fees, refunds and compliance are verified. Never store card PAN/CVV in the platform database.
 - Order tracking, PDF invoice, returns/refunds and notifications.
 
 ### Advanced capabilities
@@ -28,6 +28,7 @@ Jobs is the single top-level module for employment listings and the gig/service 
 
 ### Employment workflow
 - Job seekers discover vacancies, maintain their job profiles/resumes, apply and track applications.
+- AI Matching is a later, opt-in feature. Start with explainable rules/search. Resume parsing or match scoring requires privacy/consent, bias evaluation, user-visible correction and measurable benefit. A Python/FastAPI worker requires a model/service ADR and approved data handling.
 - Employers/recruiters manage company profiles, job postings, applicant pipelines, interviews, offers and hiring analytics through approved company-scoped memberships and permissions.
 
 ### Gig marketplace workflow
