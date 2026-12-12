@@ -139,7 +139,7 @@ Unless an approved ADR changes them:
 
 1. Confirm DEC-001 and DEC-002 (module count and Messenger ownership).
 2. Confirm DEC-003–DEC-006 and DEC-008 (route states, Jobs redirects, scoped grants and conditional module phase).
-3. Confirm DEC-007 and complete TECH-003 (Growth ownership and all migration DDL).
+3. Confirm DEC-007 (Growth ownership) and complete TECH-003 release gates (Cloud SQL, ownership, retention, query/index, cross-shard FK, Prisma parity and staging evidence).
 4. Approve TECH-001, TECH-002, TECH-004–TECH-006 and TECH-011 (schema pipeline, authorization approach, API/event contracts and permission mappings).
 5. Complete TECH-007 and TECH-008 (page-state semantic review and executed test evidence).
 6. Close TECH-009 and TECH-010 (identity/session and runtime/version evidence).
