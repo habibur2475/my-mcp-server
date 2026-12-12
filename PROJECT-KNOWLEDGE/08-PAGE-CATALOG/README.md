@@ -19,6 +19,15 @@ Each table uses these 12 columns: Page ID; Page Name; Route / URL; Access Level;
 | 10 | Affiliate | [11-affiliate.md](11-affiliate.md) | 6 |
 | 11 | Platform Admin | [12-platform-admin.md](12-platform-admin.md) | 37 |
 
+## Uploaded PDF structural comparison
+
+The current uploaded `Documentation v4.0 (1).pdf` was checked against the 12 Markdown category files:
+
+- Source Section 36 contains the original Page IDs `TP001–TP466`.
+- Source Section 37.4 adds `TP467–TP483` (17 append-only IDs).
+- The Markdown category files contain 483 unique Page IDs, with one catalog row per ID, no duplicate IDs and no missing/extra IDs against the complete source ID range.
+- This verifies Page ID inventory and sequence only. It does **not** close row-by-row semantic parity for page names, routes, descriptions, access, features or design details. Some source table cells wrap across extracted PDF lines; route/name comparisons must be checked with their full row context before any correction. Keep Section 36 open until that semantic review is complete.
+
 ## Source accuracy
 
 - Existing source rows TP001–TP466 are preserved from the original Page Catalog tables.
@@ -44,7 +53,7 @@ Access Level is classified from the page-family grouping in source Section 36 (G
 - Required Role / Permission cells identify the access class. Exact action permission IDs must be assigned from the canonical Section 29 permission catalogue before endpoint implementation; a page's visibility is never the API authorization boundary.
 - Shared page-family security requirements are derived from Sections 29, 36.0 and 37.6–37.7. Page-specific data retention, legal and business rules still require owner approval.
 
-Fields such as Page Purpose, Components, State variants and Related Pages remain “Not specified in source” where the DOCX does not define them; they must not be invented as source facts.
+Fields such as Page Purpose, Components, State variants and Related Pages remain “Not specified in source” where the uploaded PDF does not define them; they must not be invented as source facts.
 
 
 ## Page/API/Permission/UI-State Traceability
