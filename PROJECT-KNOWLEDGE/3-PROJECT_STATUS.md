@@ -58,7 +58,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 - [Freelance Marketplace](04-BUSINESS-MODULES/12-freelance-marketplace.md) — Draft; full specification pending.
 - [System Architecture](02-PROJECT-ARCHITECTURE/01-system-architecture.md) — Draft; high-level system structure and architectural constraints.
 - [Technology Stack](02-PROJECT-ARCHITECTURE/02-technology-stack.md) — Draft; target languages, frameworks, data technologies, and cross-language service strategy.
-- [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — Draft; proposed environments, runtime topology, data services, deployment, security, observability, recovery, and capacity planning.
+- [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — Draft; includes Cloudflare R2 as the proposed primary object-storage service, while application hosting and database providers remain undecided.
 - [Cross-Module Capabilities](02-PROJECT-ARCHITECTURE/10-cross-module-capabilities.md) — Draft architecture guidance; not an independent business module.
 
 ## 4. Folder-by-Folder Status
