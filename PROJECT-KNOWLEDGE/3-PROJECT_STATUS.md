@@ -82,7 +82,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 |---|---:|---:|---:|
 | [01-PROJECT-FOUNDATION](01-PROJECT-FOUNDATION/) | 5 | 5 | 0 |
 | [02-PROJECT-ARCHITECTURE](02-PROJECT-ARCHITECTURE/) | 10 | 4 | 6 |
-| [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 9 | 7 | 2 |
+| [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 9 | 8 | 1 |
 | [04-BUSINESS-MODULES](04-BUSINESS-MODULES/) | 11 | 2 | 9 |
 | [05-DATA-AND-API](05-DATA-AND-API/) | 7 | 0 | 7 |
 | [06-FINANCE-AND-ECONOMY](06-FINANCE-AND-ECONOMY/) | 6 | 0 | 6 |
@@ -90,9 +90,9 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | [08-INFRASTRUCTURE-AND-DEVOPS](08-INFRASTRUCTURE-AND-DEVOPS/) | 8 | 8 | 0 |
 | [09-ENGINEERING-STANDARDS](09-ENGINEERING-STANDARDS/) | 7 | 0 | 7 |
 | [10-IMPLEMENTATION](10-IMPLEMENTATION/) | 10 | 0 | 10 |
-| **Category-folder total** | **80** | **27** | **53** |
+| **Category-folder total** | **80** | **28** | **52** |
 
-The three populated root documents are additional to the 80 category-folder files. Therefore, the repository has 30 files with substantive content and 53 empty placeholders.
+The three populated root documents are additional to the 80 category-folder files. Therefore, the repository has 31 files with substantive content and 52 empty placeholders.
 
 ## 5. Documentation State and Approval
 
@@ -128,7 +128,7 @@ The three populated root documents are additional to the 80 category-folder file
 | Deployment and CI/CD | Populated | Draft; not approved |
 | Performance and Optimization | Populated | Draft; not approved |
 | Infrastructure Security and Hardening | Populated | Draft; not approved |
-| Remaining 53 category files | Empty placeholders | Not started |
+| Remaining 52 category files | Empty placeholders | Not started |
 
 The Vision and Scope, Requirements, Business Model, User Journey, module scope charters, and architecture guidance remain drafts unless an explicit approval record says otherwise. A populated file is not automatically an approved specification.
 

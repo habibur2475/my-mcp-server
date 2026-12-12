@@ -50,17 +50,17 @@ Skill discovery depends on the AI product and agent host. These files do not gua
 14. [Search and Discovery](03-PLATFORM-CORE/05-search-and-discovery.md) — understand dynamic cross-module search providers, authorization-aware retrieval, search projections, filters, ranking, and discovery. This specification is Draft and not approved.
 15. [Media and Storage](03-PLATFORM-CORE/06-media-and-storage.md) — understand dynamic upload policies, private object storage, validation, processing, derivatives, authorization-aware delivery, retention, and provider adapters. This specification is Draft and not approved.
 16. [Workflow and Automation](03-PLATFORM-CORE/07-workflow-and-automation.md) — understand reusable workflow definitions, triggers, rules, approvals, registered actions, execution reliability, and dynamic module integration. This specification is Draft and not approved.
-27. [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — understand the proposed hosting and runtime design, including Cloudflare R2 as the proposed primary object storage; application hosting remains undecided.
-17. [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — understand backup protection, restore procedures, recovery objectives, and recovery testing.
-18. [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — understand cache boundaries, background jobs, queue reliability, retries, and event delivery.
-19. [Networking and CDN](08-INFRASTRUCTURE-AND-DEVOPS/03-networking-and-cdn.md) — understand DNS, network boundaries, CDN, TLS, and edge protection.
-20. [Deployment and CI/CD](08-INFRASTRUCTURE-AND-DEVOPS/04-deployment-and-ci-cd.md) — understand build validation, release controls, deployment, rollback, and CI/CD security. This specification is Draft and not approved.
-21. [Monitoring and Observability](08-INFRASTRUCTURE-AND-DEVOPS/05-monitoring-and-observability.md) — understand logs, metrics, tracing, dashboards, SLOs, alerting, and operational visibility. This specification is Draft and not approved.
-22. [Performance and Optimization](08-INFRASTRUCTURE-AND-DEVOPS/07-performance-and-optimization.md) — understand performance measurement, frontend/backend/database optimization, performance testing, and regression prevention. This specification is Draft and not approved.
-23. [Infrastructure Security and Hardening](08-INFRASTRUCTURE-AND-DEVOPS/08-infrastructure-security-and-hardening.md) — understand infrastructure security baselines, privileged access, runtime hardening, vulnerability management, and configuration validation. This specification is Draft and not approved.
-24. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
-25. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
-26. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
+17. [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — understand the proposed hosting and runtime design, including Cloudflare R2 as the proposed primary object storage; application hosting remains undecided.
+18. [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — understand backup protection, restore procedures, recovery objectives, and recovery testing.
+19. [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — understand cache boundaries, background jobs, queue reliability, retries, and event delivery.
+20. [Networking and CDN](08-INFRASTRUCTURE-AND-DEVOPS/03-networking-and-cdn.md) — understand DNS, network boundaries, CDN, TLS, and edge protection.
+21. [Deployment and CI/CD](08-INFRASTRUCTURE-AND-DEVOPS/04-deployment-and-ci-cd.md) — understand build validation, release controls, deployment, rollback, and CI/CD security. This specification is Draft and not approved.
+22. [Monitoring and Observability](08-INFRASTRUCTURE-AND-DEVOPS/05-monitoring-and-observability.md) — understand logs, metrics, tracing, dashboards, SLOs, alerting, and operational visibility. This specification is Draft and not approved.
+23. [Performance and Optimization](08-INFRASTRUCTURE-AND-DEVOPS/07-performance-and-optimization.md) — understand performance measurement, frontend/backend/database optimization, performance testing, and regression prevention. This specification is Draft and not approved.
+24. [Infrastructure Security and Hardening](08-INFRASTRUCTURE-AND-DEVOPS/08-infrastructure-security-and-hardening.md) — understand infrastructure security baselines, privileged access, runtime hardening, vulnerability management, and configuration validation. This specification is Draft and not approved.
+25. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
+26. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
+27. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
 Do not treat an empty placeholder file as an approved specification.
 
 ## 4. Documentation Authority
