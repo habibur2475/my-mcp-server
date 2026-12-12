@@ -115,6 +115,8 @@ Unless an approved ADR changes them:
 9. Do not scaffold conditional modules or provider integrations merely because they appear in the long-term ecosystem.
 10. Keep source ambiguities visible until the product owner approves a decision.
 
+- **Runtime/version source parity updated:** Sections 17.6–17.7 now explicitly record the dated Next.js 16.5.1 source pin, Cloud SQL PostgreSQL major 18 decision, Prisma-only migration authority, lockfile/container digest requirements and conditional technology activation gates. Exact compatible package patches and release-time security verification remain implementation-time evidence requirements.
+
 ## 8. Recommended documentation closure order
 
 1. Close product vocabulary and module boundaries (DEC-001, DEC-002).
