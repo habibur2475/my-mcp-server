@@ -1,6 +1,6 @@
 # Master Index
 
-English documentation translated and organized from the living [Google Docs source, PROJECT_CONTEXT.md Version 4.2](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit). The checked-in `Documentation v4.0.docx` is a reference snapshot whose internal title says Version 4.2; its filename is not the source content version.
+English documentation translated and organized from **Documentation v4.0.docx** (internal title: **PROJECT_CONTEXT.md Version 4.2**).
 
 ## 01 — Foundation
 - [01. Project Overview](01-FOUNDATION/01-project-overview.md)
@@ -49,9 +49,8 @@ English documentation translated and organized from the living [Google Docs sour
 - [12. Platform Admin](08-PAGE-CATALOG/12-platform-admin.md)
 
 ## Document control
-- Authoritative source: [Living Google Docs document](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit)
-- Checked-in reference snapshot: `Documentation v4.0.docx` (internal content title/version: PROJECT_CONTEXT.md 4.2)
+- Source filename: Documentation v4.0.docx
 - Internal source version: 4.2
 - Source last-updated date stated in the document: 09 Dec 2026
-- Translation status: Main sections 1–35 and 37 are organized in English; Section 36 is the page catalog. The 13 category files contain 483 page rows with unique IDs TP001–TP483 and no row/column-shape errors in the structural audit. This confirms catalog structure and ID coverage, not line-by-line translation equivalence, independent implementation, legal compliance, or current third-party version status.
-- [Checked-in DOCX snapshot](../Documentation%20v4.0.docx)
+- Translation status: Main sections 1–35 and 37 have been organized in English. The 13 linked page-catalog files contain 483 unique page rows covering TP001–TP483 with no missing or duplicate IDs in the row-level audit. This confirms ID coverage, not independent implementation or legal validation.
+- Source: [Original DOCX](../Documentation%20v4.0.docx)

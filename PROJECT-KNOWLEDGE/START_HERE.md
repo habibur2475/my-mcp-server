@@ -1,8 +1,8 @@
 # Project Knowledge — Start Here
 
-This folder contains the English, topic-organized edition of the living Google Docs source, **PROJECT_CONTEXT.md Version 4.2**. The checked-in DOCX is retained as a reference snapshot; its filename says v4.0, while its internal title says v4.2.
+This folder contains the English, topic-organized edition of the source document **Documentation v4.0.docx**.
 
-> **Source of truth:** [Super Platform — Product & Technical Documentation (Google Docs)](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit). Check this live document for updates before using this translated edition as an implementation baseline.
+> **Source-version note:** The uploaded file name is “Documentation v4.0.docx”, but its internal title identifies the content as **PROJECT_CONTEXT.md Version 4.2**. This discrepancy is recorded rather than silently corrected.
 
 ## How to use this documentation
 
@@ -18,8 +18,7 @@ This folder contains the English, topic-organized edition of the living Google D
 - Assumptions remain assumptions. Open decisions remain open; they are not filled with guesses.
 - Section numbering follows the source document wherever practical.
 
-## Source and fidelity
+## Source
 
-- Authoritative living source: [Google Docs — PROJECT_CONTEXT.md v4.2](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit)
-- Checked-in reference snapshot: [Documentation v4.0.docx](../Documentation%20v4.0.docx). Its internal title identifies the content as PROJECT_CONTEXT.md Version 4.2; the filename is not the content version.
-- This repository edition is organized and translated documentation, not a byte-for-byte export. Open decisions and assumptions are preserved as such; it does not certify implementation, legal compliance, provider eligibility, or current third-party version status.
+- Original file: [Documentation v4.0.docx](../Documentation%20v4.0.docx)
+- Internal document title/version: PROJECT_CONTEXT.md Version 4.2
