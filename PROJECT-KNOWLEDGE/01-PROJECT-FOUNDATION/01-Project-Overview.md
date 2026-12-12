@@ -142,18 +142,11 @@ Potential capabilities:
 
 ### 6.2 Messaging and Communication
 
-A communication capability connecting users across the ecosystem.
+Messaging is an independent shared platform capability available to any registered business module that enables it. It provides reusable one-to-one and group conversations, text and approved media messages, message delivery/read state, conversation management, and integration with Notification System.
 
-Potential capabilities:
+Every conversation must be bound to an explicit originating module and business context/resource. The same participants communicating in Social, a Job Application, a Forum topic, a product listing, an order, or a freelance project must have separate conversation histories for those distinct contexts. Participant-pair equality alone must never merge or reuse conversations across modules or resources.
 
-- One-to-one and group conversations.
-- Text and media messages.
-- Message delivery and read status.
-- Conversation management.
-- Unified inbox and notification integration.
-- Future voice and video communication, subject to validation.
-
-Messaging may initially be implemented within the Social domain. It can become an independent backend module or service later if its ownership, workload, or operational requirements justify separation.
+Each business module owns its context, business purpose, participant eligibility, and context lifecycle. Messaging owns the shared conversation and message infrastructure and validates access through registered module contracts. Messaging is not owned by Social and must not be reimplemented separately by each module. Future voice and video communication remains subject to separate validation.
 
 ### 6.3 Learning and Quiz
 
@@ -336,7 +329,7 @@ Potential services include:
 - User profiles and organization identity.
 - Wallet, financial ledger, and billing.
 - Subscription and entitlements.
-- Notifications and messaging infrastructure.
+- Notification System and shared, context-bound Messaging System.
 - Search and discovery.
 - Media storage and processing.
 - Moderation and reporting.

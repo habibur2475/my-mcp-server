@@ -3,7 +3,7 @@
 > The central navigation map for the project's documentation. Use this file to find the authoritative specification for a subject.
 
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
-**Documentation version:** 2.5  
+**Documentation version:** 2.6  
 **Current phase:** Planning and architecture
 
 ## How to Use This Index
@@ -79,6 +79,7 @@ Cross-cutting capabilities shared by the application and its business modules.
 | [Media and Storage](03-PLATFORM-CORE/06-media-and-storage.md) | Uploads, processing, object storage, and media delivery | Placeholder |
 | [Workflow and Automation](03-PLATFORM-CORE/07-workflow-and-automation.md) | Configurable workflows, triggers, and automation | Placeholder |
 | [Shared Platform Services](03-PLATFORM-CORE/08-shared-platform-services.md) | Reusable platform services and shared contracts | Placeholder |
+| [Messaging System](03-PLATFORM-CORE/09-messaging-system.md) | Independent shared messaging capability; context-bound conversations and message history reusable by any registered module | Populated — Draft |
 
 ## 04 — Business Modules
 
@@ -94,7 +95,7 @@ Independent product domains. Each module must have clear ownership, permissions,
 | [Jobs](04-BUSINESS-MODULES/05-jobs.md) | Job listings, applications, employers, and recruitment workflows | Placeholder |
 | [Freelance Marketplace](04-BUSINESS-MODULES/12-freelance-marketplace.md) | Client projects, freelancer services, proposals, contracts, delivery, and disputes | Scope charter — Draft |
 | [Ads](04-BUSINESS-MODULES/06-ads.md) | Advertising products, campaigns, placements, and reporting | Placeholder |
-| [Message](04-BUSINESS-MODULES/07-message.md) | Direct and group conversations, participant membership, message history, delivery/read state, and messaging safety; may initially be implemented within Social | Populated — Draft |
+
 | [E-commerce](04-BUSINESS-MODULES/08-ecommerce.md) | Catalogues, sellers, orders, payments, and marketplace workflows | Placeholder |
 | [Stock Media](04-BUSINESS-MODULES/09-stock-media.md) | Creative digital assets, licensing, and asset marketplace | Placeholder |
 | [Tools](04-BUSINESS-MODULES/10-tools.md) | Productivity and utility tools provided by the platform | Placeholder |

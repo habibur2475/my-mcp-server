@@ -5,7 +5,7 @@
 **Project:** Unified Digital Ecosystem  
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
 **Current phase:** Planning and architecture  
-**Documentation version:** 2.5
+**Documentation version:** 2.6
 
 ---
 
@@ -46,7 +46,7 @@ Skill discovery depends on the AI product and agent host. These files do not gua
 10. [Organization and Tenancy](03-PLATFORM-CORE/03-organization-and-tenancy.md) — understand tenant isolation, organizations, organizational hierarchy, teams, memberships, invitations, and tenant context. This specification is Draft and not approved.
 11. [Roles and Permissions](03-PLATFORM-CORE/02-roles-and-permissions.md) — understand roles, permissions, scoped assignments, authorization decisions, module permissions, and privileged access. This specification is Draft and not approved.
 12. [Notification System](03-PLATFORM-CORE/04-notification-system.md) — understand shared notification categories, inboxes, preferences, channel delivery, reliability, and privacy boundaries. This specification is Draft and not approved.
-13. [Messaging System](04-BUSINESS-MODULES/07-message.md) — understand direct and group conversations, membership, message history, delivery/read state, safety controls, and notification integration. This specification is Draft and not approved.
+13. [Messaging System](03-PLATFORM-CORE/09-messaging-system.md) — understand the shared, context-bound messaging capability used by business modules, including conversation isolation, module integration, message history, and notification integration. This specification is Draft and not approved.
 14. [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — understand the proposed hosting and runtime design, including Cloudflare R2 as the proposed primary object storage; application hosting remains undecided.
 15. [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — understand backup protection, restore procedures, recovery objectives, and recovery testing.
 16. [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — understand cache boundaries, background jobs, queue reliability, retries, and event delivery.
@@ -174,7 +174,7 @@ A file existing in GitHub does not mean its content is approved or implemented.
 
 ## 10. Important Current-State Note
 
-The repository contains three populated root guidance documents, five populated Project Foundation documents, three populated business-module documents (Learning and Freelance Marketplace scope charters; Messaging System specification), four populated architecture documents, four populated Platform Core specifications (Authentication and Users; Roles and Permissions; Organization and Tenancy; Notification System), one populated Security and Admin specification (Security Architecture), and six populated Infrastructure and DevOps specifications (Server and Runtime; Caching and Queues; Networking and CDN; Deployment and CI/CD; Monitoring and Observability; Backup and Disaster Recovery). These substantive draft documents are not approved specifications. The remaining 56 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
+The repository contains three populated root guidance documents, five populated Project Foundation documents, two populated business-module documents (Learning and Freelance Marketplace scope charters), four populated architecture documents, five populated Platform Core specifications (Authentication and Users; Roles and Permissions; Organization and Tenancy; Notification System; Messaging System), one populated Security and Admin specification (Security Architecture), and six populated Infrastructure and DevOps specifications (Server and Runtime; Caching and Queues; Networking and CDN; Deployment and CI/CD; Monitoring and Observability; Backup and Disaster Recovery). These substantive draft documents are not approved specifications. The remaining 56 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
 
 ---
 

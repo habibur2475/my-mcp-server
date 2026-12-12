@@ -533,7 +533,7 @@ Testing must include:
 ### Integration
 - Integrate account-security notifications from Authentication and Users.
 - Integrate module events through validated contracts.
-- Verify that Social/Message conversation content remains owned by its conversation domain.
+- Verify that all module-originated conversations remain owned by the shared Messaging System and preserve their originating module/context boundary.
 - Verify organization and tenant context handling.
 - Verify permission changes and account restrictions affect subsequent operations.
 - Verify real-time updates do not bypass persisted inbox authorization.
@@ -604,7 +604,7 @@ Keep the notification domain modular and independently testable inside the modul
 - [Organization and Tenancy](03-organization-and-tenancy.md)
 - [Security Architecture](../07-SECURITY-AND-ADMIN/01-security-architecture.md)
 - [Caching and Queues](../08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md)
-- [Message](../04-BUSINESS-MODULES/07-message.md) — owns user-facing direct and group conversations when/where that business domain is implemented.
+- [Messaging System](09-messaging-system.md) — owns shared, context-bound conversations and messages used by registered business modules.
 - [Privacy and Data Lifecycle](../07-SECURITY-AND-ADMIN/02-privacy-and-compliance.md) — pending.
 - [Event Architecture](../05-DATA-AND-API/06-event-driven-architecture.md) — pending.
 - [Database Architecture](../05-DATA-AND-API/01-database-architecture.md) — pending.
