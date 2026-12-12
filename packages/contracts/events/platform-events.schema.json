@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.invalid/events/platform-events.schema.json",
+  "title": "Platform Domain Events",
+  "description": "Proposed CloudEvents-compatible event contracts translated from Documentation v4.0 (1).pdf §37.3. Replace the placeholder schema base URL with the approved contract host before publishing. Payloads contain identifiers and minimum state, never credentials, contact details, message bodies, KYC evidence or raw provider payloads.",
+  "oneOf": [
+    { "$ref": "#/$defs/SocialPostPublished" },
+    { "$ref": "#/$defs/CommerceOrderPaid" },
+    { "$ref": "#/$defs/WalletLedgerPosted" },
+    { "$ref": "#/$defs/IdentityUserStatusChanged" },
+    { "$ref": "#/$defs/TrustSafetyCaseDecided" }
+  ],
+  "$defs": {
+    "CloudEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "specversion",
+        "id",
+        "source",
+        "type",
+        "subject",
+        "time",
+        "datacontenttype",
+        "dataschema",
+        "schemaversion",
+        "data"
+      ],
+      "properties": {
+        "specversion": { "const": "1.0" },
+        "id": { "type": "string", "format": "uuid" },
+        "source": { "type": "string", "format": "uri-reference" },
+        "type": { "type": "string" },
+        "subject": { "type": "string", "minLength": 1 },
+        "time": { "type": "string", "format": "date-time" },
+        "datacontenttype": { "const": "application/json" },
+        "dataschema": { "type": "string", "format": "uri-reference" },
+        "schemaversion": { "const": 1 },
+        "data": { "type": "object" }
+      }
+    },
+    "SocialPostPublished": {
+      "allOf": [
+        { "$ref": "#/$defs/CloudEvent" },
+        {
+          "properties": {
+            "type": { "const": "social.post.published" },
+            "source": { "const": "/modules/social" },
+            "data": { "$ref": "#/$defs/SocialPostPublishedData" }
+          }
+        }
+      ]
+    },
+    "SocialPostPublishedData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["postId", "publishedAt", "version", "visibility"],
+      "properties": {
+        "postId": { "type": "string", "format": "uuid" },
+        "authorId": { "type": "string", "format": "uuid", "description": "Include only when required by an authorized consumer." },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "version": { "type": "integer", "minimum": 1 },
+        "visibility": { "type": "string", "enum": ["public", "followers", "private"] }
+      }
+    },
+    "CommerceOrderPaid": {
+      "allOf": [
+        { "$ref": "#/$defs/CloudEvent" },
+        {
+          "properties": {
+            "type": { "const": "commerce.order.paid" },
+            "source": { "const": "/modules/commerce" },
+            "data": { "$ref": "#/$defs/CommerceOrderPaidData" }
+          }
+        }
+      ]
+    },
+    "CommerceOrderPaidData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["orderId", "paymentIntentId", "currency", "amountMinor", "stateVersion"],
+      "properties": {
+        "orderId": { "type": "string", "format": "uuid" },
+        "paymentIntentId": { "type": "string", "format": "uuid" },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "amountMinor": { "type": "integer", "minimum": 1 },
+        "stateVersion": { "type": "integer", "minimum": 1 },
+        "providerReference": { "type": "string", "description": "Verified provider-side reference only; never a credential or raw callback payload." }
+      }
+    },
+    "WalletLedgerPosted": {
+      "allOf": [
+        { "$ref": "#/$defs/CloudEvent" },
+        {
+          "properties": {
+            "type": { "const": "wallet.ledger.posted" },
+            "source": { "const": "/modules/wallet" },
+            "data": { "$ref": "#/$defs/WalletLedgerPostedData" }
+          }
+        }
+      ]
+    },
+    "WalletLedgerPostedData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transactionId", "accountId", "currency", "status", "postedAt"],
+      "properties": {
+        "transactionId": { "type": "string", "format": "uuid" },
+        "accountId": { "type": "string", "format": "uuid" },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "status": { "const": "posted" },
+        "postedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "IdentityUserStatusChanged": {
+      "allOf": [
+        { "$ref": "#/$defs/CloudEvent" },
+        {
+          "properties": {
+            "type": { "const": "identity.user.status_changed" },
+            "source": { "const": "/modules/identity" },
+            "data": { "$ref": "#/$defs/IdentityUserStatusChangedData" }
+          }
+        }
+      ]
+    },
+    "IdentityUserStatusChangedData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["userId", "status", "changedAt"],
+      "properties": {
+        "userId": { "type": "string", "format": "uuid" },
+        "previousStatus": { "type": "string" },
+        "status": { "type": "string" },
+        "changedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "TrustSafetyCaseDecided": {
+      "allOf": [
+        { "$ref": "#/$defs/CloudEvent" },
+        {
+          "properties": {
+            "type": { "const": "trust_safety.case.decided" },
+            "source": { "const": "/modules/trust-safety" },
+            "data": { "$ref": "#/$defs/TrustSafetyCaseDecidedData" }
+          }
+        }
+      ]
+    },
+    "TrustSafetyCaseDecidedData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caseId", "decision", "decidedAt"],
+      "properties": {
+        "caseId": { "type": "string", "format": "uuid" },
+        "decision": { "type": "string" },
+        "decidedAt": { "type": "string", "format": "date-time" },
+        "ownerModule": { "type": "string" }
+      }
+    }
+  },
+  "x-event-governance": {
+    "delivery": "At-least-once",
+    "transactionalOutbox": "Business row and outbox row commit in the same PostgreSQL transaction.",
+    "deduplication": "Consumers persist (consumer_name, event_id) in platform.inbox_dedup in the same transaction as durable handling.",
+    "replay": "Authorized, audited replay only; consumer handler must be idempotent.",
+    "schemaEvolution": "Breaking payload changes require a new schema version and compatibility review.",
+    "pii": "No email, phone, auth token, raw message, KYC data, payment credentials or unredacted provider body.",
+    "retry": "Bounded exponential backoff with jitter; attempt/age limits and alert thresholds remain owner/SLO decisions."
+  },
+  "x-contract-status": "PROPOSED",
+  "x-approval-required": ["Each event owner", "Platform/API", "Security/Privacy"]
+}
