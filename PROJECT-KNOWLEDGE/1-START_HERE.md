@@ -145,7 +145,7 @@ A file existing in GitHub does not mean its content is approved or implemented.
 
 ## 9. Important Current-State Note
 
-The repository contains three populated root guidance documents, the Project Overview, and three initial business-module scope charters. The three scope charters are drafts, not complete or approved module specifications. The remaining 75 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
+The repository contains three populated root guidance documents, the Project Overview, two initial business-module scope charters, and one draft architecture guidance document covering cross-module capabilities. The two scope charters and architecture guidance are drafts, not complete or approved specifications. The remaining 75 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
 
 ---
 
