@@ -100,3 +100,14 @@ Analytics, search, feed, counters and other projections are not financial author
 - Migration readiness: **OPEN**. The source does not supply every per-table nullability/default/FK/index/retention/query-pattern detail and does not contain approved executable DDL.
 - Growth ownership: **NEEDS DECISION** because the catalog includes `growth.*` but the Section 37.2 owner prose omits a growth owner.
 - No production migration is approved by this document.
+
+
+## Proposed migration artifact and current limits
+
+A first review candidate is now available at [Prisma foundation migration](../../../../apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql), with a rollback-safe test fixture at [foundation SQL tests](../../../../apps/api/prisma/tests/0001_platform_foundation.test.sql).
+
+The candidate defines 10 tables across platform and wallet: outbox_events, inbox_dedup, idempotency_keys, webhook_inbox, accounts, ledger_transactions, ledger_entries, balance_projections, reconciliation_runs and reconciliation_items. It also defines deferred double-entry validation and immutability guards for posted ledger rows.
+
+**Status remains IN REVIEW / NOT APPROVED.** This is not DDL for all 152 catalog entries. The candidate makes explicit design choices where the source omits nullability/defaults and selected checks; these choices require Platform/DB review. Wallet tables require Finance review. Available-funds/overdraft policy, chart of accounts, provider, fees, tax, payout rules and production authorization are not implemented. GATE-002 remains BLOCKED.
+
+The SQL test file is authored but has NOT been executed. Prisma schema parity, generated-client/build compatibility, PostgreSQL-version rehearsal, backup/restore, rollback and reviewer sign-off remain outstanding. Do not run this migration in production until those gates close.
