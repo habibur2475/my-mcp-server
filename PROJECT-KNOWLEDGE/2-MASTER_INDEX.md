@@ -55,7 +55,7 @@ System structure, technology choices, application layers, module boundaries, and
 | Document | Purpose | Current state |
 |---|---|---|
 | [System Architecture](02-PROJECT-ARCHITECTURE/01-system-architecture.md) | System context, major components, ownership boundaries, integration patterns, and architecture evolution | Populated — Draft |
-| [Technology Stack](02-PROJECT-ARCHITECTURE/02-technology-stack.md) | Languages, frameworks, libraries, and technology decisions | Placeholder |
+| [Technology Stack](02-PROJECT-ARCHITECTURE/02-technology-stack.md) | Languages, frameworks, libraries, and technology decisions | Populated — Draft |
 | [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) | Hosting, environments, infrastructure topology, and services | Placeholder |
 | [Monorepo and Folder Tree](02-PROJECT-ARCHITECTURE/04-monorepo-and-folder-tree.md) | Repository organization, workspace boundaries, and folder structure | Placeholder |
 | [Frontend Architecture](02-PROJECT-ARCHITECTURE/05-frontend-architecture.md) | Frontend application structure, routing, state, and UI boundaries | Placeholder |
