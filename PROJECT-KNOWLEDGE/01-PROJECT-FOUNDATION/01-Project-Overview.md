@@ -520,12 +520,12 @@ Examples:
 - **Learning → Jobs:** Verified learning achievements may become skill evidence in professional profiles.
 - **Forum → Reputation:** Helpful contributions may improve reputation and trust.
 - **Social → Commerce:** Products and services may be shared through social content.
-- **Blog → Creator Economy:** Writers may earn through approved subscriptions and publishing services.
+- **Blog → Monetization:** Writers may earn through approved subscriptions or publishing services when supported by Blog and Finance rules.
 - **Stock Media → Social:** Contributors may share asset previews and licensed links.
 - **Jobs → Tools:** Freelancers may use platform tools to produce and deliver work.
 - **Commerce → Wallet:** Eligible seller earnings may generate financial ledger entries.
 - **Freelancing → Wallet:** Approved milestones may generate payable earnings.
-- **Creator Services → Modules:** Creators may monitor eligible activity and earnings across supported capabilities.
+- **Creator and Contributor Capabilities → Modules:** Creators may monitor eligible activity and earnings across supported modules through authorized cross-module views.
 
 Integrations must use defined APIs, application services, or domain events.
 
@@ -938,7 +938,7 @@ Development will proceed incrementally. The initial objective is to establish a 
 - Initial productivity tools.
 - Organization and employer capabilities.
 
-### Phase 4 — Commerce and Creator Economy
+### Phase 4 — Commerce and Creator Capabilities
 
 - Multi-vendor commerce.
 - Stock media marketplace.
@@ -951,7 +951,7 @@ Development will proceed incrementally. The initial objective is to establish a 
 - Additional validated modules.
 - Cross-module discovery and sharing.
 - Expanded integrations and automation.
-- Advanced creator and organization capabilities.
+- Expanded creator and contributor capabilities across supported modules.
 - Improved search and recommendations where justified.
 
 ### Phase 6 — Scale and Optimization
@@ -1058,7 +1058,7 @@ No unverified assumption should be treated as a final business or engineering de
 
 The project is a unified, modular, and extensible digital ecosystem combining:
 
-**Social Networking + Communication + Learning + Knowledge Sharing + Career + Jobs + Freelancing + Creator Economy + Digital Commerce + Stock Media + Publishing + Productivity Tools + Finance + Administration + Future Capabilities.**
+**Social Networking + Communication + Learning + Knowledge Sharing + Career + Jobs + Freelancing + Creator and Contributor Capabilities + Digital Commerce + Stock Media + Publishing + Productivity Tools + Finance + Administration + Future Capabilities.**
 
 Its foundation is a shared platform architecture that connects users, content, services, opportunities, transactions, and communities through independently managed modules.
 
