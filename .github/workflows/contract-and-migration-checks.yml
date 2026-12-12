@@ -66,7 +66,7 @@ jobs:
           from pathlib import Path
 
           catalog = Path("PROJECT-KNOWLEDGE/05-DATA-ENGINEERING/03-canonical-table-catalog.md").read_text()
-          expected = set(re.findall(r"^\|\s*\`([a-z][a-z0-9_]*\.[a-z][a-z0-9_]*)\`\s*\|", catalog, re.M))
+          expected = set(re.findall(r"^\|\s*`([a-z][a-z0-9_]*\.[a-z][a-z0-9_]*)`\s*\|", catalog, re.M))
           migrations = [
               Path("apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql").read_text(),
               Path("apps/api/prisma/migrations/20261212000200_domain_catalog/migration.sql").read_text(),
