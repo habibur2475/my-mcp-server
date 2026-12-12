@@ -25,9 +25,10 @@ Run the SQL test file after applying the migration to a disposable PostgreSQL in
 | DB-008 | Post entries whose currency differs from the account currency | Deferred constraint rejects commit | NOT RUN |
 | DB-009 | Update or delete a posted ledger entry | Immutability trigger rejects mutation | NOT RUN |
 | DB-010 | Add a new entry to an already-posted transaction | Immutability trigger rejects insert | NOT RUN |
-| DB-011 | Reconciliation item references a missing run | Foreign key rejects insert | NOT RUN |
-| DB-012 | Re-run migration against a non-empty schema | Migration fails safely rather than silently hiding drift | NOT RUN |
-| DB-013 | Restore a backup containing these tables and validate constraints | Restore and consistency check succeed | NOT RUN |
+| DB-011 | Change a wallet account owner/currency after ledger activity | Account identity immutability trigger rejects update | NOT RUN |
+| DB-012 | Reconciliation item references a missing run | Foreign key rejects insert | NOT RUN |
+| DB-013 | Re-run migration against a non-empty schema | Migration fails safely rather than silently hiding drift | NOT RUN |
+| DB-014 | Restore a backup containing these tables and validate constraints | Restore and consistency check succeed | NOT RUN |
 
 The migration includes explicit design assumptions for source-undefined nullability/defaults and selected checks. Those assumptions require Platform/DB review. The migration covers only the listed platform foundation and wallet/reconciliation tables; it does not implement the remaining catalog tables or prove the full 152-table schema migration-ready.
 
