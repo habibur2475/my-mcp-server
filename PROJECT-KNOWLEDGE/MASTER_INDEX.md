@@ -1,6 +1,6 @@
 # Master Index
 
-English documentation translated and organized from the living [Google Docs source, PROJECT_CONTEXT.md Version 4.2](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit). The checked-in `Documentation v4.0.docx` is a reference snapshot, not the authoritative live copy.
+English documentation translated and organized from the living [Google Docs source, PROJECT_CONTEXT.md Version 4.2](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit). The current section-by-section review uses the uploaded `Documentation v4.0 (1).pdf` (117 pages; internal title/version v4.2); the checked-in `Documentation v4.0.docx` is an earlier reference snapshot. The live Google Docs contents were not independently fetched during this pass.
 
 > **Reconciliation status:** The structural baseline is documented, but overall implementation readiness remains PARTIAL. See [Documentation Readiness](DOCUMENTATION-READINESS.md) and [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md). Presence in this index does not mean a requirement is approved, implemented or tested.
 
