@@ -299,38 +299,22 @@ RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $function$
 DECLARE
-    v_transaction_id UUID;
     v_status TEXT;
 BEGIN
     IF TG_OP = 'INSERT' THEN
-        v_transaction_id := NEW.transaction_id;
-    ELSE
-        v_transaction_id := OLD.transaction_id;
-    END IF;
-
-    SELECT status INTO v_status
-      FROM wallet.ledger_transactions
-     WHERE id = v_transaction_id;
-
-    IF v_status = 'posted' THEN
-        RAISE EXCEPTION 'Posted ledger entries are immutable'
-            USING ERRCODE = '55000';
-    END IF;
-
-    IF TG_OP = 'UPDATE' AND NEW.transaction_id <> OLD.transaction_id THEN
         SELECT status INTO v_status
           FROM wallet.ledger_transactions
          WHERE id = NEW.transaction_id;
-        IF v_status = 'posted' THEN
-            RAISE EXCEPTION 'Entries cannot be added to a posted ledger transaction'
+
+        IF v_status IS DISTINCT FROM 'draft' THEN
+            RAISE EXCEPTION 'Ledger entries may only be added to draft transactions'
                 USING ERRCODE = '55000';
         END IF;
+        RETURN NEW;
     END IF;
 
-    IF TG_OP = 'DELETE' THEN
-        RETURN OLD;
-    END IF;
-    RETURN NEW;
+    RAISE EXCEPTION 'Ledger entries are immutable; correct posted activity by reversal'
+        USING ERRCODE = '55000';
 END;
 $function$;
 
