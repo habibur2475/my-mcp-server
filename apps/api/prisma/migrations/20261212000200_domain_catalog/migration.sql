@@ -1594,4 +1594,25 @@ CREATE UNIQUE INDEX "uq_author_subscriptions_author" ON "blog"."author_subscript
 CREATE UNIQUE INDEX "uq_author_subscriptions_publication" ON "blog"."author_subscriptions" ("subscriber_id", "publication_id") WHERE "publication_id" IS NOT NULL;
 CREATE UNIQUE INDEX "uq_referrals_referee" ON "growth"."referrals" ("referee_user_id");
 
+
+CREATE FUNCTION platform.reject_append_only_mutation()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $function$
+BEGIN
+    RAISE EXCEPTION 'Table %.% is append-only', TG_TABLE_SCHEMA, TG_TABLE_NAME
+        USING ERRCODE = '55000';
+END;
+$function$;
+
+CREATE TRIGGER trg_platform_audit_logs_append_only
+BEFORE UPDATE OR DELETE ON platform.audit_logs
+FOR EACH ROW
+EXECUTE FUNCTION platform.reject_append_only_mutation();
+
+CREATE TRIGGER trg_commerce_inventory_movements_append_only
+BEFORE UPDATE OR DELETE ON commerce.inventory_movements
+FOR EACH ROW
+EXECUTE FUNCTION platform.reject_append_only_mutation();
+
 COMMIT;
