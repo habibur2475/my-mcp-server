@@ -1217,7 +1217,8 @@ CREATE TABLE "billing"."subscriptions" (
     "current_period_end" TIMESTAMPTZ NOT NULL,
     "cancel_at" TIMESTAMPTZ,
     "provider_subscription_ref" TEXT,
-    CONSTRAINT "pk_subscriptions" PRIMARY KEY ("id")
+    CONSTRAINT "pk_subscriptions" PRIMARY KEY ("id"),
+    CONSTRAINT "ck_subscriptions_one_owner" CHECK (num_nonnulls("owner_user_id", "owner_organization_id") = 1)
 );
 
 CREATE TABLE "billing"."subscription_items" (
