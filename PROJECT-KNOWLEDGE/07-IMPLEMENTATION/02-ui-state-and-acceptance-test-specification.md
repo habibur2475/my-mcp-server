@@ -1,7 +1,7 @@
 # UI State and Acceptance-Test Specification
 
 **Status:** Source-aligned baseline; page-by-page state assignment and executed tests remain OPEN.  
-**Sources:** Documentation v4.0.docx Sections 6, 36, 37.4 and 37.12.  
+**Sources:** uploaded Documentation v4.0 (1).pdf Sections 6, 36, 37.4 and 37.12.  
 **Related:** [Page Catalog](../08-PAGE-CATALOG/README.md), [Page/API/Permission/UI-State Traceability Register](../08-PAGE-CATALOG/13-page-api-permission-ui-state-register.md), [Page-to-API Capability Map](../08-PAGE-CATALOG/14-page-api-capability-map.md), [Implementation Specification and Acceptance Gates](01-implementation-specification-acceptance-gates.md).
 
 ## 1. Purpose and rule
