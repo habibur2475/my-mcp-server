@@ -63,7 +63,7 @@ Cross-cutting capabilities shared by the application and its business modules.
 | [Authentication and Users](03-PLATFORM-CORE/01-authentication-and-users.md) | Identity, registration, sign-in, sessions, and account lifecycle | Placeholder |
 | [Roles and Permissions](03-PLATFORM-CORE/02-roles-and-permissions.md) | Authorization, permission models, scopes, and policy enforcement | Placeholder |
 | [Organization and Tenancy](03-PLATFORM-CORE/03-organization-and-tenancy.md) | Organizations, memberships, tenant boundaries, and hierarchy | Placeholder |
-| [Messaging and Notifications](03-PLATFORM-CORE/04-messaging-and-notifications.md) | Communication primitives and notification delivery | Placeholder |
+| [Messaging and Notifications](03-PLATFORM-CORE/04-messaging-and-notifications.md) | Shared communication infrastructure, notification preferences, and delivery services | Placeholder |
 | [Search and Discovery](03-PLATFORM-CORE/05-search-and-discovery.md) | Global search, indexing, ranking, and discovery | Placeholder |
 | [Media and Storage](03-PLATFORM-CORE/06-media-and-storage.md) | Uploads, processing, object storage, and media delivery | Placeholder |
 | [Workflow and Automation](03-PLATFORM-CORE/07-workflow-and-automation.md) | Configurable workflows, triggers, and automation | Placeholder |
@@ -76,14 +76,17 @@ Independent product domains. Each module must have clear ownership, permissions,
 | Document | Purpose | Current state |
 |---|---|---|
 | [Social](04-BUSINESS-MODULES/01-social.md) | Profiles, feeds, posts, connections, and social interactions | Placeholder |
-| [Quiz](04-BUSINESS-MODULES/02-quiz.md) | Quizzes, assessments, scoring, and learning activities | Placeholder |
+| [Quiz](04-BUSINESS-MODULES/02-quiz.md) | Quizzes, assessments, scoring, and assessment rules | Placeholder |
+| [Learning](04-BUSINESS-MODULES/11-learning.md) | Courses, lessons, learning paths, enrolment, progress, and credentials | Scope charter — Draft |
 | [Forum](04-BUSINESS-MODULES/03-forum.md) | Topic-based discussions and community knowledge | Placeholder |
 | [Blog](04-BUSINESS-MODULES/04-blog.md) | Publishing, articles, authorship, and editorial workflows | Placeholder |
 | [Jobs](04-BUSINESS-MODULES/05-jobs.md) | Job listings, applications, employers, and recruitment workflows | Placeholder |
+| [Freelance Marketplace](04-BUSINESS-MODULES/12-freelance-marketplace.md) | Client projects, freelancer services, proposals, contracts, delivery, and disputes | Scope charter — Draft |
 | [Ads](04-BUSINESS-MODULES/06-ads.md) | Advertising products, campaigns, placements, and reporting | Placeholder |
-| [Message](04-BUSINESS-MODULES/07-message.md) | Direct and group messaging domain specification | Placeholder |
+| [Message](04-BUSINESS-MODULES/07-message.md) | User-facing direct and group conversations; may remain within Social until a separate module is justified | Placeholder |
 | [E-commerce](04-BUSINESS-MODULES/08-ecommerce.md) | Catalogues, sellers, orders, payments, and marketplace workflows | Placeholder |
 | [Stock Media](04-BUSINESS-MODULES/09-stock-media.md) | Creative digital assets, licensing, and asset marketplace | Placeholder |
+| [Creator Economy](04-BUSINESS-MODULES/13-creator-economy.md) | Creator profiles, monetization, memberships, subscriptions, and audience analytics | Scope charter — Draft |
 | [Tools](04-BUSINESS-MODULES/10-tools.md) | Productivity and utility tools provided by the platform | Placeholder |
 
 ## 05 — Data and API
@@ -179,6 +182,8 @@ Execution planning, implementation sequencing, route and module mapping, accepta
 1. Keep file names and paths synchronized with the repository.
 2. Update this index whenever a document is added, renamed, moved, or removed.
 3. Update the status label when a document changes state.
+4. Keep shared messaging/notification infrastructure separate from ownership of user-facing conversations; do not duplicate message delivery or notification logic.
+5. Treat Learning, Freelance Marketplace, and Creator Economy scope charters as drafts until their full specifications are reviewed and approved.
 4. Do not mark a document Approved until it has been reviewed and explicitly accepted.
 5. Keep detailed requirements in their owning documents; this index is for navigation, not a duplicate specification.
 6. Record significant architectural changes in the Architecture Decision Records document when that process is established.
