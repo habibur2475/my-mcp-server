@@ -16,7 +16,16 @@ The project is in the planning and architecture stage. The documentation structu
 
 A populated file is not necessarily an approved specification. No implementation, deployment, production readiness, or capacity target is claimed by this status report.
 
-## 2. Verified Documentation Inventory
+## 2. AI Agent Enablement
+
+The repository now includes a root-level [AGENTS.md](../AGENTS.md) and two reusable Agent Skills:
+
+- [Project Knowledge Skill](../.agents/skills/project-knowledge/SKILL.md) — guides compatible agents through project context, authority, architecture boundaries, and verification.
+- [Skill Creator](../.agents/skills/skill-creator/SKILL.md) — defines how to create, review, and evaluate additional skills.
+
+These agent-support files are outside `PROJECT-KNOWLEDGE/` and are not included in the documentation inventory counts below. Automatic skill discovery depends on the agent host; universal AI compatibility is not claimed.
+
+## 3. Verified Documentation Inventory
 
 The GitHub repository tree on the `main` branch was inspected for this update.
 
@@ -45,7 +54,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 - [Freelance Marketplace](04-BUSINESS-MODULES/12-freelance-marketplace.md) — Draft; full specification pending.
 - [Cross-Module Capabilities](02-PROJECT-ARCHITECTURE/10-cross-module-capabilities.md) — Draft architecture guidance; not an independent business module.
 
-## 3. Folder-by-Folder Status
+## 4. Folder-by-Folder Status
 
 | Folder | Files | Files with content | Empty placeholders |
 |---|---:|---:|---:|
@@ -63,7 +72,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 
 The three populated root documents are additional to the 79 category-folder files. Therefore, the repository has ten files with substantive content and 72 empty placeholders.
 
-## 4. Documentation State and Approval
+## 5. Documentation State and Approval
 
 | Document | Content state | Approval state |
 |---|---|---|
@@ -81,7 +90,7 @@ The three populated root documents are additional to the 79 category-folder file
 
 The foundation documents and architecture guidance remain drafts unless an explicit approval record says otherwise. A populated file is not automatically an approved specification.
 
-## 5. Coverage Gaps Identified
+## 6. Coverage Gaps Identified
 
 The audit identified the following gaps in the existing documentation map:
 
@@ -94,7 +103,7 @@ The Master Index now distinguishes the two independent business domains from sha
 
 Cross-cutting specifications must also explicitly consider accessibility, localization, SEO, support and appeals, billing and entitlements, privacy and data lifecycle, incident response, and business continuity where relevant. These are coverage requirements; they are not all committed to the first release.
 
-## 6. Pending Documentation
+## 7. Pending Documentation
 
 The following documents still require drafting, review, and approval:
 
@@ -111,7 +120,7 @@ The following documents still require drafting, review, and approval:
 
 See the [Master Index](2-MASTER_INDEX.md) for exact file paths and current content labels.
 
-## 7. Product and Architecture Direction
+## 8. Product and Architecture Direction
 
 The current high-level direction is documented in the [Project Overview](01-PROJECT-FOUNDATION/01-Project-Overview.md).
 
@@ -128,7 +137,7 @@ Key principles include:
 
 The long-term capacity objective is a planning target, not a verified performance result or guarantee.
 
-## 8. Implementation Status
+## 9. Implementation Status
 
 | Area | Current status |
 |---|---|
@@ -146,7 +155,7 @@ The long-term capacity objective is a planning target, not a verified performanc
 
 This report audits the documentation tree, not the complete application repository or external infrastructure. Implementation claims require separate inspection and evidence.
 
-## 9. Recommended Documentation Sequence
+## 10. Recommended Documentation Sequence
 
 Use this dependency-aware sequence to reduce rework:
 
