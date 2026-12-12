@@ -65,7 +65,20 @@ UPDATE wallet.ledger_transactions
 
 SET CONSTRAINTS ALL IMMEDIATE;
 
-DO $$
+DO $
+BEGIN
+    BEGIN
+        UPDATE wallet.accounts
+           SET currency_code = 'EUR'
+         WHERE id = '10000000-0000-4000-8000-000000000001';
+        RAISE EXCEPTION 'Expected wallet account identity immutability failure';
+    EXCEPTION
+        WHEN object_not_in_prerequisite_state THEN NULL;
+    END;
+END;
+$;
+
+DO $
 BEGIN
     BEGIN
         UPDATE wallet.ledger_entries
