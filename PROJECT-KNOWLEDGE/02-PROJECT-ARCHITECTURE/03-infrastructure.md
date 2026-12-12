@@ -28,7 +28,8 @@ No cloud provider or hosting vendor is approved by this document.
 
 - Google Cloud Platform (GCP) is a candidate for evaluation, not a confirmed selection.
 - Cloudflare is proposed for DNS, edge delivery, CDN, and traffic protection, subject to technical, security, and cost evaluation.
-- S3-compatible object storage is the intended storage interface direction; the provider is undecided.
+- Cloudflare R2 is the proposed primary object-storage service, using its S3-compatible API to preserve SDK and provider portability. This is a proposal, not an approved procurement or deployment decision.
+- Keep application hosting and PostgreSQL hosting as separate provider decisions; selecting R2 does not select Cloudflare as the application cloud provider.
 - Terraform is a candidate for Infrastructure as Code, not a mandated selection.
 
 Provider selection must evaluate regional availability, data residency and legal requirements, service maturity, security controls, support, portability, pricing, and the team's ability to operate the platform. Record material decisions in Architecture Decision Records (ADRs).
@@ -167,8 +168,10 @@ The financial ledger remains the authoritative financial record. Caches, search 
 
 ### 8.2 Object storage
 
-Use durable object storage for uploads, generated media, documents, and other binary assets.
+Use durable object storage for uploads, generated media, documents, and other binary assets. Cloudflare R2 is the proposed primary service for the initial design because it provides an S3-compatible API, a monthly free allowance, and no internet-egress charges. Recheck current pricing and service terms before provisioning; prices and free-tier terms can change.
 
+- Access R2 through its S3-compatible API and standard SDKs so the application is not tightly coupled to provider-specific interfaces.
+- Keep application hosting, PostgreSQL hosting, and object storage as separate decisions; R2 is not a replacement for compute, database, or full-cloud hosting.
 - Store file metadata, ownership, permissions, lifecycle state, and references in the application database.
 - Keep large binary payloads in object storage rather than PostgreSQL by default.
 - Use private buckets/containers by default.
@@ -176,6 +179,7 @@ Use durable object storage for uploads, generated media, documents, and other bi
 - Validate file type, size, and upload policy; never trust client-provided MIME types or filenames.
 - Apply malware scanning or content inspection where file type and risk require it.
 - Define retention, lifecycle, deletion, and backup policies.
+- Do not treat object-store durability or versioning as a complete backup strategy. Protect critical objects and configuration with a separately controlled backup/recovery plan; evaluate a second provider only when recovery requirements and budget justify it.
 - Use CDN delivery only where access and cache rules permit.
 - Prevent public access to private user files and sensitive documents.
 
@@ -323,7 +327,8 @@ The detailed release workflow and approval roles belong in the Deployment and CI
 | Compute platform | Undecided | Managed runtime, containers, operations, scaling |
 | Kubernetes | Not required initially | Adopt only if measured needs justify it |
 | PostgreSQL hosting | Managed service preferred if suitable | Reliability, backups, performance, cost, access |
-| Object storage | S3-compatible direction | Durability, access, lifecycle, egress, cost |
+| Primary object storage | Cloudflare R2 proposed; not yet approved or provisioned | Current pricing, region/data-residency needs, access controls, lifecycle, limits, backup and recovery |
+| Object-storage interface | S3-compatible API preferred | SDK compatibility, portability, signed access, migration effort |
 | Redis | Conditional | Concrete cache or coordination requirement |
 | Queue/event broker | Undecided; start simply | Delivery, throughput, replay, operational burden |
 | Infrastructure as Code | Terraform candidate | Provider support, familiarity, state security |
