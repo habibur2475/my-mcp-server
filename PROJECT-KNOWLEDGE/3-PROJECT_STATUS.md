@@ -12,7 +12,7 @@
 
 **Overall state:** Planning and Architecture
 
-The project is in the planning and architecture stage. The documentation structure exists. The Project Overview and three root guidance documents contain substantive content. Two business-module files contain initial scope charters in Draft status, and one architecture document contains draft guidance for cross-module capabilities. The remaining 75 category specification files are empty placeholders.
+The project is in the planning and architecture stage. The documentation structure exists. The Project Overview, Vision and Scope, and Requirements documents contain substantive content. Two business-module files contain initial scope charters in Draft status, and one architecture document contains draft guidance for cross-module capabilities. The remaining 73 category specification files are empty placeholders.
 
 A populated file is not necessarily an approved specification. No implementation, deployment, production readiness, or capacity target is claimed by this status report.
 
@@ -49,7 +49,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 
 | Folder | Files | Files with content | Empty placeholders |
 |---|---:|---:|---:|
-| [01-PROJECT-FOUNDATION](01-PROJECT-FOUNDATION/) | 5 | 1 | 4 |
+| [01-PROJECT-FOUNDATION](01-PROJECT-FOUNDATION/) | 5 | 3 | 2 |
 | [02-PROJECT-ARCHITECTURE](02-PROJECT-ARCHITECTURE/) | 10 | 1 | 9 |
 | [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 8 | 0 | 8 |
 | [04-BUSINESS-MODULES](04-BUSINESS-MODULES/) | 12 | 2 | 10 |
@@ -59,15 +59,15 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | [08-INFRASTRUCTURE-AND-DEVOPS](08-INFRASTRUCTURE-AND-DEVOPS/) | 7 | 0 | 7 |
 | [09-ENGINEERING-STANDARDS](09-ENGINEERING-STANDARDS/) | 7 | 0 | 7 |
 | [10-IMPLEMENTATION](10-IMPLEMENTATION/) | 10 | 0 | 10 |
-| **Category-folder total** | **79** | **4** | **75** |
+| **Category-folder total** | **79** | **6** | **73** |
 
-The three populated root documents are additional to the 79 category-folder files. Therefore, the repository has seven files with substantive content and 75 empty placeholders.
+The three populated root documents are additional to the 79 category-folder files. Therefore, the repository has nine files with substantive content and 73 empty placeholders.
 
 ## 4. Documentation State and Approval
 
 | Document | Content state | Approval state |
 |---|---|---|
-| Project Overview | Populated | Existing foundational reference; confirm approval record in project workflow |
+| Project Overview | Populated | Existing foundational reference; confirm approval record in project workflow |\n| Vision and Scope | Populated | Draft; not approved |\n| Requirements | Populated | Draft; not approved |
 | Start Here | Populated | Guidance document |
 | Master Index | Populated | Navigation document |
 | Project Status | Populated | Status record |
@@ -95,7 +95,7 @@ Cross-cutting specifications must also explicitly consider accessibility, locali
 
 The following documents still require drafting, review, and approval:
 
-- Project Foundation: vision and scope, requirements, business model, and user journey.
+- Project Foundation: business model and user journey. Vision and Scope and Requirements are drafted and await review/approval.
 - Project Architecture: system architecture, technology stack, infrastructure, monorepo structure, frontend, backend, platform core, module boundaries, and scalability.
 - Platform Core: authentication, authorization, organizations, messaging/notifications, search, media, workflows, and shared services.
 - Business Modules: social, quiz, forum, blog, jobs, ads, message, e-commerce, stock media, and tools; plus complete specifications for Learning and Freelance Marketplace.
@@ -130,7 +130,7 @@ The long-term capacity objective is a planning target, not a verified performanc
 | Area | Current status |
 |---|---|
 | Product definition | High-level overview documented |
-| Detailed product requirements | Not yet documented |
+| Detailed product requirements | Drafted; review and approval pending |
 | Detailed architecture specifications | Not yet documented |
 | Detailed database and API specifications | Not yet documented |
 | Detailed security and finance specifications | Not yet documented |
