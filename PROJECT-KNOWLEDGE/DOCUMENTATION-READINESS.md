@@ -4,7 +4,7 @@
 **Working branch:** `docs/reconcile-v4.2`  
 **Source:** Uploaded `Documentation v4.0 (1).pdf` (117 pages; internal title/version: `PROJECT_CONTEXT.md v4.2`)  
 **Review date:** 2026-12-12  
-**Status:** Source organization and structural reconciliation substantially completed; implementation readiness remains PARTIAL.
+**Status:** Source-parity review for Sections 1–37 is complete; implementation readiness remains PARTIAL pending owner decisions, executable contracts/DDL, approvals and test evidence.
 
 ## 1. Purpose and status semantics
 
