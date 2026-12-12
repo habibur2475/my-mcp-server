@@ -160,7 +160,7 @@ A file existing in GitHub does not mean its content is approved or implemented.
 
 ## 10. Important Current-State Note
 
-The repository contains three populated root guidance documents, five populated Project Foundation documents, two initial business-module scope charters, and one draft architecture guidance document covering cross-module capabilities. The populated draft documents are not approved specifications. The remaining 72 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
+The repository contains three populated root guidance documents, five populated Project Foundation documents, two initial business-module scope charters, and one draft architecture guidance document covering cross-module capabilities. The populated draft documents are not approved specifications. The remaining 71 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
 
 ---
 
