@@ -57,6 +57,32 @@ jobs:
             echo "$output"
             grep -F 'schema "platform" already exists' <<< "$output"
           fi
+      - name: Apply remaining canonical catalog migration
+        run: psql -v ON_ERROR_STOP=1 -f apps/api/prisma/migrations/20261212000200_domain_catalog/migration.sql
+      - name: Verify canonical catalog DDL coverage
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          catalog = Path("PROJECT-KNOWLEDGE/05-DATA-ENGINEERING/03-canonical-table-catalog.md").read_text()
+          expected = set(re.findall(r"^\\|\\s*`([a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*)`\\s*\\|", catalog, re.M))
+          migrations = [
+              Path("apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql").read_text(),
+              Path("apps/api/prisma/migrations/20261212000200_domain_catalog/migration.sql").read_text(),
+          ]
+          actual = set()
+          for sql in migrations:
+              actual.update(re.findall(r'^CREATE TABLE "?([a-z][a-z0-9_]*)"?\."?([a-z][a-z0-9_]*)"?\\s*\\(', sql, re.M))
+          actual = {f"{schema}.{table}" for schema, table in actual}
+          if len(expected) != 152:
+              raise SystemExit(f"Expected 152 canonical tables, found {len(expected)}")
+          missing = sorted(expected - actual)
+          extra = sorted(actual - expected)
+          if missing or extra or len(actual) != 152:
+              raise SystemExit(f"DDL mismatch; missing={missing}, extra={extra}, actual={len(actual)}")
+          print("PASS: all 152 canonical tables have one CREATE TABLE statement.")
+          PY
       - name: Run database invariant tests
         run: psql -v ON_ERROR_STOP=1 -f apps/api/prisma/tests/0001_platform_foundation.test.sql
 
