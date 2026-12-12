@@ -1,7 +1,6 @@
 # Documentation Completion and Implementation Readiness
 
 **Repository:** `habibur2475/my-mcp-server`  
-**Working branch:** `docs/reconcile-v4.2`  
 **Source:** Uploaded `Documentation v4.0 (1).pdf` (117 pages; internal title/version: `PROJECT_CONTEXT.md v4.2`)  
 **Review date:** 2026-12-12  
 **Status:** Source-parity review for Sections 1–37 is complete; implementation readiness remains PARTIAL pending owner decisions, executable contracts/DDL, approvals and test evidence.
@@ -35,7 +34,7 @@ The working-branch audit recorded the following structural results. The latest u
 | Permission catalogue | Five source-defined permission examples retained | Full action-level permission catalogue is not yet approved |
 | Master Index | 50 relative links rechecked on the current branch; all 50 resolve | External URLs are not validated by this internal-link check |
 | Freelancing | No separate Freelancing module/page family; gigs remain under Jobs | Preserve this boundary in future edits |
-| Git branch | Documentation work is isolated on `docs/reconcile-v4.2` | No merge or PR is implied by this status document |
+| Git baseline | Reconciled documentation is merged into `main` (PR #3) | The current closure artifacts are proposed in a separate review branch until merged |
 
 See [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md) for detailed evidence and the scope/limitations of each check.
 
@@ -45,10 +44,11 @@ The uploaded `Documentation v4.0 (1).pdf` (117 pages; internal title/version `PR
 
 - The source inconsistency between the phrase “eight modules” and the nine-name list is preserved rather than silently resolved.
 - The dated technology/version statements are transcribed as source claims; they are not presented as independently verified current vendor facts.
-- The canonical database catalog contains all 149 source table names from Section 16.5–16.11 plus three Section 37.2 supporting records (152 unique entries). Source field/constraint transcription is reviewed; executable, migration-ready DDL, unspecified defaults/indexes, approvals and migration evidence remain OPEN.
+- The canonical database catalog contains all 149 source table names from Section 16.5–16.11 plus three Section 37.2 supporting records (152 unique entries). A proposed Prisma migration now covers 10 platform/wallet foundation tables; it is not approved or executed. The remaining catalog tables have no complete executable DDL, and assumptions in the 10-table candidate still require review.
 - The Page Catalog contains 483 unique IDs: the 466 original Section 36 rows plus 17 append-only Section 37.4 additions. All original rows were visually checked against PDF pages 61–103; the 17 additions were separately checked. The Page-to-API/Permission/UI-State register and API capability map each contain the same 483 IDs and identical page names.
-- The five source permission examples remain examples, not a complete approved permission catalogue. Exact operation contracts, operation-to-permission mappings and executed test evidence remain open.
+- The five source permission examples remain examples, not a complete approved permission catalogue. A proposed OpenAPI 3.1 baseline now describes the five source endpoint examples plus the generic incoming webhook route; exact permissions, complete operation inventory and generated-client/runtime validation remain open.
 - The Section 37.5 compliance register is an evidence tracker, not a legal opinion or compliance certification. No jurisdiction-specific legal, tax, consent, retention or provider-eligibility decision is approved.
+- Five source event examples now have a proposed CloudEvents JSON Schema baseline. Event-owner approval, provider-specific webhook signature details, transport/retry policy and contract-test execution remain open.
 - Real-money movement remains BLOCKED pending Finance, provider and qualified legal approvals. Ads remain OFF pending approvals. HRMS/LMS remain conditional and deferred.
 
 Source-parity review completion does not mean the platform is implementation-ready, legally approved, tested or deployed.
@@ -57,35 +57,35 @@ See [Source Section-by-Section Closure Register](00-SOURCE-SECTION-CLOSURE.md) f
 
 ## 3. Product and architecture decisions still requiring an owner
 
-These are not to be resolved by silently inventing requirements.
+Recommended resolutions are recorded in [Implementation Closure Pack — Decisions and Approval Records](09-IMPLEMENTATION-CLOSURE/01-decisions-and-approval-pack.md). These remain proposals until the named owner records approval in [Decision Register](DECISION-REGISTER.md).
 
-| ID | Decision | Affected documentation / capability | Required closure evidence |
-|---|---|---|---|
-| DEC-001 | Confirm the source-aligned proposal of eight product modules with Messenger as a Social capability; Section 1's nine-name list conflicts with Sections 4–5 and 16.4/16.6/37.2 | Sections 1, 4–5, 16.4/16.6/37.2 | Product-owner approval of the canonical module list; see [Domain Boundaries and Data Ownership](02-ARCHITECTURE/03-domain-boundaries-and-ownership.md) |
-| DEC-002 | Confirm the source-aligned proposal that Messenger is a Social capability with Social-owned conversations/messages, while notification/media/search remain shared platform capabilities | Sections 1, 4–5, 8, 16.4/16.6/37.2 | Product + Social owner approval; see [Domain Boundaries and Data Ownership](02-ARCHITECTURE/03-domain-boundaries-and-ownership.md) |
-| DEC-003 | Resolve the two source route collisions: `/g/[slug]` and `/p/[id]` | Section 36 and traceability register | Product/UX-approved canonical route behavior; preserve source Page IDs |
-| DEC-004 | Confirm Jobs legacy redirect/alias policy | Jobs Page Catalog | Product/SEO decision and redirect acceptance rules |
-| DEC-005 | Define HR/People Operations, Instructor/Course Owner, Advertiser Account Member and Affiliate grant paths | Sections 29, 36, 37.7 | **DOCUMENTED AS OPEN:** the Authorization and Access-Control Specification records each missing grant path, owner decision and security boundary. Product/domain owners must approve scoped capability/membership, grantor, eligibility, expiry, revocation and exact permissions; see [Authorization and Access-Control Specification](06-PLATFORM-SYSTEMS/06-authorization-access-control-specification.md) |
-| DEC-006 | Confirm proposed Growth capability ownership for `growth.*` tables; Section 37.2 omits Growth from its owner list | Sections 16 and 37.2 | Product + Finance + Engineering approval of schema owner, settlement boundary and migration authority; see [Domain Boundaries and Data Ownership](02-ARCHITECTURE/03-domain-boundaries-and-ownership.md) |
-| DEC-007 | Select API contract authoring and generation source of truth | Sections 18, 37.3 | Approved Zod/OpenAPI/JSON Schema pipeline and drift-test rule |
-| DEC-008 | Select authorization library, if one is needed | Sections 29 and 37.7 | ADR and proof of concept; the Phase 0/1 boundary remains the in-process NestJS Authorization Module |
-| DEC-009 | Finalize brand name, logo, typography and icon library | Section 31 | Approved brand decision record and design tokens |
-| DEC-010 | Approve exact module scope and phase for HRMS/LMS/Developer Platform and other conditional systems | Sections 33, 37.10–37.11 | **DOCUMENTED AS CONDITIONAL:** Organization membership, HRMS and LMS workflows, ownership, states, tests and release gates are documented in [Organization, HRMS and LMS Conditional Workflows](04-MODULES/04-organization-hrms-lms-conditional-workflows.md). Product/Legal/Security owners must approve phase, scope, audience, data and roles before scaffold; HRMS/LMS remain deferred |
+| ID | Recommended resolution | Required closure evidence |
+|---|---|---|
+| DEC-001 | Eight product modules; Messenger is a Social capability. | Product-owner approval of canonical module list and source wording. |
+| DEC-002 | Social owns conversations/messages; notification, media and search remain shared platform capabilities. | Product + Social owner approval of data/API/event boundaries. |
+| DEC-003 | Keep /g/[slug]; TP077SOC04 is guest/public state and TP092SOC19 is authenticated/member state. | Product/UX approval of one route resolver and both Page-ID state profiles. |
+| DEC-004 | Keep /p/[id]; TP075SOC02 is guest/public state and TP085SOC12 is authenticated detail state. | Product/UX approval of state profiles, ownership checks and route tests. |
+| DEC-005 | Inventory actual legacy Jobs URLs before creating explicit permanent redirects; do not guess aliases. | Product/SEO-approved URL inventory and redirect tests. |
+| DEC-006 | Use scoped grants for HR/People Ops, instructors, advertiser account members and affiliates. | Product/domain/Security approval of scope, grantor, eligibility, expiry, revocation and permissions. |
+| DEC-007 | Growth owns referral/affiliate attribution; Wallet alone owns monetary settlement. | Product + Finance + Engineering approval of schema owner and settlement boundary. |
+| DEC-008 | Defer HRMS, LMS and Developer Platform until phase, audience, data and legal/security scope are approved. | Product + Legal/Privacy + Security approval and ADR before scaffold. |
+| DEC-009 | Keep brand identity open and out of core technical contracts. | Product/brand decision record and approved design tokens. |
 
 ## 4. Technical and data contracts still requiring completion
 
-| ID | Work item | Required output before the affected implementation is considered ready |
+| ID | Work item | Current artifact and remaining evidence |
 |---|---|---|
-| TECH-001 | Database migration specification | **DOCUMENTED PARTIALLY:** a 152-table table-level specification register now defines the required record and tracks each table as OPEN. Complete every per-table DDL record, obtain reviews, and attach migration/rollback evidence; see [Table-Level Schema Specification Register](05-DATA-ENGINEERING/06-table-level-schema-specification-register.md) |
-| TECH-002 | Database semantic parity | **SOURCE TRANSCRIPTION / INVENTORY VERIFIED AGAINST UPLOADED PDF:** all 149 table names in source Sections 16.5–16.11 are present in the canonical catalog; the three Section 37.2 webhook/reconciliation records bring the total to 152 unique entries. Source-defined fields and explicit constraints are transcribed. This verifies the logical catalog, not executable DDL or omitted migration details. See [Canonical Table Catalog](05-DATA-ENGINEERING/03-canonical-table-catalog.md) and [Table-Level Schema Specification Register](05-DATA-ENGINEERING/06-table-level-schema-specification-register.md) |
-| TECH-003 | API inventory | **DOCUMENTED PARTIALLY:** the five source endpoint examples now have operation-level completion matrices and a full operation-record template. The 483-page capability map is not an approved endpoint list; complete owner-approved operations and OpenAPI schemas before implementation. See [API, Event and Webhook Contract Readiness Register](05-DATA-ENGINEERING/05-api-event-webhook-contract-register.md) |
-| TECH-004 | API authorization mapping | **PARTIAL:** global requirements and source-defined social post permission are recorded. Exact permission, resource scope, tenant/ownership, entitlement and audit mapping remain OPEN for each approved operation; do not infer permissions from page visibility. See [API, Event and Webhook Contract Readiness Register](05-DATA-ENGINEERING/05-api-event-webhook-contract-register.md) |
-| TECH-005 | Event and webhook contracts | **DOCUMENTED PARTIALLY:** five source event examples, CloudEvents-compatible envelope, at-least-once delivery, outbox/inbox deduplication, failure-state matrix and generic incoming webhook sequence are specified. Exact payload schemas, owner approvals, provider signature/replay details, retry thresholds and transport remain OPEN. See [API, Event and Webhook Contract Readiness Register](05-DATA-ENGINEERING/05-api-event-webhook-contract-register.md) |
-| TECH-006 | UI-state mapping | **483-ROW TRACEABILITY STRUCTURE VERIFIED; SEMANTIC REVIEW OPEN:** all 483 Page IDs appear in both the traceability register and capability map, with identical ID sets. Each traceability row contains a UI-state profile and acceptance notes, but profiles are derived classifications, not explicit source assignments; review page-by-page against the source feature text before treating them as final. See [UI State and Acceptance-Test Specification](07-IMPLEMENTATION/02-ui-state-and-acceptance-test-specification.md) |
-| TECH-007 | Test traceability | **ACCEPTANCE NOTES PRESENT FOR 483 PAGE IDS; EXECUTION EVIDENCE OPEN:** the traceability register contains page-level acceptance notes, but these are proposed criteria, not executed tests or verified test IDs. Link actual automated/manual test cases and attach execution evidence after implementation; see [UI State and Acceptance-Test Specification](07-IMPLEMENTATION/02-ui-state-and-acceptance-test-specification.md) |
-| TECH-008 | Session and device model | Identity Platform behavior tested; cookie/token, revocation, session visibility, recovery and step-up decisions recorded in a Security ADR |
-| TECH-009 | Permission catalogue | **DOCUMENTED PARTIALLY:** five source permission IDs are retained; the new authorization specification defines evaluation, scope, delegation, cache/revocation and mandatory tests. Full operation-to-permission mapping and owner approval remain OPEN; see [Canonical Permission Catalogue](06-PLATFORM-SYSTEMS/05-canonical-permission-catalogue.md) and [Authorization and Access-Control Specification](06-PLATFORM-SYSTEMS/06-authorization-access-control-specification.md) |
-| TECH-010 | Version pins | Exact package versions, compatibility, lockfile provenance and verification date recorded at implementation start |
+| TECH-001 | API contract authoring/generation source | Proposed Zod → OpenAPI 3.1 → TypeScript-client pipeline. The OpenAPI file is a review baseline, not yet generated from final Zod schemas. API/Architecture ADR and automated drift proof remain required. |
+| TECH-002 | Authorization library decision | Proposed in-process NestJS Authorization Module for Phase 0/1; no external library initially. Engineering + Security ADR and authorization/IDOR test evidence remain required. |
+| TECH-003 | Migration-ready DDL | Proposed Prisma migration covers 10 platform/wallet foundation tables only. The 152-table catalog is not migration-ready; 142 tables have no candidate DDL and the 10-table candidate requires Platform/DB review plus Finance review for wallet tables. |
+| TECH-004 | API operation inventory | Proposed OpenAPI 3.1 file covers five source endpoint examples plus generic incoming webhook. It is not a complete route inventory for 483 Page IDs. Domain owners must approve all operations, schemas, permissions, scopes and error behavior. |
+| TECH-005 | Events and webhooks | Proposed JSON Schema covers the five source event examples. Provider-specific signature/replay details, event owners, PII class, ordering, retry/retention policy and consumer compatibility remain open. |
+| TECH-006 | Operation-to-permission mapping | Only source-defined permission examples are authoritative. Complete exact permission IDs, tenant/resource scope, entitlement boundary, delegation and audit mapping for every approved operation. |
+| TECH-007 | Page UI-state mapping | 483-row structural traceability exists; semantic review and approved state assignment remain open. |
+| TECH-008 | Executed test evidence | SQL/API/event/security/accessibility/E2E/load/migration test cases are listed in the Acceptance and Evidence Matrix. All execution status is NOT RUN until actual run artifacts are attached. |
+| TECH-009 | Identity/session/device behavior | Cookie/token policy, session visibility, revocation, recovery and step-up mechanism require Security ADR, provider evidence and tests. |
+| TECH-010 | Runtime/package version pins | Exact compatible versions, lockfile, container digest, build proof and current security-advisory check remain implementation-time work. |
+| TECH-011 | Authorization implementation/security verification | Fail-closed server-side enforcement, cross-tenant/ownership, scoped staff, delegation/revocation and privilege-escalation tests remain required. |
 
 ## 5. Legal, financial, privacy and provider gates
 
@@ -137,12 +137,12 @@ Unless an approved ADR changes them:
 
 ## 8. Recommended documentation closure order
 
-1. Close product vocabulary and module boundaries (DEC-001, DEC-002).
-2. Close routes, page behavior and conditional module scope (DEC-003–DEC-005, DEC-010).
-3. Complete database ownership and migration-ready specifications (DEC-006, TECH-001–TECH-002).
-4. Complete API/event/webhook and authorization contracts (DEC-007–DEC-009, TECH-003–TECH-005, TECH-009).
-5. Complete page-state and acceptance-test traceability (TECH-006–TECH-007).
-6. Complete identity/session and version decisions (TECH-008, TECH-010).
+1. Confirm DEC-001 and DEC-002 (module count and Messenger ownership).
+2. Confirm DEC-003–DEC-006 and DEC-008 (route states, Jobs redirects, scoped grants and conditional module phase).
+3. Confirm DEC-007 and complete TECH-003 (Growth ownership and all migration DDL).
+4. Approve TECH-001, TECH-002, TECH-004–TECH-006 and TECH-011 (schema pipeline, authorization approach, API/event contracts and permission mappings).
+5. Complete TECH-007 and TECH-008 (page-state semantic review and executed test evidence).
+6. Close TECH-009 and TECH-010 (identity/session and runtime/version evidence).
 7. Obtain qualified legal, financial, privacy and provider approvals for gated capabilities.
 8. Add operational targets and evidence only after measurement and owner approval.
 9. Re-run link, ID, route, permission, schema, contract and cross-document consistency checks.
@@ -162,3 +162,18 @@ The documentation set may be marked **IMPLEMENTATION-READY FOR A SPECIFIC PHASE*
 - No deferred capability is accidentally represented as an MVP commitment.
 
 **Current conclusion:** The repository has a substantial, organized documentation baseline and verified page/table structures. It is not yet accurate to call the entire ecosystem A–Z implementation-ready. The open items above are explicit completion work, not permission to guess. The initial product shell and only those MVP capabilities whose contracts and gates are closed may be specified for implementation; money movement, paid-entry prizes, paid/personalized ads and other gated capabilities remain blocked.
+
+
+## 10. Implementation closure artifacts added
+
+The following artifacts are present on the current implementation review branch:
+
+- Proposed SQL: apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql
+- SQL invariant test script: apps/api/prisma/tests/0001_platform_foundation.test.sql
+- Proposed OpenAPI: packages/contracts/openapi/openapi.yaml
+- Proposed event schemas: packages/contracts/events/platform-events.schema.json
+- Product/technical decision proposals and blank Legal/Finance sign-off records: 09-IMPLEMENTATION-CLOSURE/01-decisions-and-approval-pack.md
+- Acceptance and evidence matrix: 09-IMPLEMENTATION-CLOSURE/02-acceptance-and-evidence-matrix.md
+
+**Current truth:** this is a useful implementation baseline, not a completed project closure. The SQL candidate covers 10 tables, not all 152; the migration and SQL tests have not been run; OpenAPI/event payloads are proposed and not generated/implemented; owner decisions are not approved; Legal/Finance/provider sign-offs are blank; all runtime test evidence remains NOT RUN. Real-money movement remains BLOCKED, ads remain OFF, and conditional HRMS/LMS/Developer Platform work remains deferred.
+
