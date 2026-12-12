@@ -33,8 +33,8 @@ Product definition, vision, scope, requirements, business model, and user journe
 | Document | Purpose | Current state |
 |---|---|---|
 | [Project Overview](01-PROJECT-FOUNDATION/01-Project-Overview.md) | Product-wide overview and approved high-level direction | Populated |
-| [Vision and Scope](01-PROJECT-FOUNDATION/02-vision-and-scope.md) | Product vision, goals, boundaries, and exclusions | Placeholder |
-| [Requirements](01-PROJECT-FOUNDATION/03-requirements.md) | Functional and non-functional requirements | Placeholder |
+| [Vision and Scope](01-PROJECT-FOUNDATION/02-vision-and-scope.md) | Product vision, goals, boundaries, and exclusions | Populated — Draft |
+| [Requirements](01-PROJECT-FOUNDATION/03-requirements.md) | Functional and non-functional requirements | Populated — Draft |
 | [Business Model](01-PROJECT-FOUNDATION/04-business-model.md) | Revenue model, commercial rules, and economic principles | Placeholder |
 | [User Journey](01-PROJECT-FOUNDATION/05-user-journey.md) | User types, journeys, and key experience flows | Placeholder |
 
