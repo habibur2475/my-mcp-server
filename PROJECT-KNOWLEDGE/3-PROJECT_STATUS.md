@@ -79,8 +79,8 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 |---|---:|---:|---:|
 | [01-PROJECT-FOUNDATION](01-PROJECT-FOUNDATION/) | 5 | 5 | 0 |
 | [02-PROJECT-ARCHITECTURE](02-PROJECT-ARCHITECTURE/) | 10 | 4 | 6 |
-| [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 8 | 4 | 4 |
-| [04-BUSINESS-MODULES](04-BUSINESS-MODULES/) | 12 | 2 | 10 |
+| [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 9 | 5 | 4 |
+| [04-BUSINESS-MODULES](04-BUSINESS-MODULES/) | 11 | 2 | 9 |
 | [05-DATA-AND-API](05-DATA-AND-API/) | 7 | 0 | 7 |
 | [06-FINANCE-AND-ECONOMY](06-FINANCE-AND-ECONOMY/) | 6 | 0 | 6 |
 | [07-SECURITY-AND-ADMIN](07-SECURITY-AND-ADMIN/) | 7 | 1 | 6 |
@@ -120,7 +120,7 @@ The three populated root documents are additional to the 79 category-folder file
 | Caching and Queues | Populated | Draft; not approved |
 | Networking and CDN | Populated | Draft; not approved |
 | Deployment and CI/CD | Populated | Draft; not approved |
-| Remaining 57 category files | Empty placeholders | Not started |
+| Remaining 56 category files | Empty placeholders | Not started |
 
 The Vision and Scope, Requirements, Business Model, User Journey, module scope charters, and architecture guidance remain drafts unless an explicit approval record says otherwise. A populated file is not automatically an approved specification.
 
@@ -145,7 +145,7 @@ The following documents still require drafting, review, and approval:
 - Project Architecture: System Architecture, Technology Stack, and Infrastructure are drafted and await review/approval. Monorepo structure, frontend, backend, platform core, module boundaries, and scalability remain pending.
 - Platform Core: Authentication and Users, Roles and Permissions, Organization and Tenancy, Notification System, and the shared Messaging System are drafted and await review/approval. Search, media, workflows, and shared services remain pending.
 - Business Modules: Social, Forum, Jobs, E-commerce, and other modules may integrate the shared Messaging System through registered context contracts; their individual specifications remain pending.
-- Business Modules: social, quiz, forum, blog, jobs, ads, message, e-commerce, stock media, and tools; plus complete specifications for Learning and Freelance Marketplace.
+- Business Modules: social, quiz, forum, blog, jobs, ads, e-commerce, stock media, and tools; plus complete specifications for Learning and Freelance Marketplace. These modules may integrate the shared Messaging System through approved context contracts.
 - Data and API: database architecture, schema, migrations, data ownership, API contracts, events, and integrations.
 - Finance and Economy: financial architecture, ledger, payments, revenue, rewards, and reconciliation.
 - Security and Admin: Security Architecture and Authentication and Users are drafted and await review/approval. Privacy, fraud prevention, moderation, admin, advertising, and analytics remain pending.

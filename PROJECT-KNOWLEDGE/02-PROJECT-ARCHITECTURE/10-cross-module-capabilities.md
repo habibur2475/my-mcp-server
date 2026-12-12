@@ -43,6 +43,7 @@ Creator or contributor status must not grant automatic access to every module or
 | Capability | Primary owner |
 |---|---|
 | Content creation, editing, publishing, and removal | The business module that owns the content type |
+| Shared conversations, message history, delivery/read state, and context isolation | Messaging System (shared Platform Core capability); the originating module owns the business context, participant eligibility, and context lifecycle |
 | Creator/contributor identity and public profile presentation | Shared identity/profile capabilities, with module-owned profile extensions where needed |
 | Audience, followers, subscribers, and engagement | The module that owns the relevant relationship or interaction |
 | Monetization eligibility and policy decisions | Shared policy/workflow capabilities with the relevant business and compliance owners |
@@ -79,6 +80,7 @@ Requirements:
 ## 6. Integration Rules
 
 - Modules expose supported APIs, application services, or domain events for the data and actions they own.
+- Any module that enables private conversations must use the shared Messaging System through a registered context contract; it must not implement a separate messaging store or reuse a conversation from another module/resource context.
 - Cross-module dashboards consume authorized APIs or derived analytics projections; they do not query another module's private tables.
 - Finance consumes validated transaction intents or events and applies its own authorization, idempotency, accounting, and reconciliation controls.
 - Monetization policy changes must not silently bypass the owning module's content, marketplace, or moderation rules.
