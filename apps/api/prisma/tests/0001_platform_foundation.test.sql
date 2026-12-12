@@ -1,7 +1,8 @@
--- Run with psql after applying 0001_platform_foundation.sql:
+-- Run only against a disposable PostgreSQL database after applying:
+--   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql
+-- Then run:
 --   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f apps/api/prisma/tests/0001_platform_foundation.test.sql
--- This script is self-contained and rolls back all fixtures. It is NOT execution evidence
--- until run against the target PostgreSQL major version and its output is attached.
+-- This fixture rolls back its data. It is NOT execution evidence until a real run is attached.
 
 \set ON_ERROR_STOP on
 BEGIN;
@@ -12,7 +13,7 @@ VALUES
     ('10000000-0000-4000-8000-000000000001',
      '10000000-0000-4000-8000-000000000101', NULL, 'USD', 'active', now());
 
-DO $
+DO $test$
 BEGIN
     BEGIN
         INSERT INTO wallet.accounts
@@ -39,15 +40,15 @@ BEGIN
         WHEN check_violation THEN NULL;
     END;
 END;
-$;
+$test$;
 
 INSERT INTO wallet.ledger_transactions
     (id, idempotency_scope, idempotency_key, reference_type, reference_id,
      status, created_at, posted_at)
 VALUES
     ('20000000-0000-4000-8000-000000000001',
-     'test:balanced', 'balanced-001', 'test', '30000000-0000-4000-8000-000000000001',
-     'draft', now(), NULL);
+     'test:balanced', 'balanced-001', 'test',
+     '30000000-0000-4000-8000-000000000001', 'draft', now(), NULL);
 
 INSERT INTO wallet.ledger_entries
     (entry_id, transaction_id, account_id, side, amount_minor, currency_code, created_at)
@@ -65,7 +66,7 @@ UPDATE wallet.ledger_transactions
 
 SET CONSTRAINTS ALL IMMEDIATE;
 
-DO $
+DO $test$
 BEGIN
     BEGIN
         UPDATE wallet.accounts
@@ -75,11 +76,7 @@ BEGIN
     EXCEPTION
         WHEN object_not_in_prerequisite_state THEN NULL;
     END;
-END;
-$;
 
-DO $
-BEGIN
     BEGIN
         UPDATE wallet.ledger_entries
            SET memo = 'must-not-change'
@@ -89,9 +86,9 @@ BEGIN
         WHEN object_not_in_prerequisite_state THEN NULL;
     END;
 END;
-$$;
+$test$;
 
-DO $$
+DO $test$
 BEGIN
     BEGIN
         INSERT INTO platform.webhook_inbox
@@ -103,14 +100,10 @@ BEGIN
     EXCEPTION
         WHEN unique_violation THEN NULL;
     END;
-END;
-$$;
 
-DO $$
-BEGIN
     BEGIN
         INSERT INTO platform.idempotency_keys
-            (scope, key, request_hash, status, created_at, expires_at)
+            (scope, "key", request_hash, status, created_at, expires_at)
         VALUES
             ('test:operation', 'same-key', decode(repeat('11', 32), 'hex'), 'completed', now(), now() + interval '1 day'),
             ('test:operation', 'same-key', decode(repeat('22', 32), 'hex'), 'completed', now(), now() + interval '1 day');
@@ -119,9 +112,9 @@ BEGIN
         WHEN unique_violation THEN NULL;
     END;
 END;
-$$;
+$test$;
 
-DO $
+DO $test$
 BEGIN
     BEGIN
         INSERT INTO wallet.ledger_transactions
@@ -146,15 +139,14 @@ BEGIN
            SET status = 'posted', posted_at = now()
          WHERE id = '20000000-0000-4000-8000-000000000003';
 
-        SET CONSTRAINTS ALL IMMEDIATE;
         RAISE EXCEPTION 'Expected account currency mismatch failure';
     EXCEPTION
         WHEN check_violation THEN NULL;
     END;
 END;
-$;
+$test$;
 
-DO $
+DO $test$
 BEGIN
     BEGIN
         INSERT INTO wallet.ledger_transactions
@@ -176,12 +168,11 @@ BEGIN
            SET status = 'posted', posted_at = now()
          WHERE id = '20000000-0000-4000-8000-000000000002';
 
-        SET CONSTRAINTS ALL IMMEDIATE;
         RAISE EXCEPTION 'Expected unbalanced-ledger constraint failure';
     EXCEPTION
         WHEN check_violation THEN NULL;
     END;
 END;
-$$;
+$test$;
 
 ROLLBACK;
