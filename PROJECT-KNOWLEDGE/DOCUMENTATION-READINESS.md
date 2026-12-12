@@ -39,7 +39,7 @@ See [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md) for detailed evi
 
 ## 2.1 Current uploaded-source pass
 
-The uploaded `Documentation v4.0 (1).pdf` is the 117-page source snapshot used for the current audit. The first three top-level topics (Sections 1–4) have now been compared against their English Markdown destinations. Section 1's nine-name list versus “eight modules” wording is preserved as a source inconsistency; Section 3's exact Next.js pin and dated verification statement are transcribed as source claims, not independently verified current vendor facts. All later sections remain pending their individual source-parity review until the closure register marks them reviewed.
+The uploaded `Documentation v4.0 (1).pdf` is the 117-page source snapshot used for the current audit. Sections 1–5 have now been compared against their English Markdown destinations. Section 1's nine-name list versus “eight modules” wording is preserved as a source inconsistency; Section 3's exact Next.js pin and dated verification statement are transcribed as source claims, not independently verified current vendor facts. Section 5's monorepo tree, backend module template, frontend/backend ownership rules, package boundaries, generator behavior, and phased worker/service additions match the source. Later sections remain pending their individual source-parity review until the closure register marks them reviewed.
 
 See [Source Section-by-Section Closure Register](00-SOURCE-SECTION-CLOSURE.md) for the per-section destination and current state.
 
