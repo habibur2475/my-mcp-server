@@ -136,6 +136,8 @@ CREATE TABLE "identity"."permissions" (
     CONSTRAINT "pk_permissions" PRIMARY KEY ("permission_code")
 );
 
+-- Catalog correction: role_id is named in this table's composite PK but omitted from its field list.
+-- UUID matches identity.roles.id; no FK is added because the catalog does not declare one.
 CREATE TABLE "identity"."role_permissions" (
     "role_id" UUID NOT NULL,
     "permission_code" TEXT NOT NULL,
