@@ -12,7 +12,7 @@
 
 **Overall state:** Planning and Architecture
 
-The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Two business-module files contain initial scope charters in Draft status, four architecture documents contain substantive draft content, two Platform Core documents contain the Authentication and Users and Roles and Permissions drafts; one Security and Admin document contains the Security Architecture draft; and four Infrastructure and DevOps documents contain Server and Runtime, Caching and Queues, Networking and CDN, and Backup and Disaster Recovery drafts. The remaining 61 category specification files are empty placeholders.
+The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Two business-module files contain initial scope charters in Draft status, four architecture documents contain substantive draft content, three Platform Core documents contain the Authentication and Users, Roles and Permissions, and Organization and Tenancy drafts; one Security and Admin document contains the Security Architecture draft; and three Infrastructure and DevOps documents contain Server and Runtime, Caching and Queues, and Backup and Disaster Recovery drafts. The remaining 61 category specification files are empty placeholders.
 
 A populated file is not necessarily an approved specification. No implementation, deployment, production readiness, or capacity target is claimed by this status report.
 
@@ -21,7 +21,7 @@ A populated file is not necessarily an approved specification. No implementation
 The repository now includes a root-level [AGENTS.md](../AGENTS.md) and two reusable Agent Skills:
 
 - [Project Knowledge Skill](../.agents/skills/project-knowledge/SKILL.md) — guides compatible agents through project context, authority, architecture boundaries, and verification.
-- [Skill Creator](../.agents/skills/skill-creator/SKILL.md) — defines how to create, review, and evaluate additional skills.
+- [Skill Creator](../.agents/skills/skill-creator/SKILL.md) — defines how to create, review, and evaluate additional Agent Skills.
 
 These agent-support files are outside `PROJECT-KNOWLEDGE/` and are not included in the documentation inventory counts below. Automatic skill discovery depends on the agent host; universal AI compatibility is not claimed.
 
@@ -63,10 +63,10 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 - [Security Architecture](07-SECURITY-AND-ADMIN/01-security-architecture.md) — Draft; security principles, threat modelling, access control, application and infrastructure security, monitoring, and incident response.
 - [Authentication and Users](03-PLATFORM-CORE/01-authentication-and-users.md) — Draft; identity, registration, authentication, recovery, sessions, profiles, and account lifecycle.
 - [Roles and Permissions](03-PLATFORM-CORE/02-roles-and-permissions.md) — Draft; data-driven roles, permission catalog, scoped assignments, authorization enforcement, module permissions, and privileged access.
+- [Organization and Tenancy](03-PLATFORM-CORE/03-organization-and-tenancy.md) — Draft; tenant isolation, organizations, memberships, hierarchy, teams, invitations, and tenant context.
 - [Server and Runtime](08-INFRASTRUCTURE-AND-DEVOPS/01-server-and-runtime.md) — Draft; runtime environments, compute, and application hosting.
-- [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — Draft; cache policy, background jobs, queue reliability, retries, and event delivery.
-- [Networking and CDN](08-INFRASTRUCTURE-AND-DEVOPS/03-networking-and-cdn.md) — Draft; DNS, CDN, edge security, origin protection, and network boundaries.
 - [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — Draft; backup protection, restore procedures, recovery objectives, and recovery testing.
+- [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — Draft; cache policy, background jobs, queue reliability, retries, and event delivery.
 
 ## 4. Folder-by-Folder Status
 
@@ -74,12 +74,12 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 |---|---:|---:|---:|
 | [01-PROJECT-FOUNDATION](01-PROJECT-FOUNDATION/) | 5 | 5 | 0 |
 | [02-PROJECT-ARCHITECTURE](02-PROJECT-ARCHITECTURE/) | 10 | 4 | 6 |
-| [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 8 | 2 | 6 |
+| [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 8 | 3 | 5 |
 | [04-BUSINESS-MODULES](04-BUSINESS-MODULES/) | 12 | 2 | 10 |
 | [05-DATA-AND-API](05-DATA-AND-API/) | 7 | 0 | 7 |
 | [06-FINANCE-AND-ECONOMY](06-FINANCE-AND-ECONOMY/) | 6 | 0 | 6 |
 | [07-SECURITY-AND-ADMIN](07-SECURITY-AND-ADMIN/) | 7 | 1 | 6 |
-| [08-INFRASTRUCTURE-AND-DEVOPS](08-INFRASTRUCTURE-AND-DEVOPS/) | 7 | 4 | 3 |
+| [08-INFRASTRUCTURE-AND-DEVOPS](08-INFRASTRUCTURE-AND-DEVOPS/) | 7 | 3 | 4 |
 | [09-ENGINEERING-STANDARDS](09-ENGINEERING-STANDARDS/) | 7 | 0 | 7 |
 | [10-IMPLEMENTATION](10-IMPLEMENTATION/) | 10 | 0 | 10 |
 | **Category-folder total** | **79** | **18** | **61** |
@@ -107,10 +107,10 @@ The three populated root documents are additional to the 79 category-folder file
 | Security Architecture | Populated | Draft; not approved |
 | Authentication and Users | Populated | Draft; not approved |
 | Roles and Permissions | Populated | Draft; not approved |
+| Organization and Tenancy | Populated | Draft; not approved |
 | Server and Runtime | Populated | Draft; not approved |
 | Backup and Disaster Recovery | Populated | Draft; not approved |
 | Caching and Queues | Populated | Draft; not approved |
-| Networking and CDN | Populated | Draft; not approved |
 | Remaining 61 category files | Empty placeholders | Not started |
 
 The Vision and Scope, Requirements, Business Model, User Journey, module scope charters, and architecture guidance remain drafts unless an explicit approval record says otherwise. A populated file is not automatically an approved specification.
@@ -134,12 +134,12 @@ The following documents still require drafting, review, and approval:
 
 - Project Foundation: the User Journey is drafted and awaits review/approval. Vision and Scope, Requirements, and Business Model are also drafted and await review/approval.
 - Project Architecture: System Architecture, Technology Stack, and Infrastructure are drafted and await review/approval. Monorepo structure, frontend, backend, platform core, module boundaries, and scalability remain pending.
-- Platform Core: Authentication and Users is drafted and awaits review/approval. Organization and Tenancy, messaging/notifications, search, media, workflows, and shared services remain pending. Roles and Permissions is drafted and awaits review/approval.
+- Platform Core: Authentication and Users, Roles and Permissions, and Organization and Tenancy are drafted and await review/approval. Messaging/notifications, search, media, workflows, and shared services remain pending.
 - Business Modules: social, quiz, forum, blog, jobs, ads, message, e-commerce, stock media, and tools; plus complete specifications for Learning and Freelance Marketplace.
 - Data and API: database architecture, schema, migrations, data ownership, API contracts, events, and integrations.
 - Finance and Economy: financial architecture, ledger, payments, revenue, rewards, and reconciliation.
 - Security and Admin: Security Architecture and Authentication and Users are drafted and await review/approval. Privacy, fraud prevention, moderation, admin, advertising, and analytics remain pending.
-- Infrastructure and DevOps: Server and Runtime, Caching and Queues, Networking and CDN, and Backup and Disaster Recovery are drafted and await review/approval; CI/CD, observability, and performance specifications remain pending.
+- Infrastructure and DevOps: Server and Runtime, Caching and Queues, and Backup and Disaster Recovery are drafted and await review/approval; networking, CI/CD, observability, and performance specifications remain pending.
 - Engineering Standards: documentation, coding, naming, architecture boundaries, testing, quality gates, and ADRs.
 - Implementation: roadmap, sequencing, source structure, routes, module specifications, API/database mapping, acceptance, release, risks, and AI/developer instructions.
 
