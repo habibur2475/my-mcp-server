@@ -98,6 +98,32 @@ CREATE UNIQUE INDEX uq_wallet_account_organization_currency
     ON wallet.accounts (owner_organization_id, currency_code)
     WHERE owner_organization_id IS NOT NULL;
 
+CREATE FUNCTION wallet.prevent_account_identity_change()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $
+BEGIN
+    IF (NEW.owner_user_id IS DISTINCT FROM OLD.owner_user_id
+        OR NEW.owner_organization_id IS DISTINCT FROM OLD.owner_organization_id
+        OR NEW.currency_code IS DISTINCT FROM OLD.currency_code)
+       AND EXISTS (
+           SELECT 1
+             FROM wallet.ledger_entries
+            WHERE account_id = OLD.id
+       ) THEN
+        RAISE EXCEPTION 'Wallet account owner and currency are immutable after ledger activity'
+            USING ERRCODE = '55000';
+    END IF;
+    RETURN NEW;
+END;
+$;
+
+CREATE TRIGGER trg_wallet_account_identity_immutable
+BEFORE UPDATE OF owner_user_id, owner_organization_id, currency_code
+ON wallet.accounts
+FOR EACH ROW
+EXECUTE FUNCTION wallet.prevent_account_identity_change();
+
 CREATE TABLE wallet.ledger_transactions (
     id                  UUID PRIMARY KEY,
     idempotency_scope   TEXT NOT NULL,
