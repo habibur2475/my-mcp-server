@@ -146,7 +146,7 @@
 | TP114SOC41 | Appeals | social | Appeal list, original decision and new decision. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP115QUIZ01 | Quiz Home | quiz | Daily Quiz, categories, trending and featured quizzes, leaderboard teaser, login CTA, categories and streak. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP116QUIZ02 | Daily Quiz | quiz | Today's quiz description, countdown and Start action; guest access may be limited. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
-| TP117QUIZ03 | Quiz Category | quiz | Quiz list, difficulty/time/popularity filters and search. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
+| TP117QUIZ03 | Category | quiz | Quiz list, difficulty/time/popularity filters and search. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP118QUIZ04 | Quiz Detail | quiz | Title, description, question count, duration, difficulty, rules, rating, creator and Start action. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP119QUIZ05 | Guest Try | quiz | Limited sample (3–5 questions), result and prompt to sign up to save the full result. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP120QUIZ06 | Public Leaderboard | quiz | Top 100, excluding users who hide their names; category filter and podium. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
@@ -172,7 +172,7 @@
 | TP140QUIZ26 | Quiz Builder — Basics | quiz | Title, description, cover, category, tags and difficulty. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP141QUIZ27 | Quiz Builder — Questions | quiz | Question list on the left and editor on the right; MCQ, True/False, image, ordering and fill-in-the-blank types; explanations, points and drag-to-reorder. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP142QUIZ28 | Quiz Builder — Settings | quiz | Duration, question/option randomization, attempt count, pass score, visibility, optional price and anti-cheat settings. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
-| TP143QUIZ29 | Quiz Preview | quiz | Player-like preview on mobile/desktop. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
+| TP143QUIZ29 | Preview | quiz | Player-like preview on mobile/desktop. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP144QUIZ30 | Publish Checklist | quiz | Validate minimum question count, answer sets and cover; schedule and publish. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP145QUIZ31 | Question Bank | quiz | Saved questions, tags and reuse. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP146QUIZ32 | Import / AI Generate | quiz | CSV upload, template download and AI question generation; review is mandatory before saving. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
@@ -180,7 +180,7 @@
 | TP148QUIZ34 | Participants & Results | quiz | Participant list, scores and CSV export. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP149QUIZ35 | Live Host Console | quiz | Control questions, timer and skip; manage participants; show final results. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP150QUIZ36 | Collaborators | quiz | Invite co-editors and assign roles. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
-| TP151QUIZ37 | Quiz Earnings | quiz | Quiz-related earnings, displayed in the Balance Hub. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
+| TP151QUIZ37 | Earnings | quiz | Quiz-related earnings, displayed in the Balance Hub. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP152QUIZ38 | Quiz Review Queue | quiz | Reported/new quizzes; approve, reject and record reason. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP153QUIZ39 | Reported Questions | quiz | Review reports about incorrect answers or inappropriate content; correct or remove questions. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP154QUIZ40 | Categories & Tags | quiz | Category CRUD, ordering and tag merging. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
