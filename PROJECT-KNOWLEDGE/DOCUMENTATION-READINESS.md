@@ -168,7 +168,8 @@ The documentation set may be marked **IMPLEMENTATION-READY FOR A SPECIFIC PHASE*
 
 The following artifacts are present on the current implementation review branch:
 
-- Proposed SQL: apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql
+- SQL migration 1: apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql
+- SQL migration 2: apps/api/prisma/migrations/20261212000200_domain_catalog/migration.sql
 - SQL invariant test script: apps/api/prisma/tests/0001_platform_foundation.test.sql
 - Proposed OpenAPI: packages/contracts/openapi/openapi.yaml
 - Proposed event schemas: packages/contracts/events/platform-events.schema.json
