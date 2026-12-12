@@ -92,6 +92,83 @@ KYC cases/documents belong in private_data with separate database roles/field en
 
 The source cites Instagram's logical-to-physical PostgreSQL sharding, Meta TAO's typed object/association API for read-heavy social graphs, Discord's channel + time-bucket message storage, Citus tenant distribution/co-location, Google Spanner hotspot guidance, and Stripe idempotent requests. These are reference patterns, not instructions to copy another company's architecture wholesale.
 
+
+
+## 16.9 Query and index design
+
+Indexes must follow measured query patterns; do not add an index blindly for every filter or sort column. For composite B-tree indexes, put equality columns first, followed by range/order columns. A partial index helps only when the query predicate matches its predicate. Do not lead with a low-cardinality status column by itself. Add GIN/JSONB, trigram or covering indexes only for measured queries; every index adds disk, write and vacuum cost.
+
+- Enforce unique business rules with database constraints; an application pre-check alone is not race-safe.
+- Avoid deep OFFSET pagination. Use cursor/keyset pagination, for example (created_at, id) < (:cursor_time, :cursor_id) with matching descending order.
+- Avoid SELECT *, N+1 queries and unbounded joins; read only the columns needed by the response.
+- Use EXPLAIN (ANALYZE, BUFFERS) and pg_stat_statements with representative data/traffic. Compare before/after query plans and latency after index changes.
+- Route stale-tolerant reads to a PostgreSQL read replica only where acceptable; monitor replica lag. Read-after-write requests go to the primary.
+- Feed reads must not perform an unbounded follow-graph × posts join. Use a rebuildable feed-reference projection; fan out for normal authors and pull/merge for very high-follower authors after a measured threshold. Feed entries hold references (post_id/author_id/time/score), not full post copies.
+- Counters, leaderboards and search indexes are rebuildable projections. Hot counters may need write sharding or periodic aggregation after measurement.
+
+Representative query-driven index patterns from the source:
+
+| Access pattern | Index / guardrail |
+|---|---|
+| Normalized email lookup | Unique normalized email; global uniqueness after sharding needs identity-directory coordination. |
+| Latest public posts by author | Partial index on author_id, published_at DESC, id DESC for published, non-deleted posts. |
+| Followers of a user | Reverse follower projection keyed by followee_id/follower_id; rebuild idempotently from canonical follow edges. |
+| Accounts followed by a user | Canonical follower_id/followee_id edge key. |
+| Recent conversation messages | conversation_id + bucket/time + message ID; keyset cursor and partition pruning. |
+| Buyer/store order history | Separate buyer_id and store_id indexes with created_at/id cursor order. |
+| Ledger history | account_id + created_at/entry_id; ledger immutable, projection reconciled. |
+| Outbox relay | Partial index for unpublished events; at-least-once relay + inbox dedupe. |
+| Unread notifications | recipient_id + created_at/id partial index where read_at is null; include partition key where required. |
+
+## 16.10 Partitioning and horizontal sharding
+
+Partitioning and sharding are different:
+
+- **Partitioning** splits a large logical table into child tables inside the same PostgreSQL cluster. It does not add database nodes or by itself increase horizontal write capacity.
+- Partition only genuinely large append/retention tables when measured size, query and retention needs justify it (examples: audit logs, outbox events, notifications or short-retention event logs). Do not partition every table.
+- For time-range partitions, use the relevant event/creation timestamp; create future partitions ahead of time and monitor pruning. Retention-based DROP/DETACH requires an approved retention policy.
+- Partitioned table primary/unique constraints must include the partition key. A globally generated event ID alone is not a global unique DB constraint on a partitioned table; design its lookup route accordingly.
+- Do not create a securities-market candles schema merely because the platform has Stock Media or product inventory. The source does not define a financial market-data feature, instruments, exchanges, timeframes or retention requirements. Such a schema requires a separately approved product requirement.
+
+**Horizontal sharding** routes rows/traffic across independent PostgreSQL clusters/nodes:
+- Choose a high-cardinality, reasonably even distribution key that matches ownership/access paths: user-owned data → user_id; organization/store data → organization_id/store_id; chat → conversation_id. Co-locate related tables and include the shard key in filters/joins.
+- Do not use status, country or timestamp alone as the distribution key.
+- Keep stable logical shard IDs and map them through platform.shard_directory; never hard-code physical-host modulo in application code.
+- Isolate a hot user/tenant/conversation when evidence requires it.
+- Online movement requires backfill/checkpoint → replication catch-up → shadow read/reconciliation → controlled route switch → rollback window. Do not drop the old copy before successful validation.
+- If Citus is selected later, co-located tenant tables must use the same tenant filter in queries.
+
+## 16.11 Transaction, retry and consistency boundaries
+
+- Identity uniqueness, order state, inventory reservation and wallet/payment posting require primary/ACID transaction semantics. Read-after-write reads go to the primary.
+- Feed, counters, search, analytics, notification delivery and recommendations are eventual/read projections; define whether replica/cache lag is acceptable for each user journey.
+- Assume HTTP requests, Pub/Sub messages (when used) and provider callbacks can be retried. Order/payment/payout/credit posting needs a unique scope + idempotency_key; reject the same key with a different request hash.
+- Commit the business row and outbox event in the same PostgreSQL transaction. The relay is at-least-once; consumers use inbox deduplication and idempotent handlers.
+- Do not call external network/provider APIs inside an open DB transaction.
+- Keep transactions local to one module/shard. For multi-store checkout, payment, payout and cross-module flows, use PostgreSQL state machines + outbox + idempotency + compensation + reconciliation first.
+- Add Temporal/Saga only if long-running retryable workflows become demonstrably complex. Do not use distributed two-phase commit or synchronous joins across all modules.
+- Wallet ledger is append-only double-entry. Reconcile balance projections against the ledger continuously or on an approved schedule; coordinate order/inventory state through explicit workflows.
+
+## 16.12 Connection, database security, backup and migration operations
+
+- Do not allocate one database connection per user. Use bounded application pools plus PgBouncer/managed pooling; total pool budget, including replicas, must stay below PostgreSQL max_connections, with emergency administrative capacity reserved.
+- If transaction pooling is used, test compatibility for session state, SET, LISTEN, session advisory locks, temporary tables and prepared statements. A pool-mode change requires application integration tests.
+- Use separate least-privilege database roles/credentials for modules/apps, migrations, workers and operators. Enforce private networking, TLS in transit, provider-equivalent encryption at rest/backups, Secret Manager, tighter grants for PII schemas and tenant scoping in every query.
+- PostgreSQL Row-Level Security may be defense in depth, but it must not be the only security boundary without integration tests proving transaction-scoped tenant context works correctly with the chosen pooler.
+- Consent, export/delete, retention and legal-hold workflows are separate. A deletion request must respect legal/financial retention; do not edit immutable ledger/audit rows. Where legally approved, redact/anonymize PII without corrupting accounting evidence.
+- Keep secrets and unnecessary PII out of audit payloads. Determine data residency from approved home_region/organization policy.
+- Backups use encrypted base backup + WAL/PITR; cross-region copies only where legally permitted. Define service-specific RPO/RTO and run restore drills.
+- Use versioned Prisma Migrate only. Review generated SQL, rehearse in staging and obtain production approval. Migration sequence: expand → backfill → dual-read/validate → cutover → contract. Large backfills are batched, checkpointed and rate-limited; avoid long locks.
+- Use CREATE INDEX CONCURRENTLY outside transaction blocks for online index creation, with a maintenance window and rollback plan.
+- Monitor autovacuum, bloat, WAL/checkpoint, replica lag, lock wait, connection-pool wait, dead tuples, disk growth, per-shard skew and outbox lag.
+
+## 16.13 Database evolution sequence
+
+- **Phase 0/1:** One HA PostgreSQL primary + standby/read replica, module-owned schemas, PgBouncer, backup/PITR, constraints, query dashboards, migrations and outbox. Measure peak read/write QPS, p95/p99, hot-key/celebrity-tenant behavior, failover, replica lag and storage/index growth with production-like tests before setting capacity budgets.
+- **Phase 2:** Separate DB/replica pools only for bounded contexts with independently measured QPS, retention or availability needs. Define API/event contracts, data owner, migrations and reconciliation first.
+- **Phase 3:** Introduce logical shards only for proven write/storage bottlenecks, with routing directory, placement, hot-shard isolation and online-movement drills.
+- **Phase 4:** Consider Scylla/Cassandra, distributed SQL, graph databases or a warehouse only for workloads that demonstrably match those systems. Do not replace the transactional PostgreSQL core without a specific ADR.
+
 ## References recorded in the source
 
 - PostgreSQL 18 partitioning: https://www.postgresql.org/docs/18/ddl-partitioning.html
@@ -103,3 +180,25 @@ The source cites Instagram's logical-to-physical PostgreSQL sharding, Meta TAO's
 - Meta TAO: https://engineering.fb.com/2013/06/25/core-infra/tao-the-power-of-the-graph/
 - Discord message storage: https://discord.com/blog/how-discord-stores-trillions-of-messages
 - Stripe idempotent requests: https://docs.stripe.com/api/idempotent_requests
+
+
+## 16.14 Canonical table catalog
+
+The source-aligned table-by-table field catalog is maintained in [`03-canonical-table-catalog.md`](./03-canonical-table-catalog.md). It covers the logical tables and source-stated fields/constraints in Documentation v4.0 Sections 16.5–16.11, plus the webhook and reconciliation records required by Section 37.2. It is not executable DDL. Do not treat a listed table as migration-ready until all Section 37.2 requirements (types, nullability, defaults, constraints, indexes, owner, retention/data class and query pattern) are reviewed and approved.
+
+
+## 16.15 Source subsection mapping and parity boundary
+
+The uploaded source numbers the database subsections 16.1–16.15. This Markdown document groups several related topics, so its local subsection numbers after 16.7 do not mirror every source subsection number one-to-one. The canonical field catalog is the authoritative transcription destination for source Sections 16.5–16.11.
+
+| Uploaded source subsection | Markdown destination |
+|---|---|
+| 16.1–16.4 | 16.1–16.4 above |
+| 16.5–16.11 | [Canonical Table Catalog](./03-canonical-table-catalog.md) and 16.5–16.7 above |
+| 16.12 Index and query performance | 16.9 Query and index design |
+| 16.13 Partitioning and horizontal sharding | 16.10 Partitioning and horizontal sharding |
+| 16.14 Transaction, retry and consistency boundary | 16.11 Transaction, retry and consistency boundaries |
+| 16.15 Connection, security, backup and operations | 16.12 Connection, database security, backup and migration operations |
+| 37.2 ERD, schema ownership, migration and seed order | [Table-Level Schema Specification Register](./06-table-level-schema-specification-register.md), [Canonical Table Catalog](./03-canonical-table-catalog.md), and [Schema Migration Readiness](./04-schema-migration-readiness.md) |
+
+Source parity is reviewed against the uploaded PDF. This does not make any of the 152 logical records migration-ready: nullability/defaults, complete keys and constraints, exact indexes, owner approval, retention/data class, query evidence, generated SQL and migration tests remain open wherever not explicitly specified and approved.
