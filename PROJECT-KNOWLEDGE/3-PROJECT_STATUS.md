@@ -122,7 +122,7 @@ The three populated root documents are additional to the 79 category-folder file
 | Networking and CDN | Populated | Draft; not approved |
 | Deployment and CI/CD | Populated | Draft; not approved |
 | Performance and Optimization | Populated | Draft; not approved |
-| Remaining 56 category files | Empty placeholders | Not started |
+| Remaining 54 category files | Empty placeholders | Not started |
 
 The Vision and Scope, Requirements, Business Model, User Journey, module scope charters, and architecture guidance remain drafts unless an explicit approval record says otherwise. A populated file is not automatically an approved specification.
 
