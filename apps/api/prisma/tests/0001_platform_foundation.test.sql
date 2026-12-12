@@ -12,6 +12,35 @@ VALUES
     ('10000000-0000-4000-8000-000000000001',
      '10000000-0000-4000-8000-000000000101', NULL, 'USD', 'active', now());
 
+DO $
+BEGIN
+    BEGIN
+        INSERT INTO wallet.accounts
+            (id, owner_user_id, owner_organization_id, currency_code, status, created_at)
+        VALUES
+            ('10000000-0000-4000-8000-000000000002',
+             '10000000-0000-4000-8000-000000000102',
+             '10000000-0000-4000-8000-000000000202', 'USD', 'active', now());
+        RAISE EXCEPTION 'Expected exactly-one-owner constraint failure';
+    EXCEPTION
+        WHEN check_violation THEN NULL;
+    END;
+
+    BEGIN
+        INSERT INTO wallet.ledger_transactions
+            (id, idempotency_scope, idempotency_key, reference_type, reference_id,
+             status, created_at, posted_at)
+        VALUES
+            ('20000000-0000-4000-8000-000000000099',
+             'test:direct-post', 'direct-post-001', 'test',
+             '30000000-0000-4000-8000-000000000099', 'posted', now(), now());
+        RAISE EXCEPTION 'Expected draft-only transaction creation failure';
+    EXCEPTION
+        WHEN check_violation THEN NULL;
+    END;
+END;
+$;
+
 INSERT INTO wallet.ledger_transactions
     (id, idempotency_scope, idempotency_key, reference_type, reference_id,
      status, created_at, posted_at)
@@ -79,7 +108,40 @@ BEGIN
 END;
 $$;
 
-DO $$
+DO $
+BEGIN
+    BEGIN
+        INSERT INTO wallet.ledger_transactions
+            (id, idempotency_scope, idempotency_key, reference_type, reference_id,
+             status, created_at, posted_at)
+        VALUES
+            ('20000000-0000-4000-8000-000000000003',
+             'test:currency-mismatch', 'currency-mismatch-001', 'test',
+             '30000000-0000-4000-8000-000000000003', 'draft', now(), NULL);
+
+        INSERT INTO wallet.ledger_entries
+            (entry_id, transaction_id, account_id, side, amount_minor, currency_code, created_at)
+        VALUES
+            ('40000000-0000-4000-8000-000000000004',
+             '20000000-0000-4000-8000-000000000003',
+             '10000000-0000-4000-8000-000000000001', 'debit', 100, 'EUR', now()),
+            ('40000000-0000-4000-8000-000000000005',
+             '20000000-0000-4000-8000-000000000003',
+             '10000000-0000-4000-8000-000000000001', 'credit', 100, 'EUR', now());
+
+        UPDATE wallet.ledger_transactions
+           SET status = 'posted', posted_at = now()
+         WHERE id = '20000000-0000-4000-8000-000000000003';
+
+        SET CONSTRAINTS ALL IMMEDIATE;
+        RAISE EXCEPTION 'Expected account currency mismatch failure';
+    EXCEPTION
+        WHEN check_violation THEN NULL;
+    END;
+END;
+$;
+
+DO $
 BEGIN
     BEGIN
         INSERT INTO wallet.ledger_transactions
