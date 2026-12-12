@@ -9,6 +9,8 @@ English documentation translated and organized from the living [Google Docs sour
 - [Product, Technical and Launch Decision Register](DECISION-REGISTER.md)
 - [Documentation Completion and Implementation Readiness](DOCUMENTATION-READINESS.md)
 - [Source-to-GitHub Reconciliation Report](00-SOURCE-RECONCILIATION.md)
+- [Implementation Closure Pack — Decisions and Approval Records](09-IMPLEMENTATION-CLOSURE/01-decisions-and-approval-pack.md)
+- [Acceptance and Evidence Matrix](09-IMPLEMENTATION-CLOSURE/02-acceptance-and-evidence-matrix.md)
 
 ## 01 — Foundation
 - [01. Project Overview](01-FOUNDATION/01-project-overview.md)
@@ -35,6 +37,10 @@ English documentation translated and organized from the living [Google Docs sour
 - [16.5–16.11. Canonical PostgreSQL Table Catalog](05-DATA-ENGINEERING/03-canonical-table-catalog.md)
 - [16.3–37.2. Table-Level Schema Specification Register](05-DATA-ENGINEERING/06-table-level-schema-specification-register.md)
 - [27–28, 37.8–37.9. Wallet, Finance and Revenue Controls](05-DATA-ENGINEERING/07-wallet-finance-and-revenue-controls.md)
+- [Proposed PostgreSQL Foundation Migration](../apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql)
+- [PostgreSQL Foundation Migration Tests](../apps/api/prisma/tests/0001_platform_foundation.test.sql)
+- [OpenAPI 3.1 Core API Contract](../packages/contracts/openapi/openapi.yaml)
+- [CloudEvents JSON Schemas](../packages/contracts/events/platform-events.schema.json)
 - [17–23. Runtime, API, Security, Performance, Testing, DevOps and i18n](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md)
 
 ## 06 — Platform Systems
