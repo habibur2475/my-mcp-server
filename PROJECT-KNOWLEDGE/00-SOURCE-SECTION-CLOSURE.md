@@ -31,9 +31,9 @@
 | 20 | Performance | [Runtime/API specification](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md); [Production operations](07-IMPLEMENTATION/03-production-operations-dr-and-capacity-specification.md) | SOURCE-PARITY REVIEWED |
 | 21 | Testing | [Runtime/API specification](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md); [UI state and acceptance tests](07-IMPLEMENTATION/02-ui-state-and-acceptance-test-specification.md) | SOURCE-PARITY REVIEWED |
 | 22 | DevOps | [Runtime/API specification](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md); [Production operations](07-IMPLEMENTATION/03-production-operations-dr-and-capacity-specification.md) | SOURCE-PARITY REVIEWED |
-| 23 | Internationalization | [Runtime/API specification](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md) | PENDING SOURCE-PARITY REVIEW |
-| 24–25 | Ports & Adapters and module lifecycle | [Ports, modules and ecosystem](06-PLATFORM-SYSTEMS/01-ports-modules-ecosystem.md) | PENDING SOURCE-PARITY REVIEW |
-| 26 | Ecosystem | [Ports, modules and ecosystem](06-PLATFORM-SYSTEMS/01-ports-modules-ecosystem.md) | PENDING SOURCE-PARITY REVIEW |
+| 23 | Internationalization | [Runtime/API specification](05-DATA-ENGINEERING/02-runtime-api-security-performance-devops.md) | SOURCE-PARITY REVIEWED |
+| 24–25 | Ports & Adapters and module lifecycle | [Ports, modules and ecosystem](06-PLATFORM-SYSTEMS/01-ports-modules-ecosystem.md) | SOURCE-PARITY REVIEWED |
+| 26 | Ecosystem | [Ports, modules and ecosystem](06-PLATFORM-SYSTEMS/01-ports-modules-ecosystem.md) | SOURCE-PARITY REVIEWED |
 | 27–28 | Revenue and economy | [Revenue, wallet and economy](06-PLATFORM-SYSTEMS/02-revenue-wallet-economy.md); [Wallet/finance controls](05-DATA-ENGINEERING/07-wallet-finance-and-revenue-controls.md) | PENDING SOURCE-PARITY REVIEW |
 | 29 | Roles and permissions | [Roles/navigation/branding/ads](06-PLATFORM-SYSTEMS/03-roles-navigation-branding-ads-additional.md); [Authorization](06-PLATFORM-SYSTEMS/06-authorization-access-control-specification.md) | PENDING SOURCE-PARITY REVIEW |
 | 30–33 | Navigation, branding, ads and additional systems | [Roles/navigation/branding/ads](06-PLATFORM-SYSTEMS/03-roles-navigation-branding-ads-additional.md) | PENDING SOURCE-PARITY REVIEW |
