@@ -3,7 +3,7 @@
 > The central navigation map for the project's documentation. Use this file to find the authoritative specification for a subject.
 
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
-**Documentation version:** 3.3  
+**Documentation version:** 3.4  
 **Current phase:** Planning and architecture
 
 ## How to Use This Index
@@ -60,7 +60,7 @@ System structure, technology choices, application layers, module boundaries, and
 | [Monorepo and Folder Tree](02-PROJECT-ARCHITECTURE/04-monorepo-and-folder-tree.md) | Repository organization, workspace boundaries, and folder structure | Placeholder |
 | [Frontend Architecture](02-PROJECT-ARCHITECTURE/05-frontend-architecture.md) | Frontend application structure, routing, state, and UI boundaries | Placeholder |
 | [Backend Architecture](02-PROJECT-ARCHITECTURE/06-backend-architecture.md) | Backend layers, modules, services, and API boundaries | Placeholder |
-| [Platform Core](02-PROJECT-ARCHITECTURE/07-platform-core.md) | Shared kernel and platform-level capabilities | Placeholder |
+| [Platform Core](02-PROJECT-ARCHITECTURE/07-platform-core.md) | Platform kernel, application shell, shared capability ownership, module registry, dependency boundaries, and integration governance | Populated — Draft |
 | [Module Boundaries](02-PROJECT-ARCHITECTURE/08-module-boundaries.md) | Module ownership, dependencies, and integration rules | Placeholder |
 | [Cross-Module Capabilities](02-PROJECT-ARCHITECTURE/10-cross-module-capabilities.md) | Shared capabilities across modules, including creator participation and monetization boundaries | Draft — architecture guidance |
 | [Scalability and Capacity](02-PROJECT-ARCHITECTURE/09-scalability-and-capacity.md) | Workload modelling, scaling strategy, and capacity validation | Placeholder |
