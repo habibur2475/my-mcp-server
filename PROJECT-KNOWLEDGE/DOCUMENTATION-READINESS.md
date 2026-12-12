@@ -29,7 +29,7 @@ The working-branch audit recorded the following structural results. The latest u
 | Page Catalog | 12 category files; 483 rows; 483 unique Page IDs; no duplicate IDs; TP001–TP483 sequence has no gaps | Structural integrity does not prove every row is semantically identical to the source |
 | Page traceability | 483 Page IDs in the Page-to-API/Permission/UI-State register | Exact operation contracts, permission IDs and executed tests remain open |
 | API capability map | 483 Page IDs; ID set matches the traceability register | Capability descriptions are not OpenAPI contracts |
-| Database catalog | 149 source table names represented, plus 3 Section 37.2 supporting records; 152 unique rows total | Not executable DDL; field/constraint parity and migration details remain open |
+| Database catalog | 149 source table names represented, plus 3 Section 37.2 supporting records; 152 unique rows total | Not executable DDL; unspecified defaults/constraints/indexes, owner approval and migration evidence remain open |
 | Permission catalogue | Five source-defined permission examples retained | Full action-level permission catalogue is not yet approved |
 | Master Index | 37 relative links checked and resolving in the recorded audit | Recheck after subsequent edits |
 | Freelancing | No separate Freelancing module/page family; gigs remain under Jobs | Preserve this boundary in future edits |
