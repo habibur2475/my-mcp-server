@@ -1,5 +1,6 @@
 -- Run only against a disposable PostgreSQL database after applying:
 --   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql
+--   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f apps/api/prisma/migrations/20261212000200_domain_catalog/migration.sql
 -- Then run:
 --   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f apps/api/prisma/tests/0001_platform_foundation.test.sql
 -- This fixture rolls back its data. It is NOT execution evidence until a real run is attached.
@@ -248,6 +249,107 @@ BEGIN
         RAISE EXCEPTION 'Expected reconciliation run foreign-key failure';
     EXCEPTION
         WHEN foreign_key_violation THEN NULL;
+    END;
+END;
+$test$;
+
+
+DO $test$
+BEGIN
+    INSERT INTO wallet.ledger_transactions
+        (id, idempotency_scope, idempotency_key, reference_type, reference_id,
+         status, created_at, posted_at)
+    VALUES
+        ('20000000-0000-4000-8000-000000000005',
+         'test:immutable-entry', 'immutable-entry-001', 'test',
+         '30000000-0000-4000-8000-000000000005', 'draft', now(), NULL);
+
+    INSERT INTO wallet.ledger_entries
+        (entry_id, transaction_id, account_id, side, amount_minor, currency_code, created_at)
+    VALUES
+        ('40000000-0000-4000-8000-000000000007',
+         '20000000-0000-4000-8000-000000000005',
+         '10000000-0000-4000-8000-000000000001', 'debit', 50, 'USD', now());
+
+    BEGIN
+        UPDATE wallet.ledger_entries
+           SET memo = 'not-allowed'
+         WHERE entry_id = '40000000-0000-4000-8000-000000000007';
+        RAISE EXCEPTION 'Expected draft-entry update to fail';
+    EXCEPTION
+        WHEN object_not_in_prerequisite_state THEN NULL;
+    END;
+
+    BEGIN
+        DELETE FROM wallet.ledger_entries
+         WHERE entry_id = '40000000-0000-4000-8000-000000000007';
+        RAISE EXCEPTION 'Expected draft-entry delete to fail';
+    EXCEPTION
+        WHEN object_not_in_prerequisite_state THEN NULL;
+    END;
+END;
+$test$;
+
+DO $test$
+BEGIN
+    INSERT INTO commerce.inventory_movements
+        (id, store_id, warehouse_id, variant_id, quantity_delta, reason,
+         reference_type, reference_id, occurred_at)
+    VALUES
+        ('60000000-0000-4000-8000-000000000001',
+         '61000000-0000-4000-8000-000000000001',
+         '62000000-0000-4000-8000-000000000001',
+         '63000000-0000-4000-8000-000000000001',
+         1, 'test', 'test', '64000000-0000-4000-8000-000000000001', now());
+
+    BEGIN
+        UPDATE commerce.inventory_movements
+           SET quantity_delta = 2
+         WHERE id = '60000000-0000-4000-8000-000000000001';
+        RAISE EXCEPTION 'Expected inventory movement immutability failure';
+    EXCEPTION
+        WHEN object_not_in_prerequisite_state THEN NULL;
+    END;
+
+    INSERT INTO platform.audit_logs
+        (occurred_at, event_id, action, target_type, details_json)
+    VALUES
+        (now(), '70000000-0000-4000-8000-000000000001',
+         'test', 'test', '{}'::jsonb);
+
+    BEGIN
+        UPDATE platform.audit_logs
+           SET action = 'changed'
+         WHERE event_id = '70000000-0000-4000-8000-000000000001';
+        RAISE EXCEPTION 'Expected audit log append-only failure';
+    EXCEPTION
+        WHEN object_not_in_prerequisite_state THEN NULL;
+    END;
+END;
+$test$;
+
+DO $test$
+BEGIN
+    INSERT INTO billing.subscriptions
+        (id, owner_user_id, owner_organization_id, plan_id, status,
+         current_period_start, current_period_end)
+    VALUES
+        ('80000000-0000-4000-8000-000000000001',
+         '81000000-0000-4000-8000-000000000001', NULL,
+         '82000000-0000-4000-8000-000000000001', 'active',
+         now(), now() + interval '1 month');
+
+    BEGIN
+        INSERT INTO billing.subscriptions
+            (id, owner_user_id, owner_organization_id, plan_id, status,
+             current_period_start, current_period_end)
+        VALUES
+            ('80000000-0000-4000-8000-000000000002',
+             NULL, NULL, '82000000-0000-4000-8000-000000000001', 'active',
+             now(), now() + interval '1 month');
+        RAISE EXCEPTION 'Expected subscription exactly-one-owner check failure';
+    EXCEPTION
+        WHEN check_violation THEN NULL;
     END;
 END;
 $test$;
