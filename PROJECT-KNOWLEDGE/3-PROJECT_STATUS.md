@@ -155,7 +155,7 @@ The following documents still require drafting, review, and approval:
 
 - Project Foundation: the User Journey is drafted and awaits review/approval. Vision and Scope, Requirements, and Business Model are also drafted and await review/approval.
 - Project Architecture: System Architecture, Technology Stack, and Infrastructure are drafted and await review/approval. Monorepo structure, frontend, backend, platform core, module boundaries, and scalability remain pending.
-- Platform Core: Authentication and Users, Roles and Permissions, Organization and Tenancy, Notification System, Messaging System, and Search and Discovery are drafted and await review/approval. Shared Platform Core specifications are drafted through Workflow and Automation; Shared Platform Services remains pending.
+- Platform Core: Authentication and Users, Roles and Permissions, Organization and Tenancy, Notification System, Messaging System, and Search and Discovery are drafted and await review/approval. Shared Platform Core specifications are drafted through Shared Platform Services; all nine Platform Core specification files now contain Draft content.
 - Business Modules: Social, Forum, Jobs, E-commerce, and other modules may integrate the shared Messaging System through registered context contracts; their individual specifications remain pending.
 - Business Modules: social, quiz, forum, blog, jobs, ads, e-commerce, stock media, and tools; plus complete specifications for Learning and Freelance Marketplace. These modules may integrate the shared Messaging System through approved context contracts.
 - Data and API: database architecture, schema, migrations, data ownership, API contracts, events, and integrations.
