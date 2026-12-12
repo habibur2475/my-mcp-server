@@ -173,7 +173,7 @@ A file existing in GitHub does not mean its content is approved or implemented.
 
 ## 10. Important Current-State Note
 
-The repository contains three populated root guidance documents, five populated Project Foundation documents, two initial business-module scope charters, four populated architecture documents, four populated Platform Core specifications (Authentication and Users; Roles and Permissions; Organization and Tenancy; Messaging and Notifications), one populated Security and Admin specification (Security Architecture), and five populated Infrastructure and DevOps specifications (Server and Runtime; Caching and Queues; Networking and CDN; Deployment and CI/CD; Backup and Disaster Recovery). These substantive draft documents are not approved specifications. The remaining 58 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
+The repository contains three populated root guidance documents, five populated Project Foundation documents, two initial business-module scope charters, four populated architecture documents, four populated Platform Core specifications (Authentication and Users; Roles and Permissions; Organization and Tenancy; Messaging and Notifications), one populated Security and Admin specification (Security Architecture), and six populated Infrastructure and DevOps specifications (Server and Runtime; Caching and Queues; Networking and CDN; Deployment and CI/CD; Monitoring and Observability; Backup and Disaster Recovery). These substantive draft documents are not approved specifications. The remaining 57 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
 
 ---
 
