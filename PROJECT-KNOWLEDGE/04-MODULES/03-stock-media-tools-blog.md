@@ -13,12 +13,12 @@ An asset marketplace with Free and Premium tiers. Supported asset types: Photos;
 - Licensing: Free (Attribution), Standard, Extended and Editorial. Each download receives a PDF License Certificate.
 
 ### Advanced capabilities
-- Visual Search by uploaded image; similar assets using CLIP embedding and pgvector/OpenSearch k-NN; color and semantic text search.
-- AI tagging/metadata extraction (title, tags, category and color) is an optional Python capability.
+- Visual Search by uploaded image; similar assets using CLIP embeddings and pgvector/OpenSearch k-NN; color and semantic text search. These are later capabilities: pgvector/OpenSearch and their supporting runtime are not Phase 0/1 dependencies and require a demonstrated search need, measurable acceptance criteria and ADR.
+- AI tagging/metadata extraction (title, tags, category and color) is an optional later capability. Do not add a Python/ML runtime in Phase 0/1; require an approved model/provider, data-handling and privacy review, evaluation, measurable benefit and ADR.
 - Upload pipeline: presigned multipart upload → virus scan → format/quality check → duplicate detection (perceptual hash) → AI/human review queue → publish. Generate watermarked previews and thumbnails automatically.
 - Secure delivery: signed, expiring download URL; originals stay in private buckets; hotlink protection.
 - Credits/download limits: daily Free limit; subscription monthly credits; pay-per-asset; Team/Enterprise seats.
-- AI Generation Studio: text-to-image/vector/edit, background removal, upscale and variations, credit-based. Respect training opt-out and AI disclosure.
+- AI Generation Studio: text-to-image/vector/edit, background removal, upscale and variations, credit-based. This is a later, separately approved provider integration; respect training opt-out and AI disclosure, and do not assume it is part of the Phase 0/1 stack.
 - Legal/trust: model/property releases, copyright/DMCA workflow, content fingerprinting, trademark/logo detection, contributor KYC and tax form.
 - Contributor growth: views/downloads/revenue per asset, trending keyword insights, contributor commission tiers, bulk upload (SFTP/API) and collection promotion.
 - Integrations: Figma/Canva/Photoshop plugins, public API/API key (Developer Plan), social share and portfolio links.

@@ -9,7 +9,7 @@
 
 ## 6.2 Technical implementation
 
-- **Module Registry:** Each module registers itself through a configuration object containing: id, label, icon, route, bottomNav[], permissions, and featureFlag. Adding a module should require one configuration file, not changes to Shell code.
+- **Module Registry:** Each module registers itself through a configuration object containing: id, label, icon, route, bottomNav[], permissions, and featureFlag. Gig discovery, provider profiles and gig-order workflows are registered within the Jobs module manifest and route namespace; Buyer and Freelancer are transaction/capability contexts inside Jobs, not separate modules. Adding a module should require one configuration file, not changes to Shell code.
 - **Tab Bar:** Use CSS overflow-x: auto and scroll-snap-type: x proximity. Automatically center the active tab. Use dnd-kit for customization.
 - Save tab customization in user_preferences.tab_layout (JSONB).
 - Use route prefetching and module-level code splitting so tab changes feel immediate.
@@ -26,9 +26,11 @@
 
 ## 6.4 Design system
 
+> **Cross-section alignment:** Section 5 defines `packages/ui-core` and `packages/ui-web`; this section uses those canonical package names rather than the older generic `packages/ui` label.
+
 - **Design tokens:** Color, spacing (4px grid), radius, shadow, and typography through CSS variables. Support Light, Dark, and High-contrast themes.
 - **Fonts:** UI = Inter; headings = Plus Jakarta Sans; fallback = Noto Sans family (Bengali, Arabic, Devanagari, etc.). Use font-display: swap.
-- **Component library (packages/ui):** Button, Input, Select, Modal, Drawer, Toast, Tabs, Card, Ads Card, Avatar, Badge, Skeleton, Table, DataGrid, Chart, RichTextEditor, ImageUploader, InfiniteList, EmptyState, and ErrorState.
+- **Component library:** Place shared React DOM components in `packages/ui-web` and design tokens/platform-neutral primitives in `packages/ui-core`, matching Section 5. The UI component set includes Button, Input, Select, Modal, Drawer, Toast, Tabs, Card, Ads Card, Avatar, Badge, Skeleton, Table, DataGrid, Chart, RichTextEditor, ImageUploader, InfiniteList, EmptyState, and ErrorState.
 - **All lists:** Provide Skeleton Loading, Infinite Scroll/Virtualization, Empty State, and Error + Retry states.
 - **i18n:** English by default; Bengali, Hindi, Arabic, Spanish, etc. are optional. Use next-intl plus Translation Management. Be RTL-ready and localize dates, numbers, and currencies.
 - **PWA:** Installable, Offline Fallback, and Web Push.

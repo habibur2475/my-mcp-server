@@ -40,7 +40,7 @@ The durations below are estimates from the source, not delivery commitments. Pha
 | Building all modules simultaneously causes scope creep | Phase-based release and MVP-first delivery |
 | Copyright/DMCA and payment legal complexity | Review queue, DMCA policy, Contributor KYC; start with original/verified content |
 | Multiple languages increase complexity | Strict language policy and shared contracts |
-| Moderation and spam | Report + rate limit + AI filter from the beginning |
+| Moderation and spam | Report + rate limit from the first public release; AI-based filtering only after a later approved feature, privacy/bias review, evaluation, measurable benefit and ADR (not a Phase 0/1 Python/ML dependency) |
 | Cost growth | Caching only when justified, CDN, autoscaling and cost dashboard |
 
 The roadmap and estimates are source planning assumptions. They do not override the conditional/OPEN gates in Section 37.

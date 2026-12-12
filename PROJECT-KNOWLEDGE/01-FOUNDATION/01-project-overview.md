@@ -32,4 +32,8 @@ Build one website that brings together social media, quizzes, forums, e-commerce
 
 ## Scope note
 
-The source refers to “eight modules” while listing Social, Messenger, Quiz, Forum, E-Commerce, Jobs, Stock Media, Blog, and Tools. This wording is retained from the source rather than silently redefining the module count.
+The source describes the platform as having “eight modules” but its enumerated list contains nine names: Social, Messenger, Quiz, Forum, E-Commerce, Jobs, Stock Media, Blog, and Tools. The inconsistency is retained verbatim in meaning; this translation does not silently remove a named capability or decide the canonical module count. See the architecture decision register before implementation.
+
+## Source provenance
+
+Translated against the uploaded **Documentation v4.0 (1).pdf**, whose internal title is **PROJECT_CONTEXT.md Version 4.2** (117 pages). The filename and internal version label differ; the internal title is recorded without renaming the source.

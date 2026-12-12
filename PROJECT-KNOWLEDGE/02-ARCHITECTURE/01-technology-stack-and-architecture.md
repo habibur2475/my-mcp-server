@@ -14,7 +14,7 @@ Do not add a separate Envoy Gateway. Google Cloud Identity Platform handles sign
 
 | Area | Selection | Rationale / condition |
 |---|---|---|
-| Web | Next.js 16.5.1 (exact patch pin stated as verified on 2026-12-09; see Section 37.1) + React + strict TypeScript | SSR/streaming, SEO, and a large ecosystem |
+| Web | Next.js 16.5.1 (exact patch pin and 2026-12-09 verification date as stated by the source; not independently re-verified in this documentation pass; see Section 37.1) + React + strict TypeScript | SSR/streaming, SEO, and a large ecosystem |
 | Styling/UI | Tailwind CSS + Radix/shadcn + design tokens | Fast development, accessibility, reuse |
 | Data fetching | TanStack Query + Zod + generated OpenAPI client | Type safety and simpler caching |
 | Mobile | Responsive web/PWA first; React Native (Expo) only after mobile demand is validated | Code reuse |
@@ -86,7 +86,7 @@ PLATFORM KERNEL (NestJS)
         |
 Module Contract: Manifest + Events + Public API
         |
-  Social | Quiz | Forum | Shop | Jobs | Stock Media | Tools
+  Social | Quiz | Forum | Shop | Jobs | Stock Media | Blog | Tools
   (NestJS modules; Go/Python workers only after measured need)
         |
 PORTS (interfaces)
@@ -108,6 +108,10 @@ DATA
   - pgvector / Redis / ClickHouse only after measured need
 ```
 
+### Diagram scope note
+
+The source lists Messenger alongside the product modules in Section 1, but the Section 5 monorepo module list does not define a separate Messenger module, while Sections 6–7 describe messaging/inbox as shared shell/platform capabilities. This document therefore does not invent a separate Messenger bounded context. Its final ownership boundary (Social module vs. shared messaging capability) remains an explicit architecture decision to settle before implementation.
+
 ## 4.1 NestJS module rules
 
 - Each module owns its schema, for example social.* and commerce.*. Do not directly join another module's tables.
@@ -124,4 +128,4 @@ Add DTO/validation (Zod or class-validator) and domain events as appropriate.
 
 ## Source-version note
 
-The uploaded file is named Documentation v4.0.docx, while its internal title identifies it as PROJECT_CONTEXT.md Version 4.2. Version references and exact technology versions above are reproduced from the document and have not been independently re-verified.
+This translation was checked against the uploaded **Documentation v4.0 (1).pdf** (117 pages), whose internal title identifies it as **PROJECT_CONTEXT.md Version 4.2**. The filename and internal title differ. Exact technology versions and dated verification statements are reproduced as source claims; they are not represented here as independently re-verified current vendor facts.

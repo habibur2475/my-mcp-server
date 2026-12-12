@@ -15,13 +15,17 @@ Selected production path: Cloudflare DNS/CDN/WAF → GKE Gateway API (GKE contro
 ### 17.3 Workload placement
 - Web/SSR: Node.js LTS container, Kubernetes Deployment, stateless; CDN for public/static assets.
 - Core API: Node.js LTS container, separate Kubernetes Deployment, NestJS + Fastify modular monolith, horizontal pods and bounded DB pool.
-- Async jobs: optional NestJS worker Deployment/pool only when a distinct background workload exists. PostgreSQL outbox first; Pub/Sub when decoupling is needed. Temporal/Go/Python only after measured complexity/performance need.
+- Async jobs: optional NestJS worker Deployment/pool only when a distinct background workload exists. PostgreSQL outbox first; Pub/Sub when decoupling is needed. Temporal/Go/Python only after measured complexity/performance need. Do not add KEDA as a dependency in the baseline.
 - State/data: private GCP services separate from app nodes; Cloud SQL PostgreSQL (asia-south2, private IP, regional HA) + private Cloud Storage. Other services are deferred until workload/metrics justify them.
 
 ### 17.4 Autoscaling and guardrails
-HPA replica bounds, CPU/custom metrics and node counts remain TBD until representative load tests, zone/quota checks and budget approval. Worker deployment does not exist until a distinct workload exists. GKE Cluster Autoscaler adds nodes for unschedulable Pods; cap maximums by CPU quota/budget. Cloud SQL resizing/read replicas require measured CPU, I/O, pool wait and replica lag; cap connections. Workloads need readiness, graceful shutdown and topology spread. Regional control-plane SLA is not application uptime.
+HPA replica bounds, CPU/custom metrics and node counts remain TBD until representative load tests, zone/quota checks and budget approval. Worker deployment does not exist until a distinct workload exists; derive its replica bounds and concurrency from load tests and worker SLO. Add Pub/Sub backlog/oldest-message-age metrics only when the approved worker SLO requires them, and set retry/concurrency caps and alerts from evidence. GKE Cluster Autoscaler adds nodes for unschedulable Pods; drain safely before scale-in and cap maximums by CPU quota/budget. Add a separate workload pool only when that workload is deployed. Cloud SQL resizing/read replicas require measured CPU, I/O, pool wait and replica lag; cap connections. No HPA applies to Cloud SQL.
 
-### 17.5 Official references recorded in the source
+### 17.5 Production guardrails
+
+Every workload needs readiness checks, graceful shutdown and topology spread across eligible approved zones. Before production, verify Delhi region/zone/quota availability, Cloud SQL regional HA, the Cloudflare/GCP edge path, all-in GKE/VM/Cloud SQL/load-balancer/egress/observability cost, Dhaka RTT, representative load tests, failover and restore drills. The GKE regional control-plane SLA is a provider service-specific term, not an application uptime guarantee. No fixed total cost, application capacity or application SLO is assumed.
+
+### 17.6 Official references recorded in the source
 - GKE Gateway API: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/gateway-api
 - Kubernetes HPA: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
 - GKE Cluster Autoscaler: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-autoscaler
@@ -29,7 +33,23 @@ HPA replica bounds, CPU/custom metrics and node counts remain TBD until represen
 - Identity Platform: https://docs.cloud.google.com/identity-platform/docs
 - Cloud Monitoring: https://docs.cloud.google.com/monitoring/docs/collect-metrics-overview
 - GKE regional clusters: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/regional-clusters
+- Compute machine families and Delhi zones: https://docs.cloud.google.com/compute/docs/general-purpose-machines and https://docs.cloud.google.com/compute/docs/regions-zones
+- GKE pricing/SLA: https://cloud.google.com/kubernetes-engine/pricing
+- Ingress-NGINX retirement notice: https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/
 - Cloud SQL HA: https://docs.cloud.google.com/sql/docs/postgres/high-availability
+
+### 17.7 Runtime versions, dependency pins and migration authority
+The source records the following release-time baseline as verified on **09 Dec 2026**; these are dated source decisions, not permanent claims about the latest available versions:
+
+- **Next.js:** exact source pin is **16.5.1**, with the patch version pinned in `pnpm-lock.yaml`. Recheck the official release and security advisories at release freeze. The source explicitly says not to use Canary/RC in production and requires an affected production deployment to be tested and upgraded to a patched 16.5.x release before production sign-off when a relevant security patch is released.
+- **PostgreSQL on Cloud SQL:** selected major version is **18**. Capture the active provider-supported minor/maintenance version in the deployment inventory; Cloud SQL may apply minor maintenance updates. PostgreSQL 19 is not selected for Cloud SQL in this source baseline because the source's 03 Dec 2026 Cloud SQL support check did not list it. A future major-version change requires a compatibility, extension, migration, backup/restore and load-test ADR.
+- **ORM and migration authority:** Prisma + Prisma Migrate is the single selected ORM/migration path. Review generated SQL. Do not introduce TypeORM or Atlas as a parallel migration path.
+- **Other exact patches:** Prisma, React, NestJS, Node.js and pnpm compatible patch versions must be verified against official compatibility information during repository bootstrap and pinned in the lockfile. This document does not invent unverified patch numbers.
+- **Container images:** pin base images by immutable digest and define a security-patch/upgrade policy with rollback testing in CI.
+- **Release evidence:** record the verification date, official source, lockfile/container digest, compatibility test result and approving owner. Recheck at release freeze; a dated source pin is not a substitute for current security review.
+
+### 17.8 Conditional technology activation
+The source's conditional-only list remains gated: Redis/Memorystore, Pub/Sub broker (PostgreSQL outbox first), OpenSearch, ClickHouse, Temporal, pgvector, Go/Python services, separate worker pools and additional analytics/observability systems. A proposal must identify the concrete feature or measured bottleneck, owner, acceptance test, cost/security/privacy impact and ADR before activation. A package appearing in a future design discussion does not authorize adding it to Phase 0/1.
 
 ## 18. API Design
 - REST with OpenAPI 3.1 at /api/v1/<module>/<resource>; realtime via WebSocket/SSE.

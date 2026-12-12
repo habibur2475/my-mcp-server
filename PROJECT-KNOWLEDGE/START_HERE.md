@@ -1,8 +1,29 @@
 # Project Knowledge — Start Here
 
-This folder contains the English, topic-organized edition of the living Google Docs source, **PROJECT_CONTEXT.md Version 4.2**. The checked-in DOCX is retained as a reference snapshot; its filename says v4.0, while its internal title says v4.2.
+This folder contains the English, topic-organized edition of the living source document **PROJECT_CONTEXT.md Version 4.2**.
 
-> **Source of truth:** [Super Platform — Product & Technical Documentation (Google Docs)](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit). Check this live document for updates before using this translated edition as an implementation baseline.
+> **Current review snapshot:** Uploaded `Documentation v4.0 (1).pdf` (117 pages; internal title/version `PROJECT_CONTEXT.md v4.2`) is the source used for the current section-by-section pass. The checked-in `Documentation v4.0.docx` is an earlier repository reference snapshot. The [Google Docs source](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit) remains the living source pointer; its current contents were not independently fetched during this pass.
+
+## Current audit status
+
+The documentation has a substantial English baseline and a recorded structural audit. It is **not yet fully implementation-ready**. Read the [Documentation Completion and Implementation Readiness](DOCUMENTATION-READINESS.md) overview and the [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md) before treating any requirement as approved. Open decisions, external evidence gates and implementation evidence are explicitly tracked.
+
+## Current detailed specifications
+
+The following cross-cutting specifications have been added and are linked from the [Master Index](MASTER_INDEX.md):
+
+- [Domain Boundaries and Data Ownership](02-ARCHITECTURE/03-domain-boundaries-and-ownership.md)
+- [Database Table-Level Specification Register](05-DATA-ENGINEERING/06-table-level-schema-specification-register.md)
+- [API, Event and Webhook Contracts](05-DATA-ENGINEERING/05-api-event-webhook-contract-register.md)
+- [Wallet, Finance and Revenue Controls](05-DATA-ENGINEERING/07-wallet-finance-and-revenue-controls.md)
+- [Authorization and Access Control](06-PLATFORM-SYSTEMS/06-authorization-access-control-specification.md)
+- [Launch Compliance and Privacy Evidence](06-PLATFORM-SYSTEMS/07-launch-compliance-and-privacy-evidence-register.md)
+- [Organization, HRMS and LMS Conditional Workflows](04-MODULES/04-organization-hrms-lms-conditional-workflows.md)
+- [Trust & Safety, Moderation and Appeals](04-MODULES/05-trust-safety-moderation-and-appeals.md)
+- [UI State and Acceptance Tests](07-IMPLEMENTATION/02-ui-state-and-acceptance-test-specification.md)
+- [Production Operations, DR and Capacity](07-IMPLEMENTATION/03-production-operations-dr-and-capacity-specification.md)
+
+These documents define requirements and evidence gates. They do not claim implementation, test execution, legal/provider approval or production readiness.
 
 ## How to use this documentation
 
@@ -10,6 +31,7 @@ This folder contains the English, topic-organized edition of the living Google D
 2. Review [Design Principles](01-FOUNDATION/02-design-principles.md).
 3. Read the [Technology Stack and Architecture](02-ARCHITECTURE/01-technology-stack-and-architecture.md).
 4. Use the [Master Index](MASTER_INDEX.md) to navigate the documentation.
+5. Use [Documentation Readiness](DOCUMENTATION-READINESS.md) to see what is complete, what remains open, and what must be approved before implementation.
 
 ## Translation and fidelity policy
 
@@ -17,9 +39,9 @@ This folder contains the English, topic-organized edition of the living Google D
 - Requirements, numbers, examples, decisions, caveats, and cross-references are translated without intentionally changing their meaning.
 - Assumptions remain assumptions. Open decisions remain open; they are not filled with guesses.
 - Section numbering follows the source document wherever practical.
+- New technical decisions require evidence and a documented decision; do not silently replace source decisions.
 
-## Source and fidelity
+## Source
 
-- Authoritative living source: [Google Docs — PROJECT_CONTEXT.md v4.2](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit)
-- Checked-in reference snapshot: [Documentation v4.0.docx](../Documentation%20v4.0.docx). Its internal title identifies the content as PROJECT_CONTEXT.md Version 4.2; the filename is not the content version.
-- This repository edition is organized and translated documentation, not a byte-for-byte export. Open decisions and assumptions are preserved as such; it does not certify implementation, legal compliance, provider eligibility, or current third-party version status.
+- Original file: [Documentation v4.0.docx](../Documentation%20v4.0.docx)
+- Internal document title/version: PROJECT_CONTEXT.md Version 4.2
