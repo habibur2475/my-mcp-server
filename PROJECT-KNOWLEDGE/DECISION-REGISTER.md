@@ -1,12 +1,13 @@
 # Product, Technical and Launch Decision Register
 
 **Repository:** `habibur2475/my-mcp-server`  
-**Working branch:** `docs/reconcile-v4.2`  
 **Source baseline:** Uploaded `Documentation v4.0 (1).pdf` (117 pages; internal title/version: `PROJECT_CONTEXT.md v4.2`)  
 **Register date:** 2026-12-12  
 **Approval state:** No item in this register is approved merely by being listed here.
 
 ## 1. Purpose
+
+Recommended resolutions and the evidence/sign-off forms are maintained in [Implementation Closure Pack — Decisions and Approval Records](09-IMPLEMENTATION-CLOSURE/01-decisions-and-approval-pack.md). Those recommendations remain PROPOSED until the named owner records approval in this register.
 
 This register consolidates decisions, technical completion items, and launch gates already identified by the source-reconciliation and readiness documents. It is an action tracker, not a replacement for the detailed specifications linked below.
 
