@@ -1,7 +1,7 @@
 # Production Operations, Disaster Recovery and Capacity Specification
 
 **Status:** Operational requirements documented; all numeric SLO/RPO/RTO/capacity/budget targets remain OPEN pending business-impact analysis, measurement and approval.  
-**Sources:** Documentation v4.0.docx Sections 17, 20–22, 37.12–37.15 and 37.21.  
+**Sources:** uploaded Documentation v4.0 (1).pdf Sections 17, 20–22, 37.12–37.15 and 37.21.  
 **Architecture baseline:** GCP-first; regional GKE Standard target, private Cloud SQL regional HA, GCS, Cloudflare edge, Terraform, GitHub Actions, Artifact Registry, OpenTelemetry and GCP managed observability. Verify current provider capability, regional availability, quotas, pricing and terms before provisioning.
 
 ## 1. Operational principles
