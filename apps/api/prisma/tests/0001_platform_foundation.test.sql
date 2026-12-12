@@ -28,6 +28,17 @@ BEGIN
     END;
 
     BEGIN
+        INSERT INTO wallet.accounts
+            (id, owner_user_id, owner_organization_id, currency_code, status, created_at)
+        VALUES
+            ('10000000-0000-4000-8000-000000000003',
+             NULL, NULL, 'USD', 'active', now());
+        RAISE EXCEPTION 'Expected at-least-one-owner constraint failure';
+    EXCEPTION
+        WHEN check_violation THEN NULL;
+    END;
+
+    BEGIN
         INSERT INTO wallet.ledger_transactions
             (id, idempotency_scope, idempotency_key, reference_type, reference_id,
              status, created_at, posted_at)
@@ -82,6 +93,35 @@ BEGIN
            SET memo = 'must-not-change'
          WHERE entry_id = '40000000-0000-4000-8000-000000000001';
         RAISE EXCEPTION 'Expected posted-entry immutability failure';
+    EXCEPTION
+        WHEN object_not_in_prerequisite_state THEN NULL;
+    END;
+
+    BEGIN
+        DELETE FROM wallet.ledger_entries
+         WHERE entry_id = '40000000-0000-4000-8000-000000000001';
+        RAISE EXCEPTION 'Expected posted-entry delete immutability failure';
+    EXCEPTION
+        WHEN object_not_in_prerequisite_state THEN NULL;
+    END;
+
+    BEGIN
+        INSERT INTO wallet.ledger_entries
+            (entry_id, transaction_id, account_id, side, amount_minor, currency_code, created_at)
+        VALUES
+            ('40000000-0000-4000-8000-000000000006',
+             '20000000-0000-4000-8000-000000000001',
+             '10000000-0000-4000-8000-000000000001', 'debit', 1250, 'USD', now());
+        RAISE EXCEPTION 'Expected insert into posted transaction to fail';
+    EXCEPTION
+        WHEN object_not_in_prerequisite_state THEN NULL;
+    END;
+
+    BEGIN
+        UPDATE wallet.accounts
+           SET owner_user_id = '10000000-0000-4000-8000-000000000111'
+         WHERE id = '10000000-0000-4000-8000-000000000001';
+        RAISE EXCEPTION 'Expected wallet account owner immutability failure';
     EXCEPTION
         WHEN object_not_in_prerequisite_state THEN NULL;
     END;
@@ -194,6 +234,21 @@ BEGIN
     ) THEN
         RAISE EXCEPTION 'Expected draft transaction delete to succeed';
     END IF;
+END;
+$test$;
+
+DO $test$
+BEGIN
+    BEGIN
+        INSERT INTO wallet.reconciliation_items
+            (run_id, external_ref, currency_code, category, status)
+        VALUES
+            ('50000000-0000-4000-8000-000000000099',
+             'missing-run-item', 'USD', 'test', 'unmatched');
+        RAISE EXCEPTION 'Expected reconciliation run foreign-key failure';
+    EXCEPTION
+        WHEN foreign_key_violation THEN NULL;
+    END;
 END;
 $test$;
 
