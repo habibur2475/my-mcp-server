@@ -21,7 +21,18 @@ The approved high-level product and architecture reference is:
 
 Read that document before proposing product features, architecture changes, or implementation work.
 
-## 2. Read the Documentation in This Order
+## 2. AI Agent Instructions and Skills
+
+Repository-level AI instructions are in [AGENTS.md](../AGENTS.md). Compatible AI agents should read it before substantive work.
+
+Reusable project skills are stored under `.agents/skills/`:
+
+- [Project Knowledge Skill](../.agents/skills/project-knowledge/SKILL.md) — project context, source-of-truth rules, documentation workflow, architecture invariants, and verification.
+- [Skill Creator](../.agents/skills/skill-creator/SKILL.md) — creating, reviewing, improving, and evaluating reusable Agent Skills.
+
+Skill discovery depends on the AI product and agent host. These files do not guarantee automatic support in every AI tool. If a host does not load skills automatically, read the relevant `SKILL.md` directly.
+
+## 3. Read the Documentation in This Order
 
 1. [Project Overview](01-PROJECT-FOUNDATION/01-Project-Overview.md) — understand the product, principles, scope, and high-level architecture.
 2. [Vision and Scope](01-PROJECT-FOUNDATION/02-vision-and-scope.md) — understand product goals, boundaries, and exclusions.
@@ -33,7 +44,7 @@ Read that document before proposing product features, architecture changes, or i
 
 Do not treat an empty placeholder file as an approved specification.
 
-## 3. Documentation Authority
+## 4. Documentation Authority
 
 Use the following authority order when information appears inconsistent:
 
@@ -45,7 +56,7 @@ Use the following authority order when information appears inconsistent:
 
 A lower-authority source must not silently override a higher-authority decision. If two approved documents conflict, stop and raise the conflict for resolution. Do not guess.
 
-## 4. Mandatory Working Rules
+## 5. Mandatory Working Rules
 
 ### Before making a change
 
@@ -74,7 +85,7 @@ A lower-authority source must not silently override a higher-authority decision.
 - Report what changed, what was verified, and any remaining limitation.
 - Never claim that a feature, test, deployment, or capacity target is complete without evidence.
 
-## 5. Architecture Principles That Must Be Preserved
+## 6. Architecture Principles That Must Be Preserved
 
 - Build a modular monolith first; extract services only when evidence justifies it.
 - Keep the application shell independent of business-module logic.
@@ -87,7 +98,7 @@ A lower-authority source must not silently override a higher-authority decision.
 - Design for security, privacy, accessibility, observability, and maintainability from the beginning.
 - Treat the long-term concurrency objective as a capacity-planning target that requires workload modelling and load testing, not as a guaranteed capability.
 
-## 6. How to Add or Update a Specification
+## 7. How to Add or Update a Specification
 
 A specification should normally cover the sections relevant to its subject:
 
@@ -122,7 +133,7 @@ Where relevant, specifications must explicitly address:
 
 These are coverage requirements, not a decision to build every capability in the first release.
 
-## 7. Status Labels
+## 8. Status Labels
 
 Use these labels consistently in documentation and project tracking:
 
@@ -140,13 +151,13 @@ Use these labels consistently in documentation and project tracking:
 
 A file existing in GitHub does not mean its content is approved or implemented.
 
-## 8. Main Navigation
+## 9. Main Navigation
 
 - [Master Index](2-MASTER_INDEX.md)
 - [Project Status](3-PROJECT_STATUS.md)
 - [Project Overview](01-PROJECT-FOUNDATION/01-Project-Overview.md)
 
-## 9. Important Current-State Note
+## 10. Important Current-State Note
 
 The repository contains three populated root guidance documents, four populated Project Foundation documents, two initial business-module scope charters, and one draft architecture guidance document covering cross-module capabilities. The populated draft documents are not approved specifications. The remaining 72 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
 
