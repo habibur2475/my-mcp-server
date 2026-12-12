@@ -21,6 +21,8 @@ A documented requirement is not proof that it has been implemented, tested, lega
 
 ## 2. Verified documentation inventory
 
+The [Product, Technical and Launch Decision Register](DECISION-REGISTER.md) consolidates the owner decisions, engineering completion items, external-evidence requirements and launch blockers listed in this readiness report. It is an action tracker; it does not approve any item or replace the linked detailed specifications.
+
 The working-branch audit recorded the following structural results. The latest uploaded PDF is the source snapshot used for the current section-by-section pass; earlier DOCX and Google Docs references are retained as provenance, not substituted for this uploaded file:
 
 | Area | Verified result | Limitation |
