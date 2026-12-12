@@ -24,9 +24,11 @@ Read that document before proposing product features, architecture changes, or i
 ## 2. Read the Documentation in This Order
 
 1. [Project Overview](01-PROJECT-FOUNDATION/01-Project-Overview.md) — understand the product, principles, scope, and high-level architecture.
-2. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
-3. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
-4. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
+2. [Vision and Scope](01-PROJECT-FOUNDATION/02-vision-and-scope.md) — understand product goals, boundaries, and exclusions.
+3. [Requirements](01-PROJECT-FOUNDATION/03-requirements.md) — review the functional and non-functional requirements.
+4. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
+5. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
+6. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
 
 Do not treat an empty placeholder file as an approved specification.
 
@@ -145,7 +147,7 @@ A file existing in GitHub does not mean its content is approved or implemented.
 
 ## 9. Important Current-State Note
 
-The repository contains three populated root guidance documents, the Project Overview, two initial business-module scope charters, and one draft architecture guidance document covering cross-module capabilities. The two scope charters and architecture guidance are drafts, not complete or approved specifications. The remaining 75 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
+The repository contains three populated root guidance documents, three populated Project Foundation documents (including Vision and Scope and Requirements), two initial business-module scope charters, and one draft architecture guidance document covering cross-module capabilities. The requirements and other draft documents are not approved specifications. The remaining 73 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
 
 ---
 
