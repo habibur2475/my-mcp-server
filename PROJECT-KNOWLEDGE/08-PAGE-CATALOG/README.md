@@ -26,7 +26,7 @@ The current uploaded `Documentation v4.0 (1).pdf` was checked against the 12 Mar
 - Source Section 36 contains the original Page IDs `TP001–TP466`.
 - Source Section 37.4 adds `TP467–TP483` (17 append-only IDs).
 - The Markdown category files contain 483 unique Page IDs, with one catalog row per ID, no duplicate IDs and no missing/extra IDs against the complete source ID range.
-- This verifies Page ID inventory and sequence. The first 384 original rows (`TP001–TP384`, source PDF pages 61–95) have been visually checked for page name, route, feature and design content; source page labels were synchronized across the category catalog and both traceability maps. The remaining 82 original rows (`TP385–TP466`) still require the same semantic review. Keep Section 36 open until all rows are checked.
+- This verifies Page ID inventory and sequence. All 466 original rows (`TP001–TP466`, source PDF pages 61–103) have now been visually checked for page name, route, feature and design content. Source labels that had been normalized or expanded were corrected in the category catalog and synchronized across both traceability maps. The 17 Section 37.4 append-only additions (`TP467–TP483`) were separately checked against their source names and routes. All 483 IDs are present exactly once, with no missing or extra IDs.
 
 ## Source accuracy
 
