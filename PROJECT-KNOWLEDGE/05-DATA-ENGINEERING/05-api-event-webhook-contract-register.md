@@ -1,6 +1,6 @@
 # API, Event and Webhook Contract Readiness Register
 
- > **Status: PARTIAL / PROPOSED CONTRACT ARTIFACTS ADDED.** This register translates Documentation v4.0 Sections 18, 19 and 37.3 into reviewable requirements. The checked-in OpenAPI and event schemas are proposed baselines; they are not owner-approved, generated from the final Zod source, or implemented.
+> **Status: PARTIAL / PROPOSED CONTRACT ARTIFACTS ADDED.** This register translates Documentation v4.0 Sections 18, 19 and 37.3 into reviewable requirements. The checked-in OpenAPI and event schemas are proposed baselines; they are not owner-approved, generated from the final Zod source, or implemented.
 
 ## 1. Contract sources and schema governance
 
@@ -304,6 +304,6 @@ Test execution is implementation evidence and cannot be marked complete in a doc
 
 ## 19. Checked-in contract artifacts
 
-- [OpenAPI 3.1 core API baseline](../../../../packages/contracts/openapi/openapi.yaml) defines the five source endpoint examples plus the generic incoming provider-webhook route. It is PROPOSED, not a complete 483-page API inventory. The payout operation is explicitly BLOCKED by GATE-002.
-- [CloudEvents event JSON Schemas](../../../../packages/contracts/events/platform-events.schema.json) define the five source event examples with minimal identifier/state payloads. Payload field choices, owners, PII class, replay and compatibility still require event-owner approval.
+- [OpenAPI 3.1 core API baseline](../../packages/contracts/openapi/openapi.yaml) defines the five source endpoint examples plus the generic incoming provider-webhook route. It is PROPOSED, not a complete 483-page API inventory. The payout operation is explicitly BLOCKED by GATE-002.
+- [CloudEvents event JSON Schemas](../../packages/contracts/events/platform-events.schema.json) define the five source event examples with minimal identifier/state payloads. Payload field choices, owners, PII class, replay and compatibility still require event-owner approval.
 - Contract tests and generated TypeScript/Zod artifacts do not yet exist. The [Acceptance and Evidence Matrix](../09-IMPLEMENTATION-CLOSURE/02-acceptance-and-evidence-matrix.md) defines the required cases; all are NOT RUN.
