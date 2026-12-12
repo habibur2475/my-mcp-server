@@ -1,21 +1,22 @@
 # Acceptance and Evidence Matrix
 
-**Status:** Test cases defined; execution evidence NOT RUN. This document must never be used to claim a passing test without a linked run artifact.
+**Status:** Partial execution evidence recorded. Passing CI applies only to the SQL and contract checks listed below; all other tests remain NOT RUN until separately evidenced.
 
 ## 1. Current verification boundary
 
-The GitHub Actions workflow `.github/workflows/contract-and-migration-checks.yml` completed successfully for commit `7fc77244aa22cffa7737985084cdbefab3d56479` (run [48919375824](https://github.com/habibur2475/my-mcp-server/actions/runs/48919375824)). It applied the migration, verified that a second application is rejected, and ran the database invariant tests on PostgreSQL 16, 17 and 18. OpenAPI 3.1 validation and JSON Schema structural validation also passed. The application runtime, deployed environment and production-like staging environment are still absent. API runtime, event consumer, webhook adapter, UI, load, penetration, accessibility, DR, legal and Finance tests remain NOT RUN.
+The GitHub Actions workflow `.github/workflows/contract-and-migration-checks.yml` completed successfully for both migration files and the contract schemas in [run 48920556802](https://github.com/habibur2475/my-mcp-server/actions/runs/48920556802). It applied both SQL migrations, verified duplicate-application rejection for the foundation migration, verified exact DDL coverage of all 152 canonical tables, and ran SQL invariant tests on PostgreSQL 16, 17 and 18. OpenAPI 3.1 and event JSON Schema structural validation also passed. The application runtime, deployed environment and production-like staging environment are still absent. API runtime, event delivery, provider webhook signatures, UI, load, penetration, accessibility, DR, legal and Finance tests remain NOT RUN.
 
 ## 2. Database migration test cases
 
 Run the SQL test file after applying the migration to a disposable PostgreSQL instance matching the approved target major version:
 
-- Migration: apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql
+- Migration 1: apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql
+- Migration 2: apps/api/prisma/migrations/20261212000200_domain_catalog/migration.sql
 - Test: apps/api/prisma/tests/0001_platform_foundation.test.sql
 
 | Test ID | Scenario | Expected result | Status |
 |---|---|---|---|
-| DB-001 | Create platform and wallet schemas/tables on an empty database | Migration applies without error | PASS — CI, PostgreSQL 16/17/18 |
+| DB-001 | Apply both migrations to an empty database | All 152 canonical tables created without SQL error | PASS — CI run 48920556802, PostgreSQL 16/17/18 |
 | DB-002 | Duplicate webhook provider_code + provider_event_id | Unique constraint rejects duplicate | PASS — CI, PostgreSQL 16/17/18 |
 | DB-003 | Duplicate idempotency scope + key | Primary key rejects duplicate | PASS — CI, PostgreSQL 16/17/18 |
 | DB-004 | Create a wallet account with exactly one owner | Insert succeeds | PASS — CI, PostgreSQL 16/17/18 |
@@ -27,10 +28,14 @@ Run the SQL test file after applying the migration to a disposable PostgreSQL in
 | DB-010 | Add a new entry to an already-posted transaction | Immutability trigger rejects insert | PASS — CI, PostgreSQL 16/17/18 |
 | DB-011 | Change a wallet account owner/currency after ledger activity | Account identity immutability trigger rejects update | PASS — owner and currency tested in CI, PostgreSQL 16/17/18 |
 | DB-012 | Reconciliation item references a missing run | Foreign key rejects insert | PASS — CI, PostgreSQL 16/17/18 |
-| DB-013 | Re-run migration against a non-empty schema | Migration fails safely rather than silently hiding drift | PASS — duplicate apply rejected in CI, PostgreSQL 16/17/18 |
+| DB-013 | Re-run foundation migration against a non-empty schema | Migration fails rather than silently hiding drift | PASS — CI run 48920556802, PostgreSQL 16/17/18 |
 | DB-014 | Restore a backup containing these tables and validate constraints | Restore and consistency check succeed | NOT RUN |
+| DB-015 | Canonical catalog table names vs executable DDL | Exactly 152 unique catalog tables have one CREATE TABLE statement | PASS — CI run 48920556802 |
+| DB-016 | Draft and posted ledger-entry mutation attempts | UPDATE/DELETE rejected; entries can only be inserted into draft transactions | PASS — CI run 48920556802 |
+| DB-017 | Audit logs and inventory movements mutation attempts | Append-only triggers reject UPDATE/DELETE | PASS — CI run 48920556802 |
+| DB-018 | Subscription owner cardinality | Exactly one owner accepted; missing owner rejected | PASS — CI run 48920556802 |
 
-The migration includes explicit design assumptions for source-undefined nullability/defaults and selected checks. Those assumptions require Platform/DB review. The migration covers only the listed platform foundation and wallet/reconciliation tables; it does not implement the remaining catalog tables or prove the full 152-table schema migration-ready.
+The two migrations create all 152 catalog tables using the source-defined field list and explicit constraints. Fields marked NULL are nullable; unmarked fields are NOT NULL. No defaults, unlisted foreign keys, cascades or speculative indexes are invented. The catalog omits the role_id field declaration even though it appears in identity.role_permissions' composite primary key; the migration adds role_id UUID to satisfy that declared key and documents the correction. CI verifies syntax, table-name coverage and the listed invariants, but not data governance, ownership, query plans, Prisma parity or production suitability.
 
 The wallet DDL enforces balanced posted entries and immutability. It does not implement a Finance-approved chart of accounts, available-funds calculation, overdraft/negative-balance policy, payout provider, tax, fee rules or production posting authorization. GATE-002 remains BLOCKED.
 
@@ -38,10 +43,10 @@ The wallet DDL enforces balanced posted entries and immutability. It does not im
 
 | Test ID | Scenario | Result |
 |---|---|---|
-| CON-001 | Parse and validate OpenAPI 3.1 document | PASS — CI run 48919375824 |
+| CON-001 | Parse and validate OpenAPI 3.1 document | PASS — CI run 48920556802 |
 | CON-002 | Validate the event JSON Schema against JSON Schema Draft 2020-12 | PASS — CI run 48919375824 |
 
-These checks validate contract-document structure only. They do not prove API implementation behavior or that sample event payloads are emitted/consumed correctly. See the linked [CI run](https://github.com/habibur2475/my-mcp-server/actions/runs/48919375824).
+These checks validate contract-document structure only. They do not prove API implementation behavior or that sample event payloads are emitted/consumed correctly. See the linked [CI run](https://github.com/habibur2475/my-mcp-server/actions/runs/48920556802).
 
 ## 3. API contract tests
 
