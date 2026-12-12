@@ -332,7 +332,7 @@
 | TP300JOB15 | Job Alerts | jobs | Saved searches, frequency, channels. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP301JOB16 | Resume Builder | jobs | Section editor, live preview, templates, PDF export. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP302JOB17 | My Job Profile | jobs | Skills, experience, education, portfolio, preferences, recruiter visibility. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
-| TP303JOB18 | Recommended Jobs | jobs | AI-matched jobs, match explanations, “Not interested” action. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
+| TP303JOB18 | Recommended | jobs | AI-matched jobs, match explanations, “Not interested” action. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP304JOB19 | Interviews | jobs | Schedule, meeting link, preparation tips. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP305JOB20 | Assessments | jobs | Assessments, time limits, results. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
 | TP306JOB21 | Offers | jobs | Offer details; accept, decline, or negotiate. | OPEN — exact OpenAPI operation/method/schema/error contract not yet linked. |
