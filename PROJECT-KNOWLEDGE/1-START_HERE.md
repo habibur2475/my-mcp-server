@@ -1,0 +1,137 @@
+# Start Here
+
+> The entry point for every human contributor, AI assistant, and developer working on this project.
+
+**Project:** Unified Digital Ecosystem  
+**Documentation root:** `PROJECT-KNOWLEDGE/`  
+**Current phase:** Planning and architecture  
+**Documentation version:** 2.0
+
+---
+
+## 1. What This Project Is
+
+This project aims to build one connected digital ecosystem for social interaction, communication, learning, knowledge sharing, career development, jobs, freelancing, creator activity, digital commerce, creative digital assets, and productivity.
+
+The product is intended to provide one account and one coherent application experience across independently governed business modules.
+
+The approved high-level product and architecture reference is:
+
+- [Project Overview](01-PROJECT-FOUNDATION/01-Project-Overview.md)
+
+Read that document before proposing product features, architecture changes, or implementation work.
+
+## 2. Read the Documentation in This Order
+
+1. [Project Overview](01-PROJECT-FOUNDATION/01-Project-Overview.md) — understand the product, principles, scope, and high-level architecture.
+2. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
+3. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
+4. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
+
+Do not treat an empty placeholder file as an approved specification.
+
+## 3. Documentation Authority
+
+Use the following authority order when information appears inconsistent:
+
+1. Explicitly approved decisions recorded in the relevant project document.
+2. The current [Project Overview](01-PROJECT-FOUNDATION/01-Project-Overview.md) for product-wide principles and high-level architecture.
+3. The latest approved domain-specific specification for that domain.
+4. Approved Architecture Decision Records (ADRs), once that document set is established.
+5. Drafts, proposals, comments, and AI-generated suggestions.
+
+A lower-authority source must not silently override a higher-authority decision. If two approved documents conflict, stop and raise the conflict for resolution. Do not guess.
+
+## 4. Mandatory Working Rules
+
+### Before making a change
+
+- Inspect the existing document, related documents, and current repository structure.
+- Identify the exact requirement and the files affected.
+- Reuse established terminology, naming, architecture, and formatting.
+- Check whether the requested change conflicts with an approved decision.
+- Ask one precise question if a missing decision blocks correct work.
+
+### While making a change
+
+- Stay within the requested scope.
+- Prefer the simplest design that satisfies the documented requirements.
+- Keep responsibilities separated and avoid duplicated business logic.
+- Do not introduce speculative services, infrastructure, dependencies, or abstractions.
+- Do not invent requirements, APIs, database fields, metrics, costs, legal conclusions, or implementation status.
+- Keep secrets, credentials, private keys, and personal data out of source control.
+- Treat user input and external data as untrusted; validate inputs and enforce authorization on the server.
+
+### Before declaring work complete
+
+- Review the complete changed content.
+- Check internal links, file paths, terminology, and cross-document consistency.
+- Verify technical claims and distinguish confirmed decisions from proposals.
+- Run relevant tests or validation when implementation exists.
+- Report what changed, what was verified, and any remaining limitation.
+- Never claim that a feature, test, deployment, or capacity target is complete without evidence.
+
+## 5. Architecture Principles That Must Be Preserved
+
+- Build a modular monolith first; extract services only when evidence justifies it.
+- Keep the application shell independent of business-module logic.
+- Keep the platform kernel small and stable.
+- Give each business module clear ownership of its domain logic and data.
+- Integrate modules through defined application interfaces, APIs, and domain events—not direct cross-module database access.
+- Enforce authorization at the backend even when navigation or UI elements are hidden.
+- Make module availability and navigation metadata-driven without allowing database configuration to execute arbitrary code.
+- Treat the financial ledger as the authoritative record for financial transactions.
+- Design for security, privacy, accessibility, observability, and maintainability from the beginning.
+- Treat the long-term concurrency objective as a capacity-planning target that requires workload modelling and load testing, not as a guaranteed capability.
+
+## 6. How to Add or Update a Specification
+
+A specification should normally cover the sections relevant to its subject:
+
+1. Purpose and scope
+2. Terminology and assumptions
+3. Actors, roles, and permissions
+4. Functional requirements
+5. Business rules and validation
+6. User journeys and interface behaviour
+7. Data ownership and data model
+8. APIs and integration contracts
+9. Events and background processing
+10. Security, privacy, and abuse cases
+11. Failure handling and observability
+12. Testing and acceptance criteria
+13. Dependencies, open questions, and decisions
+
+Do not force irrelevant sections into a document. Keep each specification focused and link to shared standards instead of copying them.
+
+## 7. Status Labels
+
+Use these labels consistently in documentation and project tracking:
+
+| Status | Meaning |
+|---|---|
+| Not Started | Work has not begun. |
+| Planned | Work is identified but not yet drafted or implemented. |
+| Draft | Content exists but has not been approved. |
+| In Review | Content is being checked. |
+| Approved | The responsible project owner has approved the content. |
+| In Progress | Implementation or execution has started. |
+| Blocked | Work cannot proceed until a dependency or decision is resolved. |
+| Completed | Acceptance criteria have been met and completion has been verified. |
+| Deprecated | The item should no longer be used; a replacement or migration path should be identified. |
+
+A file existing in GitHub does not mean its content is approved or implemented.
+
+## 8. Main Navigation
+
+- [Master Index](2-MASTER_INDEX.md)
+- [Project Status](3-PROJECT_STATUS.md)
+- [Project Overview](01-PROJECT-FOUNDATION/01-Project-Overview.md)
+
+## 9. Important Current-State Note
+
+The repository currently contains the documentation structure and one populated foundational document: the Project Overview. The other specification files are placeholders until their contents are drafted, reviewed, and approved. See [Project Status](3-PROJECT_STATUS.md) for the verified breakdown.
+
+---
+
+**Working principle:** Read first. Confirm decisions. Make the smallest correct change. Verify before reporting completion.
