@@ -605,10 +605,10 @@ Keep the notification domain modular and independently testable inside the modul
 - [Security Architecture](../07-SECURITY-AND-ADMIN/01-security-architecture.md)
 - [Caching and Queues](../08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md)
 - [Message](../04-BUSINESS-MODULES/07-message.md) — owns user-facing direct and group conversations when/where that business domain is implemented.
-- [Privacy and Data Lifecycle](../07-SECURITY-AND-ADMIN/02-privacy-and-data-lifecycle.md) — pending.
-- [Event Architecture](../05-DATA-AND-API/06-event-architecture.md) — pending.
+- [Privacy and Data Lifecycle](../07-SECURITY-AND-ADMIN/02-privacy-and-compliance.md) — pending.
+- [Event Architecture](../05-DATA-AND-API/06-event-driven-architecture.md) — pending.
 - [Database Architecture](../05-DATA-AND-API/01-database-architecture.md) — pending.
-- [API Architecture](../05-DATA-AND-API/02-api-architecture.md) — pending.
+- [API Architecture](../05-DATA-AND-API/05-api-standards-and-contracts.md) — pending.
 
 ---
 
