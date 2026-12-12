@@ -5,7 +5,7 @@
 **Project:** Unified Digital Ecosystem  
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
 **Current phase:** Planning and architecture  
-**Documentation version:** 2.0
+**Documentation version:** 2.1
 
 ---
 
@@ -43,12 +43,13 @@ Skill discovery depends on the AI product and agent host. These files do not gua
 7. [Technology Stack](02-PROJECT-ARCHITECTURE/02-technology-stack.md) — understand the selected languages, frameworks, data technologies, and cross-language service strategy.
 8. [Security Architecture](07-SECURITY-AND-ADMIN/01-security-architecture.md) — understand the security principles, threat model, trust boundaries, access controls, and verification requirements. This specification is Draft and not approved.
 9. [Authentication and Users](03-PLATFORM-CORE/01-authentication-and-users.md) — understand identity, registration, authentication, account recovery, sessions, profiles, and account lifecycle. This specification is Draft and not approved.
-10. [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — understand the proposed hosting and runtime design, including Cloudflare R2 as the proposed primary object storage; application hosting remains undecided.
-11. [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — understand backup protection, restore procedures, recovery objectives, and recovery testing.
-12. [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — understand cache boundaries, background jobs, queue reliability, retries, and event delivery.
-13. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
-14. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
-15. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
+10. [Roles and Permissions](03-PLATFORM-CORE/02-roles-and-permissions.md) — understand roles, permissions, scoped assignments, authorization decisions, module permissions, and privileged access. This specification is Draft and not approved.
+11. [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — understand the proposed hosting and runtime design, including Cloudflare R2 as the proposed primary object storage; application hosting remains undecided.
+12. [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — understand backup protection, restore procedures, recovery objectives, and recovery testing.
+13. [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — understand cache boundaries, background jobs, queue reliability, retries, and event delivery.
+14. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
+15. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
+16. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
 
 Do not treat an empty placeholder file as an approved specification.
 
@@ -167,7 +168,7 @@ A file existing in GitHub does not mean its content is approved or implemented.
 
 ## 10. Important Current-State Note
 
-The repository contains three populated root guidance documents, five populated Project Foundation documents, two initial business-module scope charters, four populated architecture documents, two populated Security and Admin specifications (Security Architecture and Authentication and Users), and three populated Infrastructure and DevOps specifications (Server and Runtime; Caching and Queues; Backup and Disaster Recovery). These substantive draft documents are not approved specifications. The remaining 64 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
+The repository contains three populated root guidance documents, five populated Project Foundation documents, two initial business-module scope charters, four populated architecture documents, three populated Platform Core and Security and Admin specifications (Authentication and Users, Roles and Permissions, and Security Architecture), and three populated Infrastructure and DevOps specifications (Server and Runtime; Caching and Queues; Backup and Disaster Recovery). These substantive draft documents are not approved specifications. The remaining 63 category specification files are empty placeholders. See [Project Status](3-PROJECT_STATUS.md) for the verified inventory.
 
 ---
 
