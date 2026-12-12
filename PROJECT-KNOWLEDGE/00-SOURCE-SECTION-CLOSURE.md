@@ -14,7 +14,8 @@
 | 2 | Design principles | [02-design-principles](01-FOUNDATION/02-design-principles.md) | SOURCE-PARITY REVIEWED |
 | 3–4 | Technology stack and high-level architecture | [Technology stack and architecture](02-ARCHITECTURE/01-technology-stack-and-architecture.md) | SOURCE-PARITY REVIEWED; dated vendor claims remain independently unverified |
 | 5 | Monorepo structure | [Monorepo structure](02-ARCHITECTURE/02-monorepo-structure.md) | SOURCE-PARITY REVIEWED |
-| 6–7 | UI shell and platform core | [UI shell](03-PLATFORM-EXPERIENCE/01-ui-shell.md); [Platform core](03-PLATFORM-EXPERIENCE/02-platform-core.md) | PENDING SOURCE-PARITY REVIEW |
+| 6 | UI shell | [UI shell](03-PLATFORM-EXPERIENCE/01-ui-shell.md) | SOURCE-PARITY REVIEWED |
+| 7 | Platform core | [Platform core](03-PLATFORM-EXPERIENCE/02-platform-core.md) | SOURCE-PARITY REVIEWED |
 | 8 | Social | [Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md) | PENDING SOURCE-PARITY REVIEW |
 | 9 | Quiz | [Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md) | PENDING SOURCE-PARITY REVIEW |
 | 10 | Forum | [Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md) | PENDING SOURCE-PARITY REVIEW |
