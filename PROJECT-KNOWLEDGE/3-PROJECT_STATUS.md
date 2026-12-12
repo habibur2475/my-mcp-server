@@ -12,7 +12,7 @@
 
 **Overall state:** Planning and Architecture
 
-The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Two business-module files contain initial scope charters in Draft status, and one architecture document contains draft guidance for cross-module capabilities. The remaining 71 category specification files are empty placeholders.
+The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Two business-module files contain initial scope charters in Draft status, and one architecture document contains draft guidance for cross-module capabilities. The remaining 69 category specification files are empty placeholders.
 
 A populated file is not necessarily an approved specification. No implementation, deployment, production readiness, or capacity target is claimed by this status report.
 
@@ -35,8 +35,8 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | Markdown files in category folders | 79 |
 | Root navigation and status files | 3 |
 | **Total Markdown files** | **82** |
-| Files with substantive content | 12 |
-| Empty Markdown placeholders | 70 |
+| Files with substantive content | 13 |
+| Empty Markdown placeholders | 69 |
 
 ### Root documents
 
@@ -57,6 +57,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 - [Learning](04-BUSINESS-MODULES/11-learning.md) — Draft; full specification pending.
 - [Freelance Marketplace](04-BUSINESS-MODULES/12-freelance-marketplace.md) — Draft; full specification pending.
 - [System Architecture](02-PROJECT-ARCHITECTURE/01-system-architecture.md) — Draft; high-level system structure and architectural constraints.
+- [Technology Stack](02-PROJECT-ARCHITECTURE/02-technology-stack.md) — Draft; target languages, frameworks, data technologies, and cross-language service strategy.
 - [Cross-Module Capabilities](02-PROJECT-ARCHITECTURE/10-cross-module-capabilities.md) — Draft architecture guidance; not an independent business module.
 
 ## 4. Folder-by-Folder Status
@@ -64,7 +65,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | Folder | Files | Files with content | Empty placeholders |
 |---|---:|---:|---:|
 | [01-PROJECT-FOUNDATION](01-PROJECT-FOUNDATION/) | 5 | 5 | 0 |
-| [02-PROJECT-ARCHITECTURE](02-PROJECT-ARCHITECTURE/) | 10 | 2 | 8 |
+| [02-PROJECT-ARCHITECTURE](02-PROJECT-ARCHITECTURE/) | 10 | 3 | 7 |
 | [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 8 | 0 | 8 |
 | [04-BUSINESS-MODULES](04-BUSINESS-MODULES/) | 12 | 2 | 10 |
 | [05-DATA-AND-API](05-DATA-AND-API/) | 7 | 0 | 7 |
@@ -73,7 +74,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | [08-INFRASTRUCTURE-AND-DEVOPS](08-INFRASTRUCTURE-AND-DEVOPS/) | 7 | 0 | 7 |
 | [09-ENGINEERING-STANDARDS](09-ENGINEERING-STANDARDS/) | 7 | 0 | 7 |
 | [10-IMPLEMENTATION](10-IMPLEMENTATION/) | 10 | 0 | 10 |
-| **Category-folder total** | **79** | **9** | **70** |
+| **Category-folder total** | **79** | **10** | **69** |
 
 The three populated root documents are additional to the 79 category-folder files. Therefore, the repository has twelve files with substantive content and 70 empty placeholders.
 
@@ -92,6 +93,7 @@ The three populated root documents are additional to the 79 category-folder file
 | Learning scope charter | Draft | Not approved |
 | Freelance Marketplace scope charter | Draft | Not approved |
 | System Architecture | Populated | Draft; not approved |
+| Technology Stack | Populated | Draft; not approved |
 | Cross-Module Capabilities guidance | Draft | Not approved |
 | Remaining 70 category files | Empty placeholders | Not started |
 
@@ -115,7 +117,7 @@ Cross-cutting specifications must also explicitly consider accessibility, locali
 The following documents still require drafting, review, and approval:
 
 - Project Foundation: the User Journey is drafted and awaits review/approval. Vision and Scope, Requirements, and Business Model are also drafted and await review/approval.
-- Project Architecture: System Architecture is drafted and awaits review/approval. Technology stack, infrastructure, monorepo structure, frontend, backend, platform core, module boundaries, and scalability remain pending.
+- Project Architecture: System Architecture and Technology Stack are drafted and await review/approval. Infrastructure, monorepo structure, frontend, backend, platform core, module boundaries, and scalability remain pending.
 - Platform Core: authentication, authorization, organizations, messaging/notifications, search, media, workflows, and shared services.
 - Business Modules: social, quiz, forum, blog, jobs, ads, message, e-commerce, stock media, and tools; plus complete specifications for Learning and Freelance Marketplace.
 - Data and API: database architecture, schema, migrations, data ownership, API contracts, events, and integrations.
