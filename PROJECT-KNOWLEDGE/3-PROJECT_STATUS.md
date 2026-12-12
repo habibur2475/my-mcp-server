@@ -6,13 +6,13 @@
 **Branch inspected:** `main`  
 **Repository:** `habibur2475/my-mcp-server`  
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
-**Documentation version:** 2.12
+**Documentation version:** 2.13
 
 ## 1. Overall Project State
 
 **Overall state:** Planning and Architecture
 
-The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Two business-module files contain substantive draft content: the Learning and Freelance Marketplace scope charters. Four architecture documents contain substantive draft content. Six Platform Core documents contain the Authentication and Users, Roles and Permissions, Organization and Tenancy, Notification System, Messaging System, and Search and Discovery drafts. One Security and Admin document contains the Security Architecture draft. Eight Infrastructure and DevOps documents contain Server and Runtime, Caching and Queues, Networking and CDN, Deployment and CI/CD, Monitoring and Observability, Backup and Disaster Recovery, Performance and Optimization, and Infrastructure Security and Hardening drafts. The remaining 54 category specification files are empty placeholders.
+The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Two business-module files contain substantive draft content: the Learning and Freelance Marketplace scope charters. Four architecture documents contain substantive draft content. Seven Platform Core documents contain the Authentication and Users, Roles and Permissions, Organization and Tenancy, Notification System, Messaging System, Search and Discovery, and Media and Storage drafts. One Security and Admin document contains the Security Architecture draft. Eight Infrastructure and DevOps documents contain Server and Runtime, Caching and Queues, Networking and CDN, Deployment and CI/CD, Monitoring and Observability, Backup and Disaster Recovery, Performance and Optimization, and Infrastructure Security and Hardening drafts. The remaining 53 category specification files are empty placeholders.
 
 A populated file is not necessarily an approved specification. No implementation, deployment, production readiness, or capacity target is claimed by this status report.
 
@@ -35,8 +35,8 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | Markdown files in category folders | 80 |
 | Root navigation and status files | 3 |
 | **Total Markdown files** | **83** |
-| Files with substantive content | 29 |
-| Empty Markdown placeholders | 54 |
+| Files with substantive content | 30 |
+| Empty Markdown placeholders | 53 |
 
 ### Root documents
 
@@ -66,6 +66,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 - [Organization and Tenancy](03-PLATFORM-CORE/03-organization-and-tenancy.md) — Draft; tenant isolation, organizations, memberships, hierarchy, teams, invitations, and tenant context.
 - [Notification System](03-PLATFORM-CORE/04-notification-system.md) — Draft; independent shared capability with centralized inbox, dynamic module/event integration, preferences, channel orchestration, delivery reliability, privacy, and separate Messaging ownership.
 - [Messaging System](03-PLATFORM-CORE/09-messaging-system.md) — Draft; independent shared capability with module/resource-bound conversations, strict context isolation, message history, and notification integration.\n- [Search and Discovery](03-PLATFORM-CORE/05-search-and-discovery.md) — Draft; independent shared capability for dynamic provider integration, authorized cross-module retrieval, indexing projections, filters, ranking, and discovery.
+- [Media and Storage](03-PLATFORM-CORE/06-media-and-storage.md) — Draft; independent shared capability for dynamic upload policies, private object storage, validation, media processing, derivatives, authorization-aware delivery, retention, and provider adapters.
 - [Server and Runtime](08-INFRASTRUCTURE-AND-DEVOPS/01-server-and-runtime.md) — Draft; runtime environments, compute, and application hosting.
 - [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — Draft; backup protection, restore procedures, recovery objectives, and recovery testing.
 - [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — Draft; cache policy, background jobs, queue reliability, retries, and event delivery.

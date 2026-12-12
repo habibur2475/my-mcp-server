@@ -3,7 +3,7 @@
 > The central navigation map for the project's documentation. Use this file to find the authoritative specification for a subject.
 
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
-**Documentation version:** 3.0  
+**Documentation version:** 3.1  
 **Current phase:** Planning and architecture
 
 ## How to Use This Index
@@ -76,7 +76,7 @@ Cross-cutting capabilities shared by the application and its business modules.
 | [Organization and Tenancy](03-PLATFORM-CORE/03-organization-and-tenancy.md) | Tenant isolation, organizations, memberships, hierarchy, teams, invitations, and tenant context | Populated — Draft |
 | [Notification System](03-PLATFORM-CORE/04-notification-system.md) | Independent shared capability; centralized inbox, dynamic module/event integration, preferences, channel orchestration, reliability, and privacy boundaries | Populated — Draft |
 | [Search and Discovery](03-PLATFORM-CORE/05-search-and-discovery.md) | Independent shared capability; dynamic provider integration, authorized global and module search, indexing projections, filters, ranking, and discovery | Populated — Draft |
-| [Media and Storage](03-PLATFORM-CORE/06-media-and-storage.md) | Uploads, processing, object storage, and media delivery | Placeholder |
+| [Media and Storage](03-PLATFORM-CORE/06-media-and-storage.md) | Independent shared capability; dynamic upload policies, private object storage, validation, processing, derivatives, authorization-aware delivery, retention, and provider adapters | Populated — Draft |
 | [Workflow and Automation](03-PLATFORM-CORE/07-workflow-and-automation.md) | Configurable workflows, triggers, and automation | Placeholder |
 | [Shared Platform Services](03-PLATFORM-CORE/08-shared-platform-services.md) | Reusable platform services and shared contracts | Placeholder |
 | [Messaging System](03-PLATFORM-CORE/09-messaging-system.md) | Independent shared messaging capability; context-bound conversations and message history reusable by any registered module | Populated — Draft |
