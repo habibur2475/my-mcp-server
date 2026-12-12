@@ -3,7 +3,7 @@
 > The central navigation map for the project's documentation. Use this file to find the authoritative specification for a subject.
 
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
-**Documentation version:** 2.4  
+**Documentation version:** 2.5  
 **Current phase:** Planning and architecture
 
 ## How to Use This Index
@@ -74,7 +74,7 @@ Cross-cutting capabilities shared by the application and its business modules.
 | [Authentication and Users](03-PLATFORM-CORE/01-authentication-and-users.md) | Identity, registration, sign-in, sessions, profiles, and account lifecycle | Populated — Draft |
 | [Roles and Permissions](03-PLATFORM-CORE/02-roles-and-permissions.md) | Data-driven roles, permission catalog, scoped assignments, authorization enforcement, and privileged access | Populated — Draft |
 | [Organization and Tenancy](03-PLATFORM-CORE/03-organization-and-tenancy.md) | Tenant isolation, organizations, memberships, hierarchy, teams, invitations, and tenant context | Populated — Draft |
-| [Messaging and Notifications](03-PLATFORM-CORE/04-messaging-and-notifications.md) | Shared notification inbox, preferences, channel delivery, reliability, and cross-module communication contracts; conversation content remains owned by Social/Message | Populated — Draft |
+| [Notification System](03-PLATFORM-CORE/04-notification-system.md) | Shared notification inbox, preferences, channel delivery, reliability, and cross-module notification contracts | Populated — Draft |
 | [Search and Discovery](03-PLATFORM-CORE/05-search-and-discovery.md) | Global search, indexing, ranking, and discovery | Placeholder |
 | [Media and Storage](03-PLATFORM-CORE/06-media-and-storage.md) | Uploads, processing, object storage, and media delivery | Placeholder |
 | [Workflow and Automation](03-PLATFORM-CORE/07-workflow-and-automation.md) | Configurable workflows, triggers, and automation | Placeholder |
@@ -94,7 +94,7 @@ Independent product domains. Each module must have clear ownership, permissions,
 | [Jobs](04-BUSINESS-MODULES/05-jobs.md) | Job listings, applications, employers, and recruitment workflows | Placeholder |
 | [Freelance Marketplace](04-BUSINESS-MODULES/12-freelance-marketplace.md) | Client projects, freelancer services, proposals, contracts, delivery, and disputes | Scope charter — Draft |
 | [Ads](04-BUSINESS-MODULES/06-ads.md) | Advertising products, campaigns, placements, and reporting | Placeholder |
-| [Message](04-BUSINESS-MODULES/07-message.md) | User-facing direct and group conversations; may remain within Social until a separate module is justified | Placeholder |
+| [Message](04-BUSINESS-MODULES/07-message.md) | Direct and group conversations, participant membership, message history, delivery/read state, and messaging safety; may initially be implemented within Social | Populated — Draft |
 | [E-commerce](04-BUSINESS-MODULES/08-ecommerce.md) | Catalogues, sellers, orders, payments, and marketplace workflows | Placeholder |
 | [Stock Media](04-BUSINESS-MODULES/09-stock-media.md) | Creative digital assets, licensing, and asset marketplace | Placeholder |
 | [Tools](04-BUSINESS-MODULES/10-tools.md) | Productivity and utility tools provided by the platform | Placeholder |

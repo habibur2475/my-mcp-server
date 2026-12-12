@@ -1,4 +1,4 @@
-# Messaging and Notifications Specification
+# Notification System Specification
 
 **Document Status:** Draft  
 **Approval Status:** Not Approved  
@@ -7,7 +7,7 @@
 **Owner:** To Be Assigned  
 **Last Updated:** 2026-12-12
 
-**File Path:** `PROJECT-KNOWLEDGE/03-PLATFORM-CORE/04-messaging-and-notifications.md`
+**File Path:** `PROJECT-KNOWLEDGE/03-PLATFORM-CORE/04-notification-system.md`
 
 **Related Documents:** [Project Overview](../01-PROJECT-FOUNDATION/01-Project-Overview.md) · [System Architecture](../02-PROJECT-ARCHITECTURE/01-system-architecture.md) · [Cross-Module Capabilities](../02-PROJECT-ARCHITECTURE/10-cross-module-capabilities.md) · [Authentication and Users](01-authentication-and-users.md) · [Roles and Permissions](02-roles-and-permissions.md) · [Organization and Tenancy](03-organization-and-tenancy.md) · [Security Architecture](../07-SECURITY-AND-ADMIN/01-security-architecture.md) · [Caching and Queues](../08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md)
 
@@ -38,7 +38,7 @@ The requirements below describe the target design. They are not evidence that th
 
 ### 2.1 Shared Platform Capability
 
-Messaging and Notifications is a shared Platform Core capability. It provides reusable notification and delivery infrastructure to the Application Shell, platform services, and independently governed business modules.
+Notification System is a shared Platform Core capability. It provides reusable notification and delivery infrastructure to the Application Shell, platform services, and independently governed business modules.
 
 The capability must not become a general-purpose owner of unrelated module business rules.
 
@@ -97,12 +97,12 @@ This specification does not:
 | Term | Meaning | Owner |
 |---|---|---|
 | Notification intent | A validated request to inform one or more eligible recipients | Originating module or platform service |
-| Notification | A recipient-specific, user-visible record of an event or update | Messaging and Notifications |
-| Notification template | A versioned presentation definition for a notification type and locale | Messaging and Notifications, with approved content ownership |
-| Channel | A delivery method such as in-app, email, SMS, or push | Messaging and Notifications |
-| Delivery attempt | One attempt to hand a notification to a channel provider or transport | Messaging and Notifications |
+| Notification | A recipient-specific, user-visible record of an event or update | Notification System |
+| Notification template | A versioned presentation definition for a notification type and locale | Notification System, with approved content ownership |
+| Channel | A delivery method such as in-app, email, SMS, or push | Notification System |
+| Delivery attempt | One attempt to hand a notification to a channel provider or transport | Notification System |
 | Provider | An external or internal system that transports a notification | Provider adapter |
-| Preference | A user's permitted choice about notification categories and channels | Messaging and Notifications |
+| Preference | A user's permitted choice about notification categories and channels | Notification System |
 | Subscription | A user's or service's configured interest in a supported event category | Owning preference or module contract |
 | Recipient | The identity or explicitly authorized destination that may receive a notification | Originating domain and identity |
 | Delivery receipt | A provider or transport response about an attempted delivery | Channel adapter |
@@ -251,7 +251,7 @@ The originating module must:
 - Provide a safe resource reference rather than relying on a client-supplied destination.
 - Avoid sending secrets or unnecessary personal data in event payloads.
 
-Messaging and Notifications must:
+Notification System must:
 
 - Validate the source module and event contract.
 - Validate recipient identifiers and relevant tenant or organization context.

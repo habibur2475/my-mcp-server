@@ -6,13 +6,13 @@
 **Branch inspected:** `main`  
 **Repository:** `habibur2475/my-mcp-server`  
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
-**Documentation version:** 2.6
+**Documentation version:** 2.7
 
 ## 1. Overall Project State
 
 **Overall state:** Planning and Architecture
 
-The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Two business-module files contain initial scope charters in Draft status, four architecture documents contain substantive draft content, four Platform Core documents contain the Authentication and Users, Roles and Permissions, Organization and Tenancy, and Messaging and Notifications drafts; one Security and Admin document contains the Security Architecture draft; and six Infrastructure and DevOps documents contain Server and Runtime, Caching and Queues, Networking and CDN, Deployment and CI/CD, Monitoring and Observability, and Backup and Disaster Recovery drafts. The remaining 57 category specification files are empty placeholders.
+The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Three business-module files contain substantive draft content: Learning and Freelance Marketplace scope charters, and the Messaging System specification, four architecture documents contain substantive draft content, four Platform Core documents contain the Authentication and Users, Roles and Permissions, Organization and Tenancy, and Notification System drafts; one Security and Admin document contains the Security Architecture draft; and six Infrastructure and DevOps documents contain Server and Runtime, Caching and Queues, Networking and CDN, Deployment and CI/CD, Monitoring and Observability, and Backup and Disaster Recovery drafts. The remaining 56 category specification files are empty placeholders.
 
 A populated file is not necessarily an approved specification. No implementation, deployment, production readiness, or capacity target is claimed by this status report.
 
@@ -35,8 +35,8 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | Markdown files in category folders | 79 |
 | Root navigation and status files | 3 |
 | **Total Markdown files** | **82** |
-| Files with substantive content | 25 |
-| Empty Markdown placeholders | 57 |
+| Files with substantive content | 26 |
+| Empty Markdown placeholders | 56 |
 
 ### Root documents
 
@@ -64,7 +64,8 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 - [Authentication and Users](03-PLATFORM-CORE/01-authentication-and-users.md) — Draft; identity, registration, authentication, recovery, sessions, profiles, and account lifecycle.
 - [Roles and Permissions](03-PLATFORM-CORE/02-roles-and-permissions.md) — Draft; data-driven roles, permission catalog, scoped assignments, authorization enforcement, module permissions, and privileged access.
 - [Organization and Tenancy](03-PLATFORM-CORE/03-organization-and-tenancy.md) — Draft; tenant isolation, organizations, memberships, hierarchy, teams, invitations, and tenant context.
-- [Messaging and Notifications](03-PLATFORM-CORE/04-messaging-and-notifications.md) — Draft; notification inbox, preferences, delivery channels, reliability, privacy, and integration boundaries.
+- [Notification System](03-PLATFORM-CORE/04-notification-system.md) — Draft; notification inbox, preferences, delivery channels, reliability, privacy, and integration boundaries.
+- [Messaging System](04-BUSINESS-MODULES/07-message.md) — Draft; direct/group conversations, membership, message history, read/delivery state, and messaging safety.
 - [Server and Runtime](08-INFRASTRUCTURE-AND-DEVOPS/01-server-and-runtime.md) — Draft; runtime environments, compute, and application hosting.
 - [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — Draft; backup protection, restore procedures, recovery objectives, and recovery testing.
 - [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — Draft; cache policy, background jobs, queue reliability, retries, and event delivery.
@@ -79,16 +80,16 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | [01-PROJECT-FOUNDATION](01-PROJECT-FOUNDATION/) | 5 | 5 | 0 |
 | [02-PROJECT-ARCHITECTURE](02-PROJECT-ARCHITECTURE/) | 10 | 4 | 6 |
 | [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 8 | 4 | 4 |
-| [04-BUSINESS-MODULES](04-BUSINESS-MODULES/) | 12 | 2 | 10 |
+| [04-BUSINESS-MODULES](04-BUSINESS-MODULES/) | 12 | 3 | 9 |
 | [05-DATA-AND-API](05-DATA-AND-API/) | 7 | 0 | 7 |
 | [06-FINANCE-AND-ECONOMY](06-FINANCE-AND-ECONOMY/) | 6 | 0 | 6 |
 | [07-SECURITY-AND-ADMIN](07-SECURITY-AND-ADMIN/) | 7 | 1 | 6 |
 | [08-INFRASTRUCTURE-AND-DEVOPS](08-INFRASTRUCTURE-AND-DEVOPS/) | 7 | 6 | 1 |
 | [09-ENGINEERING-STANDARDS](09-ENGINEERING-STANDARDS/) | 7 | 0 | 7 |
 | [10-IMPLEMENTATION](10-IMPLEMENTATION/) | 10 | 0 | 10 |
-| **Category-folder total** | **79** | **22** | **57** |
+| **Category-folder total** | **79** | **23** | **56** |
 
-The three populated root documents are additional to the 79 category-folder files. Therefore, the repository has 25 files with substantive content and 57 empty placeholders.
+The three populated root documents are additional to the 79 category-folder files. Therefore, the repository has 26 files with substantive content and 56 empty placeholders.
 
 ## 5. Documentation State and Approval
 
@@ -112,7 +113,8 @@ The three populated root documents are additional to the 79 category-folder file
 | Authentication and Users | Populated | Draft; not approved |
 | Roles and Permissions | Populated | Draft; not approved |
 | Organization and Tenancy | Populated | Draft; not approved |
-| Messaging and Notifications | Populated | Draft; not approved |
+| Notification System | Populated | Draft; not approved |
+| Messaging System | Populated | Draft; not approved |
 | Server and Runtime | Populated | Draft; not approved |
 | Backup and Disaster Recovery | Populated | Draft; not approved |
 | Caching and Queues | Populated | Draft; not approved |
@@ -129,7 +131,7 @@ The audit identified the following gaps in the existing documentation map:
 1. Learning was described in the Project Overview but had no dedicated module specification file.
 2. Freelancing was grouped with Jobs, despite having different client, contract, delivery, and dispute workflows.
 3. Creator participation and monetization span multiple business modules. They should be documented as cross-module capabilities rather than represented as a standalone Creator Economy business module.
-4. The boundary between shared messaging/notification infrastructure and user-facing conversations has been documented in the Messaging and Notifications specification; detailed module contracts and implementation remain pending.
+4. Shared notification delivery and user-facing conversations are documented separately. Notification System owns the shared inbox and channel delivery; the Message domain owns conversations and message history. Initial placement within Social versus a separately registered module remains an open decision.
 
 The Master Index now distinguishes the two independent business domains from shared cross-module capabilities. The relevant specifications must still define ownership, contracts, permissions, data, business rules, and acceptance criteria.
 
@@ -141,7 +143,8 @@ The following documents still require drafting, review, and approval:
 
 - Project Foundation: the User Journey is drafted and awaits review/approval. Vision and Scope, Requirements, and Business Model are also drafted and await review/approval.
 - Project Architecture: System Architecture, Technology Stack, and Infrastructure are drafted and await review/approval. Monorepo structure, frontend, backend, platform core, module boundaries, and scalability remain pending.
-- Platform Core: Authentication and Users, Roles and Permissions, Organization and Tenancy, and Messaging and Notifications are drafted and await review/approval. Search, media, workflows, and shared services remain pending.
+- Platform Core: Authentication and Users, Roles and Permissions, Organization and Tenancy, and Notification System are drafted and await review/approval. Search, media, workflows, and shared services remain pending.
+- Business Modules: Messaging System is now drafted under the Message domain and awaits review/approval.
 - Business Modules: social, quiz, forum, blog, jobs, ads, message, e-commerce, stock media, and tools; plus complete specifications for Learning and Freelance Marketplace.
 - Data and API: database architecture, schema, migrations, data ownership, API contracts, events, and integrations.
 - Finance and Economy: financial architecture, ledger, payments, revenue, rewards, and reconciliation.
