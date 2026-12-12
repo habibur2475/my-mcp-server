@@ -2,7 +2,7 @@
 
 This folder contains the English, topic-organized edition of the living source document **PROJECT_CONTEXT.md Version 4.2**.
 
-> **Authoritative source:** [Super Platform — Product & Technical Documentation (Google Docs)](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit). The checked-in `Documentation v4.0.docx` is a reference snapshot; its filename says v4.0 while its internal title says v4.2. Check the living source for updates before treating this translation as current.
+> **Current review snapshot:** Uploaded `Documentation v4.0 (1).pdf` (117 pages; internal title/version `PROJECT_CONTEXT.md v4.2`) is the source used for the current section-by-section pass. The checked-in `Documentation v4.0.docx` is an earlier repository reference snapshot. The [Google Docs source](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit) remains the living source pointer; its current contents were not independently fetched during this pass.
 
 ## Current audit status
 
