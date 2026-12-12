@@ -1,7 +1,7 @@
 # Trust & Safety, Moderation and Appeals Specification
 
 **Status:** Core platform safety workflow documented; market-specific policies, staffing, thresholds and appeal windows remain OPEN.  
-**Sources:** Documentation v4.0.docx Sections 7, 19, 29, 32, 36, 37.5, 37.19–37.20 and 37.21.  
+**Sources:** uploaded Documentation v4.0 (1).pdf Sections 7, 19, 29, 32, 36, 37.5, 37.19–37.20 and 37.21.  
 **Related:** [Launch Compliance and Privacy Evidence Register](../06-PLATFORM-SYSTEMS/07-launch-compliance-and-privacy-evidence-register.md), [Authorization Specification](../06-PLATFORM-SYSTEMS/06-authorization-access-control-specification.md), [UI State and Acceptance Tests](../07-IMPLEMENTATION/02-ui-state-and-acceptance-test-specification.md).
 
 ## 1. Purpose and ownership
