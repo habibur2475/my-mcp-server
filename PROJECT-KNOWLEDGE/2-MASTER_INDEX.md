@@ -3,7 +3,7 @@
 > The central navigation map for the project's documentation. Use this file to find the authoritative specification for a subject.
 
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
-**Documentation version:** 2.9  
+**Documentation version:** 3.0  
 **Current phase:** Planning and architecture
 
 ## How to Use This Index
@@ -154,6 +154,7 @@ Runtime, networking, deployment, observability, recovery, and operational reliab
 | [Monitoring and Observability](08-INFRASTRUCTURE-AND-DEVOPS/05-monitoring-and-observability.md) | Telemetry, logs, metrics, traces, dashboards, SLOs, alerts, and operational visibility | Populated — Draft |
 | [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) | Backup, restore, recovery objectives, and disaster testing | Populated — Draft |
 | [Performance and Optimization](08-INFRASTRUCTURE-AND-DEVOPS/07-performance-and-optimization.md) | Frontend, backend, database, media, and infrastructure performance measurement, optimization, testing, and regression prevention | Populated — Draft |
+| [Infrastructure Security and Hardening](08-INFRASTRUCTURE-AND-DEVOPS/08-infrastructure-security-and-hardening.md) | Infrastructure security baselines, privileged access, host and runtime hardening, vulnerability management, and configuration validation | Populated — Draft |
 
 ## 09 — Engineering Standards
 
