@@ -1,7 +1,7 @@
 # Organization, HRMS and LMS — Conditional Workflow Specification
 
 **Status:** Organization membership rules are source-defined; HRMS and LMS are conditional future scope, not Phase 0/1 commitments.  
-**Source:** Documentation v4.0.docx Sections 29, 33, 36, 37.4, 37.10–37.11 and 37.21.  
+**Source:** uploaded Documentation v4.0 (1).pdf Sections 29, 33, 36, 37.4, 37.10–37.11 and 37.21.  
 **Related:** [Domain Boundaries and Data Ownership](../02-ARCHITECTURE/03-domain-boundaries-and-ownership.md), [Authorization Specification](../06-PLATFORM-SYSTEMS/06-authorization-access-control-specification.md), [UI State and Acceptance Tests](../07-IMPLEMENTATION/02-ui-state-and-acceptance-test-specification.md).
 
 ## 1. Organization and membership boundary
