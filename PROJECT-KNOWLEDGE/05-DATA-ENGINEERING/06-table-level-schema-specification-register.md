@@ -1,6 +1,6 @@
 # Table-Level Database Specification Register
 
-**Source:** Documentation v4.0.docx, Sections 16.3–16.15 and 37.2  
+**Source:** uploaded Documentation v4.0 (1).pdf, Sections 16.3–16.15 and 37.2  
 **Related documents:** [PostgreSQL Database Design](01-postgresql-database-design.md), [Canonical Table Catalog](03-canonical-table-catalog.md), [Schema Migration Readiness](04-schema-migration-readiness.md)  
 **Status:** OPEN — documentation register only; no executable migration is approved.
 
@@ -78,7 +78,7 @@ Status: OPEN | IN REVIEW | APPROVED | BLOCKED | DEFERRED
 
 ## 4. Source-content parity audit
 
-A source-to-catalog comparison was performed against Documentation v4.0.docx, Sections 16.5–16.11 and the additional records in Section 37.2. The canonical catalog contains **152 unique table entries**, with no duplicate table names. The source-defined field lists, types, nullability markers, and explicitly stated constraints are carried into the catalog. The three additional Section 37.2 records are `platform.webhook_inbox`, `wallet.reconciliation_runs`, and `wallet.reconciliation_items`.
+A source-to-catalog comparison was performed against the current uploaded `Documentation v4.0 (1).pdf`, Sections 16.5–16.11 and the additional records in Section 37.2. The PDF contains **149 logical table names** in Sections 16.5–16.11; all 149 names are present in the Markdown catalog. The catalog contains **152 unique table entries** after adding the three Section 37.2 webhook/reconciliation records, with no duplicate names. The source-defined field lists, types, nullability markers, and explicitly stated constraints are carried into the catalog. The three additional Section 37.2 records are `platform.webhook_inbox`, `wallet.reconciliation_runs`, and `wallet.reconciliation_items`.
 
 This closes the **logical source transcription and inventory check** for the current catalog. It does **not** close migration readiness: where the source omits a column detail, default, FK action, complete index, owner, retention/data class, query pattern, or approval, that item remains OPEN. Do not infer these details from the source's examples or from another table.
 
