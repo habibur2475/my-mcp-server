@@ -5,7 +5,7 @@
 **Repository:** `habibur2475/my-mcp-server`  
 **Baseline audited:** `main`  
 **Working branch:** `docs/reconcile-v4.2`  
-**Audit status:** Sections 1–35 and all subsections 37.0–37.21 have source-parity reviews recorded; Section 36 has structural ID parity (483/483) but its original 466 page rows still need semantic row-by-row review. See the live [Source Section-by-Section Closure Register](00-SOURCE-SECTION-CLOSURE.md).
+**Audit status:** Sections 1–37 have source-parity reviews recorded. Section 36's 466 original Page Catalog rows were visually checked against source PDF pages 61–103; the 17 append-only Section 37.4 additions were separately checked. All 483 Page IDs are present exactly once and the traceability/capability maps have identical ID sets and page names. See the live [Source Section-by-Section Closure Register](00-SOURCE-SECTION-CLOSURE.md).
 
 ## Current PDF reconciliation pass — 12 Dec 2026
 
