@@ -1,7 +1,7 @@
 # Authorization and Access-Control Specification
 
 **Status:** Source-aligned specification; role grants, permission coverage and provider/session decisions remain partially OPEN.  
-**Sources:** Documentation v4.0.docx Sections 7, 19, 29, 36, 37.6, 37.7 and 37.12.  
+**Sources:** uploaded Documentation v4.0 (1).pdf Sections 7, 19, 29, 36, 37.6, 37.7 and 37.12.  
 **Related:** [Roles, Navigation and Platform Systems](03-roles-navigation-branding-ads-additional.md), [Canonical Permission Catalogue](05-canonical-permission-catalogue.md), [API/Event/Webhook Contract Register](../05-DATA-ENGINEERING/05-api-event-webhook-contract-register.md).
 
 ## 1. Security model
