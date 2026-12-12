@@ -10,7 +10,7 @@
 
 ## 1. Overall Project State
 
-<badge>Planning and Architecture</badge>
+**Overall state:** Planning and Architecture
 
 The project is in the planning and architecture stage. The documentation structure has been created. The foundational Project Overview contains substantive content. The remaining specification files are currently empty placeholders.
 
@@ -23,9 +23,9 @@ The GitHub repository tree was inspected on the `main` branch.
 | Item | Verified count |
 |---|---:|
 | Documentation category folders | 10 |
-| Markdown files | 80 |
-| Files containing substantive content at verification | 1 |
-| Empty Markdown placeholders at verification | 79 |
+| Markdown files | 79 |
+| Files containing substantive content before this update | 1 |
+| Empty Markdown placeholders before this update | 78 |
 | Root navigation/status files | 3 |
 
 The three root files are:
@@ -38,7 +38,7 @@ The one previously populated specification was:
 
 - [Project Overview](01-PROJECT-FOUNDATION/01-Project-Overview.md)
 
-The three root files are being populated as part of the current documentation work. The remaining 76 domain and technical specification files are placeholders at the time of this update.
+The three root files have now been populated. Of the 76 files in the ten category folders, the Project Overview contains substantive content and the remaining 75 are placeholders.
 
 ## 3. Folder-by-Folder Status
 
