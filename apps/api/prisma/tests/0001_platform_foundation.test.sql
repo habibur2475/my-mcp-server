@@ -175,4 +175,26 @@ BEGIN
 END;
 $test$;
 
+DO $test$
+BEGIN
+    INSERT INTO wallet.ledger_transactions
+        (id, idempotency_scope, idempotency_key, reference_type, reference_id,
+         status, created_at, posted_at)
+    VALUES
+        ('20000000-0000-4000-8000-000000000004',
+         'test:draft-delete', 'draft-delete-001', 'test',
+         '30000000-0000-4000-8000-000000000004', 'draft', now(), NULL);
+
+    DELETE FROM wallet.ledger_transactions
+     WHERE id = '20000000-0000-4000-8000-000000000004';
+
+    IF EXISTS (
+        SELECT 1 FROM wallet.ledger_transactions
+         WHERE id = '20000000-0000-4000-8000-000000000004'
+    ) THEN
+        RAISE EXCEPTION 'Expected draft transaction delete to succeed';
+    END IF;
+END;
+$test$;
+
 ROLLBACK;
