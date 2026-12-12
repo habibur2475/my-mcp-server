@@ -12,7 +12,7 @@
 
 **Overall state:** Planning and Architecture
 
-The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Two business-module files contain initial scope charters in Draft status, four architecture documents contain substantive draft content, one Security and Admin document contains a Security Architecture draft, and one Infrastructure and DevOps document contains a Backup and Disaster Recovery draft. The remaining 66 category specification files are empty placeholders.
+The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Two business-module files contain initial scope charters in Draft status, four architecture documents contain substantive draft content, two Security and Admin documents contain Security Architecture and Authentication and Users drafts, and one Infrastructure and DevOps document contains a Backup and Disaster Recovery draft. The remaining 65 category specification files are empty placeholders.
 
 A populated file is not necessarily an approved specification. No implementation, deployment, production readiness, or capacity target is claimed by this status report.
 
@@ -35,8 +35,8 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | Markdown files in category folders | 79 |
 | Root navigation and status files | 3 |
 | **Total Markdown files** | **82** |
-| Files with substantive content | 16 |
-| Empty Markdown placeholders | 66 |
+| Files with substantive content | 17 |
+| Empty Markdown placeholders | 65 |
 
 ### Root documents
 
@@ -60,7 +60,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 - [Technology Stack](02-PROJECT-ARCHITECTURE/02-technology-stack.md) — Draft; target languages, frameworks, data technologies, and cross-language service strategy.
 - [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — Draft; includes Cloudflare R2 as the proposed primary object-storage service, while application hosting and database providers remain undecided.
 - [Cross-Module Capabilities](02-PROJECT-ARCHITECTURE/10-cross-module-capabilities.md) — Draft architecture guidance; not an independent business module.
-- [Security Architecture](07-SECURITY-AND-ADMIN/01-security-architecture.md) — Draft; security principles, threat modelling, access control, application and infrastructure security, monitoring, and incident response.
+- [Security Architecture](07-SECURITY-AND-ADMIN/01-security-architecture.md) — Draft; security principles, threat modelling, access control, application and infrastructure security, monitoring, and incident response.\n- [Authentication and Users](03-PLATFORM-CORE/01-authentication-and-users.md) — Draft; identity, registration, authentication, recovery, sessions, profiles, and account lifecycle.\n- [Authentication and Users](03-PLATFORM-CORE/01-authentication-and-users.md) — Draft; identity, registration, authentication, account recovery, sessions, profiles, and account lifecycle.
 - [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — Draft; backup protection, restore procedures, recovery objectives, and recovery testing.
 
 ## 4. Folder-by-Folder Status
@@ -69,17 +69,17 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 |---|---:|---:|---:|
 | [01-PROJECT-FOUNDATION](01-PROJECT-FOUNDATION/) | 5 | 5 | 0 |
 | [02-PROJECT-ARCHITECTURE](02-PROJECT-ARCHITECTURE/) | 10 | 4 | 6 |
-| [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 8 | 0 | 8 |
+| [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 8 | 1 | 7 |
 | [04-BUSINESS-MODULES](04-BUSINESS-MODULES/) | 12 | 2 | 10 |
 | [05-DATA-AND-API](05-DATA-AND-API/) | 7 | 0 | 7 |
 | [06-FINANCE-AND-ECONOMY](06-FINANCE-AND-ECONOMY/) | 6 | 0 | 6 |
-| [07-SECURITY-AND-ADMIN](07-SECURITY-AND-ADMIN/) | 7 | 1 | 6 |
+| [07-SECURITY-AND-ADMIN](07-SECURITY-AND-ADMIN/) | 7 | 2 | 5 |
 | [08-INFRASTRUCTURE-AND-DEVOPS](08-INFRASTRUCTURE-AND-DEVOPS/) | 7 | 1 | 6 |
 | [09-ENGINEERING-STANDARDS](09-ENGINEERING-STANDARDS/) | 7 | 0 | 7 |
 | [10-IMPLEMENTATION](10-IMPLEMENTATION/) | 10 | 0 | 10 |
-| **Category-folder total** | **79** | **13** | **66** |
+| **Category-folder total** | **79** | **14** | **65** |
 
-The three populated root documents are additional to the 79 category-folder files. Therefore, the repository has 16 files with substantive content and 66 empty placeholders.
+The three populated root documents are additional to the 79 category-folder files. Therefore, the repository has 17 files with substantive content and 65 empty placeholders.
 
 ## 5. Documentation State and Approval
 
@@ -99,7 +99,7 @@ The three populated root documents are additional to the 79 category-folder file
 | Technology Stack | Populated | Draft; not approved |
 | Infrastructure | Populated | Draft; not approved |
 | Cross-Module Capabilities guidance | Draft | Not approved |
-| Security Architecture | Populated | Draft; not approved |
+| Security Architecture | Populated | Draft; not approved |\n| Authentication and Users | Populated | Draft; not approved |
 | Backup and Disaster Recovery | Populated | Draft; not approved |
 | Remaining 66 category files | Empty placeholders | Not started |
 
@@ -124,11 +124,11 @@ The following documents still require drafting, review, and approval:
 
 - Project Foundation: the User Journey is drafted and awaits review/approval. Vision and Scope, Requirements, and Business Model are also drafted and await review/approval.
 - Project Architecture: System Architecture, Technology Stack, and Infrastructure are drafted and await review/approval. Monorepo structure, frontend, backend, platform core, module boundaries, and scalability remain pending.
-- Platform Core: authentication, authorization, organizations, messaging/notifications, search, media, workflows, and shared services.
+- Platform Core: Authentication and Users is drafted and awaits review/approval. Authorization, organizations, messaging/notifications, search, media, workflows, and shared services remain pending.
 - Business Modules: social, quiz, forum, blog, jobs, ads, message, e-commerce, stock media, and tools; plus complete specifications for Learning and Freelance Marketplace.
 - Data and API: database architecture, schema, migrations, data ownership, API contracts, events, and integrations.
 - Finance and Economy: financial architecture, ledger, payments, revenue, rewards, and reconciliation.
-- Security and Admin: Security Architecture is drafted and awaits review/approval. Privacy, fraud prevention, moderation, admin, advertising, and analytics remain pending.
+- Security and Admin: Security Architecture and Authentication and Users are drafted and await review/approval. Privacy, fraud prevention, moderation, admin, advertising, and analytics remain pending.
 - Infrastructure and DevOps: Backup and Disaster Recovery is drafted and awaits review/approval; runtime, caching, queues, networking, CI/CD, observability, and performance specifications remain pending.
 - Engineering Standards: documentation, coding, naming, architecture boundaries, testing, quality gates, and ADRs.
 - Implementation: roadmap, sequencing, source structure, routes, module specifications, API/database mapping, acceptance, release, risks, and AI/developer instructions.
