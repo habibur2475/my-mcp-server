@@ -3,7 +3,7 @@
 > The central navigation map for the project's documentation. Use this file to find the authoritative specification for a subject.
 
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
-**Documentation version:** 3.2  
+**Documentation version:** 3.3  
 **Current phase:** Planning and architecture
 
 ## How to Use This Index
@@ -78,7 +78,7 @@ Cross-cutting capabilities shared by the application and its business modules.
 | [Search and Discovery](03-PLATFORM-CORE/05-search-and-discovery.md) | Independent shared capability; dynamic provider integration, authorized global and module search, indexing projections, filters, ranking, and discovery | Populated — Draft |
 | [Media and Storage](03-PLATFORM-CORE/06-media-and-storage.md) | Independent shared capability; dynamic upload policies, private object storage, validation, processing, derivatives, authorization-aware delivery, retention, and provider adapters | Populated — Draft |
 | [Workflow and Automation](03-PLATFORM-CORE/07-workflow-and-automation.md) | Independent shared capability; versioned workflow definitions, registered triggers/actions, approvals, human tasks, safe rules, execution reliability, and dynamic module integration | Populated — Draft |
-| [Shared Platform Services](03-PLATFORM-CORE/08-shared-platform-services.md) | Reusable platform services and shared contracts | Placeholder |
+| [Shared Platform Services](03-PLATFORM-CORE/08-shared-platform-services.md) | Independent shared capability; service governance, configuration, feature rollout, audit capture, localization, common reference data, and reusable contracts | Populated — Draft |
 | [Messaging System](03-PLATFORM-CORE/09-messaging-system.md) | Independent shared messaging capability; context-bound conversations and message history reusable by any registered module | Populated — Draft |
 
 ## 04 — Business Modules

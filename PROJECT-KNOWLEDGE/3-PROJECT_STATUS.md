@@ -6,13 +6,13 @@
 **Branch inspected:** `main`  
 **Repository:** `habibur2475/my-mcp-server`  
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
-**Documentation version:** 2.14
+**Documentation version:** 2.15
 
 ## 1. Overall Project State
 
 **Overall state:** Planning and Architecture
 
-The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Two business-module files contain substantive draft content: the Learning and Freelance Marketplace scope charters. Four architecture documents contain substantive draft content. Eight Platform Core documents contain the Authentication and Users, Roles and Permissions, Organization and Tenancy, Notification System, Messaging System, Search and Discovery, Media and Storage, and Workflow and Automation drafts. One Security and Admin document contains the Security Architecture draft. Eight Infrastructure and DevOps documents contain Server and Runtime, Caching and Queues, Networking and CDN, Deployment and CI/CD, Monitoring and Observability, Backup and Disaster Recovery, Performance and Optimization, and Infrastructure Security and Hardening drafts. The remaining 52 category specification files are empty placeholders.
+The project is in the planning and architecture stage. The documentation structure exists. Five Project Foundation documents contain substantive content: Project Overview, Vision and Scope, Requirements, Business Model, and User Journey. The four detailed foundation documents remain Draft and have not been approved. Two business-module files contain substantive draft content: the Learning and Freelance Marketplace scope charters. Four architecture documents contain substantive draft content. Nine Platform Core documents contain the Authentication and Users, Roles and Permissions, Organization and Tenancy, Notification System, Messaging System, Search and Discovery, Media and Storage, Workflow and Automation, and Shared Platform Services drafts. One Security and Admin document contains the Security Architecture draft. Eight Infrastructure and DevOps documents contain Server and Runtime, Caching and Queues, Networking and CDN, Deployment and CI/CD, Monitoring and Observability, Backup and Disaster Recovery, Performance and Optimization, and Infrastructure Security and Hardening drafts. The remaining 51 category specification files are empty placeholders.
 
 A populated file is not necessarily an approved specification. No implementation, deployment, production readiness, or capacity target is claimed by this status report.
 
@@ -35,8 +35,8 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | Markdown files in category folders | 80 |
 | Root navigation and status files | 3 |
 | **Total Markdown files** | **83** |
-| Files with substantive content | 31 |
-| Empty Markdown placeholders | 52 |
+| Files with substantive content | 32 |
+| Empty Markdown placeholders | 51 |
 
 ### Root documents
 
@@ -69,6 +69,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 - [Search and Discovery](03-PLATFORM-CORE/05-search-and-discovery.md) — Draft; independent shared capability for dynamic provider integration, authorized cross-module retrieval, indexing projections, filters, ranking, and discovery.
 - [Media and Storage](03-PLATFORM-CORE/06-media-and-storage.md) — Draft; independent shared capability for dynamic upload policies, private object storage, validation, media processing, derivatives, authorization-aware delivery, retention, and provider adapters.
 - [Workflow and Automation](03-PLATFORM-CORE/07-workflow-and-automation.md) — Draft; independent shared capability for versioned workflows, dynamic module registration, triggers, safe rules, approvals, registered actions, and reliable automation.
+- [Shared Platform Services](03-PLATFORM-CORE/08-shared-platform-services.md) — Draft; shared-service governance, contracts, configuration, feature rollout, audit capture, localization, and common reference data.
 - [Server and Runtime](08-INFRASTRUCTURE-AND-DEVOPS/01-server-and-runtime.md) — Draft; runtime environments, compute, and application hosting.
 - [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — Draft; backup protection, restore procedures, recovery objectives, and recovery testing.
 - [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — Draft; cache policy, background jobs, queue reliability, retries, and event delivery.
@@ -84,7 +85,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 |---|---:|---:|---:|
 | [01-PROJECT-FOUNDATION](01-PROJECT-FOUNDATION/) | 5 | 5 | 0 |
 | [02-PROJECT-ARCHITECTURE](02-PROJECT-ARCHITECTURE/) | 10 | 4 | 6 |
-| [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 9 | 8 | 1 |
+| [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 9 | 9 | 0 |
 | [04-BUSINESS-MODULES](04-BUSINESS-MODULES/) | 11 | 2 | 9 |
 | [05-DATA-AND-API](05-DATA-AND-API/) | 7 | 0 | 7 |
 | [06-FINANCE-AND-ECONOMY](06-FINANCE-AND-ECONOMY/) | 6 | 0 | 6 |
@@ -92,9 +93,9 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | [08-INFRASTRUCTURE-AND-DEVOPS](08-INFRASTRUCTURE-AND-DEVOPS/) | 8 | 8 | 0 |
 | [09-ENGINEERING-STANDARDS](09-ENGINEERING-STANDARDS/) | 7 | 0 | 7 |
 | [10-IMPLEMENTATION](10-IMPLEMENTATION/) | 10 | 0 | 10 |
-| **Category-folder total** | **80** | **28** | **52** |
+| **Category-folder total** | **80** | **29** | **51** |
 
-The three populated root documents are additional to the 80 category-folder files. Therefore, the repository has 31 files with substantive content and 52 empty placeholders.
+The three populated root documents are additional to the 80 category-folder files. Therefore, the repository has 32 files with substantive content and 51 empty placeholders.
 
 ## 5. Documentation State and Approval
 
