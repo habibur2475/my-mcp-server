@@ -35,8 +35,8 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | Markdown files in category folders | 79 |
 | Root navigation and status files | 3 |
 | **Total Markdown files** | **82** |
-| Files with substantive content | 11 |
-| Empty Markdown placeholders | 71 |
+| Files with substantive content | 12 |
+| Empty Markdown placeholders | 70 |
 
 ### Root documents
 
@@ -56,6 +56,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 
 - [Learning](04-BUSINESS-MODULES/11-learning.md) — Draft; full specification pending.
 - [Freelance Marketplace](04-BUSINESS-MODULES/12-freelance-marketplace.md) — Draft; full specification pending.
+- [System Architecture](02-PROJECT-ARCHITECTURE/01-system-architecture.md) — Draft; high-level system structure and architectural constraints.
 - [Cross-Module Capabilities](02-PROJECT-ARCHITECTURE/10-cross-module-capabilities.md) — Draft architecture guidance; not an independent business module.
 
 ## 4. Folder-by-Folder Status
@@ -63,7 +64,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | Folder | Files | Files with content | Empty placeholders |
 |---|---:|---:|---:|
 | [01-PROJECT-FOUNDATION](01-PROJECT-FOUNDATION/) | 5 | 5 | 0 |
-| [02-PROJECT-ARCHITECTURE](02-PROJECT-ARCHITECTURE/) | 10 | 1 | 9 |
+| [02-PROJECT-ARCHITECTURE](02-PROJECT-ARCHITECTURE/) | 10 | 2 | 8 |
 | [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 8 | 0 | 8 |
 | [04-BUSINESS-MODULES](04-BUSINESS-MODULES/) | 12 | 2 | 10 |
 | [05-DATA-AND-API](05-DATA-AND-API/) | 7 | 0 | 7 |
@@ -72,9 +73,9 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 | [08-INFRASTRUCTURE-AND-DEVOPS](08-INFRASTRUCTURE-AND-DEVOPS/) | 7 | 0 | 7 |
 | [09-ENGINEERING-STANDARDS](09-ENGINEERING-STANDARDS/) | 7 | 0 | 7 |
 | [10-IMPLEMENTATION](10-IMPLEMENTATION/) | 10 | 0 | 10 |
-| **Category-folder total** | **79** | **8** | **71** |
+| **Category-folder total** | **79** | **9** | **70** |
 
-The three populated root documents are additional to the 79 category-folder files. Therefore, the repository has eleven files with substantive content and 71 empty placeholders.
+The three populated root documents are additional to the 79 category-folder files. Therefore, the repository has twelve files with substantive content and 70 empty placeholders.
 
 ## 5. Documentation State and Approval
 
@@ -90,8 +91,9 @@ The three populated root documents are additional to the 79 category-folder file
 | Project Status | Populated | Status record |
 | Learning scope charter | Draft | Not approved |
 | Freelance Marketplace scope charter | Draft | Not approved |
+| System Architecture | Populated | Draft; not approved |
 | Cross-Module Capabilities guidance | Draft | Not approved |
-| Remaining 72 category files | Empty placeholders | Not started |
+| Remaining 70 category files | Empty placeholders | Not started |
 
 The Vision and Scope, Requirements, Business Model, User Journey, module scope charters, and architecture guidance remain drafts unless an explicit approval record says otherwise. A populated file is not automatically an approved specification.
 
@@ -113,7 +115,7 @@ Cross-cutting specifications must also explicitly consider accessibility, locali
 The following documents still require drafting, review, and approval:
 
 - Project Foundation: the User Journey is drafted and awaits review/approval. Vision and Scope, Requirements, and Business Model are also drafted and await review/approval.
-- Project Architecture: system architecture, technology stack, infrastructure, monorepo structure, frontend, backend, platform core, module boundaries, and scalability.
+- Project Architecture: System Architecture is drafted and awaits review/approval. Technology stack, infrastructure, monorepo structure, frontend, backend, platform core, module boundaries, and scalability remain pending.
 - Platform Core: authentication, authorization, organizations, messaging/notifications, search, media, workflows, and shared services.
 - Business Modules: social, quiz, forum, blog, jobs, ads, message, e-commerce, stock media, and tools; plus complete specifications for Learning and Freelance Marketplace.
 - Data and API: database architecture, schema, migrations, data ownership, API contracts, events, and integrations.
@@ -148,7 +150,7 @@ The long-term capacity objective is a planning target, not a verified performanc
 |---|---|
 | Product definition | High-level overview documented |
 | Detailed product requirements | Drafted; review and approval pending |
-| Detailed architecture specifications | Not yet documented |
+| High-level system architecture | Drafted; review and approval pending |
 | Detailed database and API specifications | Not yet documented |
 | Detailed security and finance specifications | Not yet documented |
 | Application source code | Not assessed by this documentation-only audit |
@@ -165,7 +167,7 @@ This report audits the documentation tree, not the complete application reposito
 Use this dependency-aware sequence to reduce rework:
 
 1. Finalize product foundation: vision, scope, requirements, business model, and user journeys.
-2. Define system architecture, technology stack, module boundaries, and monorepo structure.
+2. Review and approve the System Architecture draft; then define the technology stack, module boundaries, and monorepo structure.
 3. Specify platform core: identity, authorization, tenancy, shared services, and module registry.
 4. Define data ownership, database architecture, API contracts, and event conventions.
 5. Specify security, privacy, financial controls, and administration.
