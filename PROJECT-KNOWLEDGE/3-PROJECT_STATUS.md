@@ -60,8 +60,12 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 - [Technology Stack](02-PROJECT-ARCHITECTURE/02-technology-stack.md) — Draft; target languages, frameworks, data technologies, and cross-language service strategy.
 - [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — Draft; includes Cloudflare R2 as the proposed primary object-storage service, while application hosting and database providers remain undecided.
 - [Cross-Module Capabilities](02-PROJECT-ARCHITECTURE/10-cross-module-capabilities.md) — Draft architecture guidance; not an independent business module.
-- [Security Architecture](07-SECURITY-AND-ADMIN/01-security-architecture.md) — Draft; security principles, threat modelling, access control, application and infrastructure security, monitoring, and incident response.\n- [Authentication and Users](03-PLATFORM-CORE/01-authentication-and-users.md) — Draft; identity, registration, authentication, recovery, sessions, profiles, and account lifecycle.\n- [Authentication and Users](03-PLATFORM-CORE/01-authentication-and-users.md) — Draft; identity, registration, authentication, account recovery, sessions, profiles, and account lifecycle.
-- [Server and Runtime](08-INFRASTRUCTURE-AND-DEVOPS/01-server-and-runtime.md) — Draft; runtime environments, compute, and application hosting.\n- [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — Draft; cache policy, background jobs, queue reliability, retries, and event delivery.\\n- [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — Draft; backup protection, restore procedures, recovery objectives, and recovery testing.
+- [Security Architecture](07-SECURITY-AND-ADMIN/01-security-architecture.md) — Draft; security principles, threat modelling, access control, application and infrastructure security, monitoring, and incident response.
+- [Authentication and Users](03-PLATFORM-CORE/01-authentication-and-users.md) — Draft; identity, registration, authentication, recovery, sessions, profiles, and account lifecycle.
+- [Authentication and Users](03-PLATFORM-CORE/01-authentication-and-users.md) — Draft; identity, registration, authentication, account recovery, sessions, profiles, and account lifecycle.
+- [Server and Runtime](08-INFRASTRUCTURE-AND-DEVOPS/01-server-and-runtime.md) — Draft; runtime environments, compute, and application hosting.
+- [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — Draft; cache policy, background jobs, queue reliability, retries, and event delivery.
+- [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — Draft; backup protection, restore procedures, recovery objectives, and recovery testing.
 
 ## 4. Folder-by-Folder Status
 
@@ -99,9 +103,12 @@ The three populated root documents are additional to the 79 category-folder file
 | Technology Stack | Populated | Draft; not approved |
 | Infrastructure | Populated | Draft; not approved |
 | Cross-Module Capabilities guidance | Draft | Not approved |
-| Security Architecture | Populated | Draft; not approved |\n| Authentication and Users | Populated | Draft; not approved |
-| Server and Runtime | Populated | Draft; not approved |\n| Backup and Disaster Recovery | Populated | Draft; not approved |
-| Caching and Queues | Populated | Draft; not approved |\n| Remaining 63 category files | Empty placeholders | Not started |
+| Security Architecture | Populated | Draft; not approved |
+| Authentication and Users | Populated | Draft; not approved |
+| Server and Runtime | Populated | Draft; not approved |
+| Backup and Disaster Recovery | Populated | Draft; not approved |
+| Caching and Queues | Populated | Draft; not approved |
+| Remaining 64 category files | Empty placeholders | Not started |
 
 The Vision and Scope, Requirements, Business Model, User Journey, module scope charters, and architecture guidance remain drafts unless an explicit approval record says otherwise. A populated file is not automatically an approved specification.
 
