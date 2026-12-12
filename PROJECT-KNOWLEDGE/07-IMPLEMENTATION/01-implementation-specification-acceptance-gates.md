@@ -1,5 +1,7 @@
 # 37. Implementation Specification & Acceptance Gates (v4.2)
 
+**Current source snapshot:** Uploaded `Documentation v4.0 (1).pdf` (internal title/version `PROJECT_CONTEXT.md v4.2`). This Markdown document preserves the source's implementation requirements and separately labels later user-directed additions; those additions are not represented as source-defined requirements.
+
 This section adds implementation contracts and release gates without changing the lean-stack decisions in Sections 3–36.
 
 ## 37.0 Scope and status convention
