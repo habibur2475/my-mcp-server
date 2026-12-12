@@ -3,6 +3,11 @@
 -- Scope: platform delivery/idempotency/webhook foundation + wallet ledger structures.
 -- IMPORTANT: Review status is PROPOSED, not approved. See the implementation pack.
 -- No extension, provider, tax, fee, chart-of-accounts, or production seed is installed.
+-- Explicit implementation assumptions (not source facts): unspecified columns are NOT NULL;
+-- attempt_count starts at 0; reconciliation completed_at is nullable; reconciliation periods
+-- must be increasing; ledger transaction states are draft/posted. Review these assumptions.
+-- Available-funds/overdraft policy is intentionally NOT implemented without an approved chart
+-- of accounts and Finance policy. This SQL alone does not authorize real-money movement.
 -- Apply only after Platform/DB review; wallet objects additionally require Finance review.
 -- All IDs are application-generated UUIDs (UUIDv7 where the approved runtime supports it).
 
@@ -281,8 +286,8 @@ DECLARE
     v_transaction_id UUID;
     v_status TEXT;
 BEGIN
-    IF TG_OP = 'DELETE' THEN
-        v_transaction_id := OLD.transaction_id;
+    IF TG_OP = 'INSERT' THEN
+        v_transaction_id := NEW.transaction_id;
     ELSE
         v_transaction_id := OLD.transaction_id;
     END IF;
@@ -297,6 +302,17 @@ BEGIN
             USING ERRCODE = '55000';
     END IF;
 
+    IF TG_OP = 'UPDATE' AND NEW.transaction_id <> OLD.transaction_id THEN
+        SELECT status
+          INTO v_status
+          FROM wallet.ledger_transactions
+         WHERE id = NEW.transaction_id;
+        IF v_status = 'posted' THEN
+            RAISE EXCEPTION 'Entries cannot be added to a posted ledger transaction'
+                USING ERRCODE = '55000';
+        END IF;
+    END IF;
+
     IF TG_OP = 'DELETE' THEN
         RETURN OLD;
     END IF;
@@ -305,7 +321,7 @@ END;
 $$;
 
 CREATE TRIGGER trg_reject_posted_entry_mutation
-BEFORE UPDATE OR DELETE ON wallet.ledger_entries
+BEFORE INSERT OR UPDATE OR DELETE ON wallet.ledger_entries
 FOR EACH ROW
 EXECUTE FUNCTION wallet.reject_posted_entry_mutation();
 
