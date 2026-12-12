@@ -6,7 +6,7 @@
 **Branch inspected:** `main`  
 **Repository:** `habibur2475/my-mcp-server`  
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
-**Documentation version:** 2.8
+**Documentation version:** 2.9
 
 ## 1. Overall Project State
 
@@ -64,7 +64,7 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 - [Authentication and Users](03-PLATFORM-CORE/01-authentication-and-users.md) — Draft; identity, registration, authentication, recovery, sessions, profiles, and account lifecycle.
 - [Roles and Permissions](03-PLATFORM-CORE/02-roles-and-permissions.md) — Draft; data-driven roles, permission catalog, scoped assignments, authorization enforcement, module permissions, and privileged access.
 - [Organization and Tenancy](03-PLATFORM-CORE/03-organization-and-tenancy.md) — Draft; tenant isolation, organizations, memberships, hierarchy, teams, invitations, and tenant context.
-- [Notification System](03-PLATFORM-CORE/04-notification-system.md) — Draft; notification inbox, preferences, delivery channels, reliability, privacy, and integration boundaries.
+- [Notification System](03-PLATFORM-CORE/04-notification-system.md) — Draft; independent shared capability with centralized inbox, dynamic module/event integration, preferences, channel orchestration, delivery reliability, privacy, and separate Messaging ownership.
 - [Messaging System](03-PLATFORM-CORE/09-messaging-system.md) — Draft; independent shared capability with module/resource-bound conversations, strict context isolation, message history, and notification integration.
 - [Server and Runtime](08-INFRASTRUCTURE-AND-DEVOPS/01-server-and-runtime.md) — Draft; runtime environments, compute, and application hosting.
 - [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) — Draft; backup protection, restore procedures, recovery objectives, and recovery testing.
@@ -131,7 +131,7 @@ The audit identified the following gaps in the existing documentation map:
 1. Learning was described in the Project Overview but had no dedicated module specification file.
 2. Freelancing was grouped with Jobs, despite having different client, contract, delivery, and dispute workflows.
 3. Creator participation and monetization span multiple business modules. They should be documented as cross-module capabilities rather than represented as a standalone Creator Economy business module.
-4. Notification System and Messaging System are separate shared Platform Core capabilities. Messaging owns context-bound conversations and message history for all registered modules; each originating module owns its business context and participant eligibility. Conversation histories must never be merged across module/resource contexts.
+4. Notification System and Messaging System are independent shared Platform Core capabilities. Notification System owns the centralized recipient inbox, notification preferences, and channel delivery; each source module owns event validity, recipient eligibility, and business state. Messaging System owns context-bound conversations and message history; each originating module owns its business context and participant eligibility. Notification state and message read state remain independent, and conversation histories must never be merged across module/resource contexts.
 
 The Master Index now distinguishes the two independent business domains from shared cross-module capabilities. The relevant specifications must still define ownership, contracts, permissions, data, business rules, and acceptance criteria.
 

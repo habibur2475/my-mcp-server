@@ -329,7 +329,10 @@ Potential services include:
 - User profiles and organization identity.
 - Wallet, financial ledger, and billing.
 - Subscription and entitlements.
-- Notification System and shared, context-bound Messaging System.
+- Independent shared Notification System for centralized inbox, preferences, and channel delivery.
+- Independent shared Messaging System for context-bound conversations and message history.
+
+These capabilities integrate through versioned contracts and events but retain separate data ownership and state. Notification read state must not alter Messaging read state.
 - Search and discovery.
 - Media storage and processing.
 - Moderation and reporting.
