@@ -41,7 +41,7 @@ Skill discovery depends on the AI product and agent host. These files do not gua
 5. [User Journey](01-PROJECT-FOUNDATION/05-user-journey.md) — understand user categories, primary journeys, cross-module flows, and shared experience requirements.
 6. [System Architecture](02-PROJECT-ARCHITECTURE/01-system-architecture.md) — understand the system layers, module boundaries, integration principles, and architecture evolution strategy.
 7. [Technology Stack](02-PROJECT-ARCHITECTURE/02-technology-stack.md) — understand the selected languages, frameworks, data technologies, and cross-language service strategy.
-8. [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — understand the proposed hosting, environments, runtime topology, data services, operations, and recovery approach.
+8. [Infrastructure](02-PROJECT-ARCHITECTURE/03-infrastructure.md) — understand the proposed hosting and runtime design, including Cloudflare R2 as the proposed primary object storage; application hosting remains undecided.
 9. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
 10. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
 11. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
