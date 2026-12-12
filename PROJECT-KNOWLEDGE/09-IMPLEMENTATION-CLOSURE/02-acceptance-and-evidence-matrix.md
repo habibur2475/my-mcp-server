@@ -4,7 +4,7 @@
 
 ## 1. Current verification boundary
 
-The repository currently contains project documentation and proposed SQL/API/event contracts. It does not contain the application runtime, package manifest, CI pipeline, deployed environment or provisioned PostgreSQL test database. The SQL migration and test script have therefore not been executed. No API, event consumer, webhook adapter, UI, load, penetration, accessibility, DR, legal or Finance test is marked PASS.
+The repository contains project documentation, proposed SQL/API/event contracts and a GitHub Actions workflow at `.github/workflows/contract-and-migration-checks.yml`. The workflow is configured to apply the migration and run its SQL invariant tests against PostgreSQL 16, 17 and 18, and to validate the OpenAPI and event schemas. The workflow has not yet produced a run artifact in this branch, so migration and contract execution evidence remains NOT RUN until GitHub Actions completes successfully. The application runtime, deployed environment and provisioned production-like test database are still absent. No API runtime, event consumer, webhook adapter, UI, load, penetration, accessibility, DR, legal or Finance test is marked PASS.
 
 ## 2. Database migration test cases
 
