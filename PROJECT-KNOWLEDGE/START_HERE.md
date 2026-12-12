@@ -4,6 +4,10 @@ This folder contains the English, topic-organized edition of the living source d
 
 > **Current review snapshot:** Uploaded `Documentation v4.0 (1).pdf` (117 pages; internal title/version `PROJECT_CONTEXT.md v4.2`) is the source used for the current section-by-section pass. The checked-in `Documentation v4.0.docx` is an earlier repository reference snapshot. The [Google Docs source](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit) remains the living source pointer; its current contents were not independently fetched during this pass.
 
+## Developer handoff
+
+- [Developer Production Readiness Handoff](09-IMPLEMENTATION-CLOSURE/03-developer-production-readiness-handoff.md) — the actionable checklist for the developer. Current status: handoff ready; production approval remains open.
+
 ## Current audit status
 
 The documentation has a substantial English baseline and a recorded structural audit. It is **not yet fully implementation-ready**. Read the [Documentation Completion and Implementation Readiness](DOCUMENTATION-READINESS.md) overview and the [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md) before treating any requirement as approved. Open decisions, external evidence gates and implementation evidence are explicitly tracked.
