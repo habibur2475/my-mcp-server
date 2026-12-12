@@ -26,12 +26,12 @@ The working-branch audit recorded the following structural results. The latest u
 | Area | Verified result | Limitation |
 |---|---|---|
 | Source sections | Sections 1–37 have corresponding documentation locations | Some sections remain partial or contain source-level open decisions |
-| Page Catalog | 12 category files; 483 rows; 483 unique Page IDs; no duplicate IDs; TP001–TP483 sequence has no gaps | Structural integrity does not prove every row is semantically identical to the source |
-| Page traceability | 483 Page IDs in the Page-to-API/Permission/UI-State register | Exact operation contracts, permission IDs and executed tests remain open |
-| API capability map | 483 Page IDs; ID set matches the traceability register | Capability descriptions are not OpenAPI contracts |
+| Page Catalog | 12 category files; 483 rows; 483 unique Page IDs; all 466 original rows and 17 append-only additions source-reviewed; no duplicate IDs or sequence gaps | Source parity does not itself prove page implementation or executed acceptance tests |
+| Page traceability | 483 Page IDs in the Page-to-API/Permission/UI-State register; exact ID set and page names match the capability map | Exact operation contracts, permission IDs and executed tests remain open |
+| API capability map | 483 Page IDs; ID set and page names match the traceability register | Capability descriptions are not OpenAPI contracts |
 | Database catalog | 149 source table names represented, plus 3 Section 37.2 supporting records; 152 unique rows total | Not executable DDL; unspecified defaults/constraints/indexes, owner approval and migration evidence remain open |
 | Permission catalogue | Five source-defined permission examples retained | Full action-level permission catalogue is not yet approved |
-| Master Index | 37 relative links checked and resolving in the recorded audit | Recheck after subsequent edits |
+| Master Index | 50 relative links rechecked on the current branch; all 50 resolve | External URLs are not validated by this internal-link check |
 | Freelancing | No separate Freelancing module/page family; gigs remain under Jobs | Preserve this boundary in future edits |
 | Git branch | Documentation work is isolated on `docs/reconcile-v4.2` | No merge or PR is implied by this status document |
 
