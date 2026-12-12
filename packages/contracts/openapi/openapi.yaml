@@ -1,0 +1,614 @@
+openapi: 3.1.0
+info:
+  title: Platform Core API
+  version: 1.0.0
+  description: |
+    Proposed OpenAPI 3.1 contract translated from Documentation v4.0 (1).pdf §37.3.
+    This is a contract baseline, not an assertion that endpoints are implemented or approved.
+    Operation owners must close all x-* items before implementation.
+  x-contract-status: PROPOSED
+servers:
+  - url: /api/v1
+    description: API Gateway
+security:
+  - IdentityBearer: []
+tags:
+  - name: Social
+  - name: Commerce
+  - name: Wallet
+  - name: Provider Webhooks
+paths:
+  /social/posts:
+    post:
+      tags: [Social]
+      operationId: createSocialPost
+      summary: Create a social post
+      x-owner: Social
+      x-source-permission: social:post:create
+      x-contract-status: PROPOSED
+      x-authorization-scope: Actor is derived from verified identity; ownership is never client supplied.
+      x-idempotency: Required; scope is actor + operation/resource; request hash must be persisted.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePostRequest'
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/TraceId'
+      responses:
+        '201':
+          description: Post accepted for the source-defined lifecycle.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreatePostResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+
+  /social/feed:
+    get:
+      tags: [Social]
+      operationId: getSocialFeed
+      summary: Read the authenticated user's feed
+      x-owner: Social
+      x-contract-status: PROPOSED
+      x-authorization: Apply visibility, block and mute filters before ranking.
+      x-cursor: Opaque and scoped to user + filter + contract version; stale cursor restart behavior requires owner approval.
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          description: Opaque cursor returned by the previous page.
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          description: Positive page size. Maximum is intentionally unset pending Product/API owner approval.
+          schema:
+            type: integer
+            minimum: 1
+        - $ref: '#/components/parameters/TraceId'
+      responses:
+        '200':
+          description: Feed page.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedResponse'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+
+  /commerce/checkouts:
+    post:
+      tags: [Commerce]
+      operationId: createCheckout
+      summary: Create a server-priced checkout session
+      x-owner: Commerce
+      x-contract-status: PROPOSED
+      x-idempotency: Required; exact retries return the same outcome; same key with a different request hash returns 409.
+      x-pricing: Server calculates item prices, discounts, tax and total. Client-supplied price/tax/total fields are not accepted.
+      x-provider-boundary: Provider calls occur outside database transactions; PAN/CVV are never stored.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCheckoutRequest'
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/TraceId'
+      responses:
+        '201':
+          description: Checkout session created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateCheckoutResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+
+  /commerce/orders/{id}:
+    get:
+      tags: [Commerce]
+      operationId: getCommerceOrder
+      summary: Read an order visible to the buyer or scoped store staff
+      x-owner: Commerce
+      x-contract-status: PROPOSED
+      x-authorization-scope: Buyer ownership or explicitly scoped store-staff access; object-level authorization is mandatory.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/TraceId'
+      responses:
+        '200':
+          description: Order detail.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+
+  /wallet/payouts:
+    post:
+      tags: [Wallet]
+      operationId: requestWalletPayout
+      summary: Request a payout (disabled until launch gates pass)
+      x-owner: Wallet / Finance
+      x-contract-status: BLOCKED
+      x-release-gate: GATE-002
+      x-required-approvals: [Finance, qualified Legal/Compliance, selected provider, KYC/AML, Security, Operations]
+      x-step-up: Required; assurance mechanism and exact token/claim contract remain provider/security decisions.
+      x-maker-checker: Approval is enforced server-side; requester cannot approve their own payout.
+      x-idempotency: Required; duplicate provider payouts must be prevented by internal and provider idempotency references.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestPayoutRequest'
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/TraceId'
+      responses:
+        '202':
+          description: Request accepted for review; this is not a promise of payout timing or settlement.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequestPayoutResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '423':
+          description: Feature is disabled because the market/provider/Finance gate is not approved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+
+  /webhooks/{providerCode}:
+    post:
+      tags: [Provider Webhooks]
+      operationId: receiveProviderWebhook
+      summary: Receive a provider callback after provider-specific verification
+      x-owner: Platform Integration / Provider Adapter
+      x-contract-status: PARTIAL
+      x-provider-selection: REQUIRED before enabling this endpoint.
+      x-signature: Provider-specific header names, algorithm, timestamp tolerance and raw-byte verification must be filled from the selected provider's current official documentation.
+      x-processing: Verify signature on raw bytes before parsing; persist inbox dedupe record before 2xx; process idempotently; reconcile out-of-order state.
+      security: []
+      parameters:
+        - name: providerCode
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Allowlisted provider adapter identifier; arbitrary values are rejected.
+        - $ref: '#/components/parameters/TraceId'
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+      responses:
+        '202':
+          description: Verified event durably accepted for asynchronous processing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookAcknowledgement'
+        '200':
+          description: Duplicate event acknowledged idempotently.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookAcknowledgement'
+        '400':
+          description: Invalid request or event.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: Provider signature or timestamp verification failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '413':
+          description: Request body exceeds the provider adapter's approved limit.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+
+components:
+  securitySchemes:
+    IdentityBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Verified Google Cloud Identity Platform ID token. Issuer, audience and expiry are validated by the API.
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Same actor + operation/resource + key + request hash returns the original outcome. Same key with a different hash returns 409.
+      schema:
+        type: string
+        minLength: 1
+    TraceId:
+      name: X-Correlation-ID
+      in: header
+      required: false
+      description: Correlation identifier. The server validates or generates a safe value and returns traceId in errors.
+      schema:
+        type: string
+  responses:
+    BadRequest:
+      description: Validation or normalization failure.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Unauthenticated:
+      description: Missing or invalid identity.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Forbidden:
+      description: Authenticated but not authorized for this resource/action.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    NotFound:
+      description: Resource absent or not visible to the caller.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Conflict:
+      description: State or idempotency conflict.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    RateLimited:
+      description: Rate limit exceeded. Retry policy and Retry-After behavior require API owner approval.
+      headers:
+        Retry-After:
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    ServerError:
+      description: Unexpected server failure; no internal stack or provider secrets are exposed.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Unavailable:
+      description: Temporary service/dependency unavailability.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+  schemas:
+    ApiError:
+      type: object
+      additionalProperties: false
+      required: [code, message, details, traceId]
+      properties:
+        code:
+          type: string
+          description: Stable machine-readable error code.
+        message:
+          type: string
+        details:
+          type: object
+          additionalProperties: true
+        traceId:
+          type: string
+    ApiMeta:
+      type: object
+      additionalProperties: false
+      properties:
+        nextCursor:
+          type: [string, 'null']
+    CreatePostRequest:
+      type: object
+      additionalProperties: false
+      required: [body]
+      properties:
+        body:
+          type: object
+          additionalProperties: false
+          required: [text, mediaIds, visibility]
+          properties:
+            text:
+              type: string
+            mediaIds:
+              type: array
+              items:
+                type: string
+                format: uuid
+            visibility:
+              type: string
+              enum: [public, followers, private]
+    CreatePostResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: [id, authorId, status, createdAt, version]
+          properties:
+            id:
+              type: string
+              format: uuid
+            authorId:
+              type: string
+              format: uuid
+            status:
+              type: string
+              enum: [draft, pending_review, published]
+            createdAt:
+              type: string
+              format: date-time
+            version:
+              type: integer
+              minimum: 1
+        meta:
+          type: object
+          additionalProperties: false
+    FeedItem:
+      type: object
+      additionalProperties: false
+      required: [postId, authorId, publishedAt, rankReason]
+      properties:
+        postId:
+          type: string
+          format: uuid
+        authorId:
+          type: string
+          format: uuid
+        publishedAt:
+          type: string
+          format: date-time
+        rankReason:
+          type: [string, 'null']
+    FeedResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeedItem'
+        meta:
+          $ref: '#/components/schemas/ApiMeta'
+    CreateCheckoutRequest:
+      type: object
+      additionalProperties: false
+      required: [storeId, currency, items]
+      properties:
+        storeId:
+          type: string
+          format: uuid
+        currency:
+          type: string
+          pattern: '^[A-Z]{3}$'
+        items:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required: [variantId, quantity]
+            properties:
+              variantId:
+                type: string
+                format: uuid
+              quantity:
+                type: integer
+                minimum: 1
+        shippingAddressRef:
+          type: [string, 'null']
+          format: uuid
+    CreateCheckoutResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: [checkoutSessionId, orderSummary, currency, totalMinor, paymentIntentState]
+          properties:
+            checkoutSessionId:
+              type: string
+              format: uuid
+            orderSummary:
+              type: object
+              description: Server-calculated summary; exact line/tax breakdown requires Commerce/Finance approval.
+              additionalProperties: true
+            currency:
+              type: string
+              pattern: '^[A-Z]{3}$'
+            totalMinor:
+              type: integer
+              minimum: 0
+            paymentIntentState:
+              type: string
+        meta:
+          type: object
+          additionalProperties: false
+    OrderResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: [id, state, items, currency, totalMinor, paymentStatus, refundStatus, disputeStatus, createdAt, updatedAt]
+          properties:
+            id:
+              type: string
+              format: uuid
+            state:
+              type: string
+            items:
+              type: array
+              items:
+                type: object
+                description: Immutable order-item snapshot. Exact item fields require Commerce owner approval.
+                additionalProperties: true
+            currency:
+              type: string
+              pattern: '^[A-Z]{3}$'
+            totalMinor:
+              type: integer
+              minimum: 0
+            paymentStatus:
+              type: string
+            refundStatus:
+              type: string
+            disputeStatus:
+              type: string
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+        meta:
+          type: object
+          additionalProperties: false
+    RequestPayoutRequest:
+      type: object
+      additionalProperties: false
+      required: [accountId, amountMinor, currency, destinationRef]
+      properties:
+        accountId:
+          type: string
+          format: uuid
+        amountMinor:
+          type: integer
+          minimum: 1
+        currency:
+          type: string
+          pattern: '^[A-Z]{3}$'
+        destinationRef:
+          type: string
+          minLength: 1
+          description: Verified provider token/reference; never a raw bank credential.
+    RequestPayoutResponse:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: [payoutId, state]
+          properties:
+            payoutId:
+              type: string
+              format: uuid
+            state:
+              type: string
+              enum: [requested, review]
+        meta:
+          type: object
+          additionalProperties: false
+    WebhookAcknowledgement:
+      type: object
+      additionalProperties: false
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: [accepted]
+          properties:
+            accepted:
+              type: boolean
+        meta:
+          type: object
+          additionalProperties: false
