@@ -5,7 +5,7 @@
 **Project:** Unified Digital Ecosystem  
 **Documentation root:** `PROJECT-KNOWLEDGE/`  
 **Current phase:** Planning and architecture  
-**Documentation version:** 2.3
+**Documentation version:** 2.4
 
 ---
 
@@ -51,9 +51,10 @@ Skill discovery depends on the AI product and agent host. These files do not gua
 15. [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) — understand cache boundaries, background jobs, queue reliability, retries, and event delivery.
 16. [Networking and CDN](08-INFRASTRUCTURE-AND-DEVOPS/03-networking-and-cdn.md) — understand DNS, network boundaries, CDN, TLS, and edge protection.
 17. [Deployment and CI/CD](08-INFRASTRUCTURE-AND-DEVOPS/04-deployment-and-ci-cd.md) — understand build validation, release controls, deployment, rollback, and CI/CD security. This specification is Draft and not approved.
-18. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
-19. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
-20. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
+18. [Monitoring and Observability](08-INFRASTRUCTURE-AND-DEVOPS/05-monitoring-and-observability.md) — understand logs, metrics, tracing, dashboards, SLOs, alerting, and operational visibility. This specification is Draft and not approved.
+19. [Master Index](2-MASTER_INDEX.md) — locate the relevant specification and understand the complete documentation map.
+20. The relevant domain or technical specification — read the whole file and its dependencies before changing it.
+21. [Project Status](3-PROJECT_STATUS.md) — check what is approved, drafted, pending, or not started.
 
 Do not treat an empty placeholder file as an approved specification.
 
