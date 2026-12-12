@@ -1,15 +1,23 @@
 # Source-to-GitHub Reconciliation — Documentation v4.2
 
-**Source file:** `Documentation v4.0.docx`  
+**Current review source snapshot:** uploaded `Documentation v4.0 (1).pdf` (117 pages; internal title/version `PROJECT_CONTEXT.md v4.2`). The checked-in `Documentation v4.0.docx` is an earlier repository reference snapshot.  
 **Internal source title/version:** `PROJECT_CONTEXT.md v4.2`  
 **Repository:** `habibur2475/my-mcp-server`  
 **Baseline audited:** `main`  
 **Working branch:** `docs/reconcile-v4.2`  
-**Audit status:** Initial structural and targeted-content audit; detailed section-by-section reconciliation remains in progress.
+**Audit status:** Sections 1–35 and all subsections 37.0–37.21 have source-parity reviews recorded; Section 36 has structural ID parity (483/483) but its original 466 page rows still need semantic row-by-row review. See the live [Source Section-by-Section Closure Register](00-SOURCE-SECTION-CLOSURE.md).
+
+## Current PDF reconciliation pass — 12 Dec 2026
+
+- Source snapshot: uploaded `Documentation v4.0 (1).pdf`, 117 pages, internal title/version `PROJECT_CONTEXT.md v4.2`.
+- Sections 1–35: source-parity review recorded in the closure register.
+- Section 36: original `TP001–TP466` plus 17 append-only Section 37.4 IDs `TP467–TP483`; all 483 IDs are present exactly once in the 12 Markdown category files. This is structural inventory verification only. Names, routes, feature descriptions and design instructions for the original 466 rows still require semantic row-by-row review.
+- Section 37: all subsections 37.0–37.21 have source-parity reviews recorded; implementation, test execution, legal/provider approvals and owner decisions remain separate open gates.
+- No code implementation, PR creation or merge to `main` is part of this documentation pass.
 
 ## 1. Source-of-truth rules
 
-1. The uploaded DOCX is the source of truth for product intent and decisions unless the user approves a change.
+1. For this reconciliation pass, use the uploaded `Documentation v4.0 (1).pdf` as the source snapshot for product intent and decisions unless the user approves a change. The checked-in DOCX is an earlier reference snapshot; the linked Google Docs document remains the living source pointer, but its current contents were not independently fetched during this pass.
 2. The filename says v4.0, but the document's internal title says PROJECT_CONTEXT.md v4.2. Preserve this discrepancy in document control; do not silently rename the source version.
 3. Do not add tools, services, providers, scale promises, legal conclusions, or security mechanisms merely because they are fashionable.
 4. Preserve the source's Phase 0/1 lean-stack restrictions. Conditional technologies require a real feature trigger, measurable evidence, an owner, security/privacy/cost review, an ADR, and acceptance tests.
