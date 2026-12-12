@@ -4,6 +4,10 @@ English documentation translated and organized from the living [Google Docs sour
 
 > **Reconciliation status:** The structural baseline is documented, but overall implementation readiness remains PARTIAL. See [Documentation Readiness](DOCUMENTATION-READINESS.md) and [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md). Presence in this index does not mean a requirement is approved, implemented or tested.
 
+## Developer Handoff
+
+- [Developer Production Readiness Handoff](09-IMPLEMENTATION-CLOSURE/03-developer-production-readiness-handoff.md) — remaining Prisma, Cloud SQL, ownership, index, sharding, staging, recovery and approval tasks.
+
 ## Readiness and Audit
 - [Source Section-by-Section Closure Register](00-SOURCE-SECTION-CLOSURE.md)
 - [Product, Technical and Launch Decision Register](DECISION-REGISTER.md)
