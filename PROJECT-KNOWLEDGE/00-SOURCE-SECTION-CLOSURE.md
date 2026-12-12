@@ -19,8 +19,8 @@
 | 8 | Social | [Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md) | SOURCE-PARITY REVIEWED |
 | 9 | Quiz | [Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md) | SOURCE-PARITY REVIEWED |
 | 10 | Forum | [Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md) | SOURCE-PARITY REVIEWED |
-| 11 | E-Commerce | [E-Commerce and Jobs](04-MODULES/02-ecommerce-jobs.md) | PENDING SOURCE-PARITY REVIEW |
-| 12 | Jobs | [E-Commerce and Jobs](04-MODULES/02-ecommerce-jobs.md) | PENDING SOURCE-PARITY REVIEW |
+| 11 | E-Commerce | [E-Commerce and Jobs](04-MODULES/02-ecommerce-jobs.md) | SOURCE-PARITY REVIEWED |
+| 12 | Jobs | [E-Commerce and Jobs](04-MODULES/02-ecommerce-jobs.md) | SOURCE-PARITY REVIEWED |
 | 13 | Stock Media | [Stock Media, Tools and Blog](04-MODULES/03-stock-media-tools-blog.md) | PENDING SOURCE-PARITY REVIEW |
 | 14 | Tools | [Stock Media, Tools and Blog](04-MODULES/03-stock-media-tools-blog.md) | PENDING SOURCE-PARITY REVIEW |
 | 15 | Blog | [Stock Media, Tools and Blog](04-MODULES/03-stock-media-tools-blog.md) | PENDING SOURCE-PARITY REVIEW |
