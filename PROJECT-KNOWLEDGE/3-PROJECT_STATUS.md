@@ -67,16 +67,19 @@ The three populated root documents are additional to the 79 category-folder file
 
 | Document | Content state | Approval state |
 |---|---|---|
-| Project Overview | Populated | Existing foundational reference; confirm approval record in project workflow |\n| Vision and Scope | Populated | Draft; not approved |\n| Requirements | Populated | Draft; not approved |
+| Project Overview | Populated | Existing foundational reference; confirm approval record in project workflow |
+| Vision and Scope | Populated | Draft; not approved |
+| Requirements | Populated | Draft; not approved |
+| Business Model | Populated | Draft; not approved |
 | Start Here | Populated | Guidance document |
 | Master Index | Populated | Navigation document |
 | Project Status | Populated | Status record |
 | Learning scope charter | Draft | Not approved |
 | Freelance Marketplace scope charter | Draft | Not approved |
 | Cross-Module Capabilities guidance | Draft | Not approved |
-| Remaining 75 category files | Empty placeholders | Not started |
+| Remaining 72 category files | Empty placeholders | Not started |
 
-The two module scope charters identify product-domain coverage that requires dedicated specifications. The cross-module capabilities document records an architectural boundary, not a separate business module. None of these drafts is a complete or approved specification.
+The foundation documents and architecture guidance remain drafts unless an explicit approval record says otherwise. A populated file is not automatically an approved specification.
 
 ## 5. Coverage Gaps Identified
 
