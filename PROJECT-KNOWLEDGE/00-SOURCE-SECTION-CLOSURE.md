@@ -16,9 +16,9 @@
 | 5 | Monorepo structure | [Monorepo structure](02-ARCHITECTURE/02-monorepo-structure.md) | SOURCE-PARITY REVIEWED |
 | 6 | UI shell | [UI shell](03-PLATFORM-EXPERIENCE/01-ui-shell.md) | SOURCE-PARITY REVIEWED |
 | 7 | Platform core | [Platform core](03-PLATFORM-EXPERIENCE/02-platform-core.md) | SOURCE-PARITY REVIEWED |
-| 8 | Social | [Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md) | PENDING SOURCE-PARITY REVIEW |
-| 9 | Quiz | [Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md) | PENDING SOURCE-PARITY REVIEW |
-| 10 | Forum | [Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md) | PENDING SOURCE-PARITY REVIEW |
+| 8 | Social | [Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md) | SOURCE-PARITY REVIEWED |
+| 9 | Quiz | [Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md) | SOURCE-PARITY REVIEWED |
+| 10 | Forum | [Social, Quiz and Forum](04-MODULES/01-social-quiz-forum.md) | SOURCE-PARITY REVIEWED |
 | 11 | E-Commerce | [E-Commerce and Jobs](04-MODULES/02-ecommerce-jobs.md) | PENDING SOURCE-PARITY REVIEW |
 | 12 | Jobs | [E-Commerce and Jobs](04-MODULES/02-ecommerce-jobs.md) | PENDING SOURCE-PARITY REVIEW |
 | 13 | Stock Media | [Stock Media, Tools and Blog](04-MODULES/03-stock-media-tools-blog.md) | PENDING SOURCE-PARITY REVIEW |
