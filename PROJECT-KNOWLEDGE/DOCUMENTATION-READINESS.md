@@ -2,8 +2,8 @@
 
 **Repository:** `habibur2475/my-mcp-server`  
 **Working branch:** `docs/reconcile-v4.2`  
-**Source:** `Documentation v4.0.docx` (internal title/version: `PROJECT_CONTEXT.md v4.2`)  
-**Review date:** 2026-12-11  
+**Source:** Uploaded `Documentation v4.0 (1).pdf` (117 pages; internal title/version: `PROJECT_CONTEXT.md v4.2`)  
+**Review date:** 2026-12-12  
 **Status:** Source organization and structural reconciliation substantially completed; implementation readiness remains PARTIAL.
 
 ## 1. Purpose and status semantics
@@ -21,7 +21,7 @@ A documented requirement is not proof that it has been implemented, tested, lega
 
 ## 2. Verified documentation inventory
 
-The working-branch audit recorded the following structural results:
+The working-branch audit recorded the following structural results. The latest uploaded PDF is the source snapshot used for the current section-by-section pass; earlier DOCX and Google Docs references are retained as provenance, not substituted for this uploaded file:
 
 | Area | Verified result | Limitation |
 |---|---|---|
