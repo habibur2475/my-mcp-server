@@ -4,7 +4,7 @@
 
 ## 1. Current verification boundary
 
-The repository contains project documentation, proposed SQL/API/event contracts and a GitHub Actions workflow at `.github/workflows/contract-and-migration-checks.yml`. The workflow is configured to apply the migration and run its SQL invariant tests against PostgreSQL 16, 17 and 18, and to validate the OpenAPI and event schemas. The workflow has not yet produced a run artifact in this branch, so migration and contract execution evidence remains NOT RUN until GitHub Actions completes successfully. The application runtime, deployed environment and provisioned production-like test database are still absent. No API runtime, event consumer, webhook adapter, UI, load, penetration, accessibility, DR, legal or Finance test is marked PASS.
+The GitHub Actions workflow `.github/workflows/contract-and-migration-checks.yml` completed successfully for commit `7fc77244aa22cffa7737985084cdbefab3d56479` (run [48919375824](https://github.com/habibur2475/my-mcp-server/actions/runs/48919375824)). It applied the migration, verified that a second application is rejected, and ran the database invariant tests on PostgreSQL 16, 17 and 18. OpenAPI 3.1 validation and JSON Schema structural validation also passed. The application runtime, deployed environment and production-like staging environment are still absent. API runtime, event consumer, webhook adapter, UI, load, penetration, accessibility, DR, legal and Finance tests remain NOT RUN.
 
 ## 2. Database migration test cases
 
@@ -15,24 +15,33 @@ Run the SQL test file after applying the migration to a disposable PostgreSQL in
 
 | Test ID | Scenario | Expected result | Status |
 |---|---|---|---|
-| DB-001 | Create platform and wallet schemas/tables on an empty database | Migration applies without error | NOT RUN |
-| DB-002 | Duplicate webhook provider_code + provider_event_id | Unique constraint rejects duplicate | NOT RUN |
-| DB-003 | Duplicate idempotency scope + key | Primary key rejects duplicate | NOT RUN |
-| DB-004 | Create a wallet account with exactly one owner | Insert succeeds | NOT RUN |
-| DB-005 | Create wallet account with both owners null or both set | Check constraint rejects insert | NOT RUN |
-| DB-006 | Post a transaction with at least two same-currency entries and equal debit/credit totals | Deferred constraint accepts commit | NOT RUN |
-| DB-007 | Post an unbalanced transaction | Deferred constraint rejects commit | NOT RUN |
-| DB-008 | Post entries whose currency differs from the account currency | Deferred constraint rejects commit | NOT RUN |
-| DB-009 | Update or delete a posted ledger entry | Immutability trigger rejects mutation | NOT RUN |
-| DB-010 | Add a new entry to an already-posted transaction | Immutability trigger rejects insert | NOT RUN |
-| DB-011 | Change a wallet account owner/currency after ledger activity | Account identity immutability trigger rejects update | NOT RUN |
-| DB-012 | Reconciliation item references a missing run | Foreign key rejects insert | NOT RUN |
-| DB-013 | Re-run migration against a non-empty schema | Migration fails safely rather than silently hiding drift | NOT RUN |
+| DB-001 | Create platform and wallet schemas/tables on an empty database | Migration applies without error | PASS — CI, PostgreSQL 16/17/18 |
+| DB-002 | Duplicate webhook provider_code + provider_event_id | Unique constraint rejects duplicate | PASS — CI, PostgreSQL 16/17/18 |
+| DB-003 | Duplicate idempotency scope + key | Primary key rejects duplicate | PASS — CI, PostgreSQL 16/17/18 |
+| DB-004 | Create a wallet account with exactly one owner | Insert succeeds | PASS — CI, PostgreSQL 16/17/18 |
+| DB-005 | Create wallet account with both owners null or both set | Check constraint rejects insert | PASS — both invalid cases tested in CI, PostgreSQL 16/17/18 |
+| DB-006 | Post a transaction with at least two same-currency entries and equal debit/credit totals | Deferred constraint accepts commit | PASS — CI, PostgreSQL 16/17/18 |
+| DB-007 | Post an unbalanced transaction | Deferred constraint rejects commit | PASS — CI, PostgreSQL 16/17/18 |
+| DB-008 | Post entries whose currency differs from the account currency | Deferred constraint rejects commit | PASS — CI, PostgreSQL 16/17/18 |
+| DB-009 | Update or delete a posted ledger entry | Immutability trigger rejects mutation | PASS — update and delete tested in CI, PostgreSQL 16/17/18 |
+| DB-010 | Add a new entry to an already-posted transaction | Immutability trigger rejects insert | PASS — CI, PostgreSQL 16/17/18 |
+| DB-011 | Change a wallet account owner/currency after ledger activity | Account identity immutability trigger rejects update | PASS — owner and currency tested in CI, PostgreSQL 16/17/18 |
+| DB-012 | Reconciliation item references a missing run | Foreign key rejects insert | PASS — CI, PostgreSQL 16/17/18 |
+| DB-013 | Re-run migration against a non-empty schema | Migration fails safely rather than silently hiding drift | PASS — duplicate apply rejected in CI, PostgreSQL 16/17/18 |
 | DB-014 | Restore a backup containing these tables and validate constraints | Restore and consistency check succeed | NOT RUN |
 
 The migration includes explicit design assumptions for source-undefined nullability/defaults and selected checks. Those assumptions require Platform/DB review. The migration covers only the listed platform foundation and wallet/reconciliation tables; it does not implement the remaining catalog tables or prove the full 152-table schema migration-ready.
 
 The wallet DDL enforces balanced posted entries and immutability. It does not implement a Finance-approved chart of accounts, available-funds calculation, overdraft/negative-balance policy, payout provider, tax, fee rules or production posting authorization. GATE-002 remains BLOCKED.
+
+### Static contract validation evidence
+
+| Test ID | Scenario | Result |
+|---|---|---|
+| CON-001 | Parse and validate OpenAPI 3.1 document | PASS — CI run 48919375824 |
+| CON-002 | Validate the event JSON Schema against JSON Schema Draft 2020-12 | PASS — CI run 48919375824 |
+
+These checks validate contract-document structure only. They do not prove API implementation behavior or that sample event payloads are emitted/consumed correctly. See the linked [CI run](https://github.com/habibur2475/my-mcp-server/actions/runs/48919375824).
 
 ## 3. API contract tests
 
