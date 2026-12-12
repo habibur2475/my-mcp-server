@@ -6,6 +6,7 @@ English documentation translated and organized from the living [Google Docs sour
 
 ## Readiness and Audit
 - [Source Section-by-Section Closure Register](00-SOURCE-SECTION-CLOSURE.md)
+- [Product, Technical and Launch Decision Register](DECISION-REGISTER.md)
 - [Documentation Completion and Implementation Readiness](DOCUMENTATION-READINESS.md)
 - [Source-to-GitHub Reconciliation Report](00-SOURCE-RECONCILIATION.md)
 
