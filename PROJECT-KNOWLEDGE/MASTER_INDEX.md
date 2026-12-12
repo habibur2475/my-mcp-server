@@ -1,6 +1,6 @@
 # Master Index
 
-English documentation translated and organized from **Documentation v4.0.docx** (internal title: **PROJECT_CONTEXT.md Version 4.2**).
+English documentation translated and organized from the living [Google Docs source, PROJECT_CONTEXT.md Version 4.2](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit). The checked-in `Documentation v4.0.docx` is a reference snapshot, not the authoritative live copy.
 
 > **Reconciliation status:** The structural baseline is documented, but overall implementation readiness remains PARTIAL. See [Documentation Readiness](DOCUMENTATION-READINESS.md) and [Source Reconciliation Report](00-SOURCE-RECONCILIATION.md). Presence in this index does not mean a requirement is approved, implemented or tested.
 
@@ -69,8 +69,9 @@ English documentation translated and organized from **Documentation v4.0.docx** 
 - [37.3. API, Event and Webhook Contract Readiness Register](05-DATA-ENGINEERING/05-api-event-webhook-contract-register.md)
 
 ## Document control
-- Source filename: Documentation v4.0.docx
+- Authoritative source: [Living Google Docs document](https://docs.google.com/document/d/1ZwWcMNTSsKBsaYClDsspJM9d9GQLNaWj7BirE1ADqxM/edit)
+- Checked-in reference snapshot: Documentation v4.0.docx (internal title/version: PROJECT_CONTEXT.md 4.2)
 - Internal source version: 4.2
 - Source last-updated date stated in the document: 09 Dec 2026
 - Translation status: Main sections 1–35 and 37 have been organized in English. The 12 linked page-catalog files contain 483 page rows; the row-level audit must be consulted for the exact coverage status. This does not imply independent implementation, legal, or security validation.
-- Source: [Original DOCX](../Documentation%20v4.0.docx)
+- Reference snapshot: [Original DOCX](../Documentation%20v4.0.docx)
