@@ -24,7 +24,7 @@ CREATE TABLE platform.outbox_events (
     published_at        TIMESTAMPTZ,
     attempt_count       INT NOT NULL,
     next_attempt_at     TIMESTAMPTZ,
-    CONSTRAINT pk_outbox_events PRIMARY KEY (created_at, event_id),
+    CONSTRAINT pk_outbox_events PRIMARY KEY (created_at, event_id)
 );
 
 CREATE INDEX ix_outbox_events_pending
@@ -63,7 +63,7 @@ CREATE TABLE platform.webhook_inbox (
     attempt_count           INT NOT NULL,
     next_attempt_at         TIMESTAMPTZ,
     processed_at            TIMESTAMPTZ,
-    CONSTRAINT pk_webhook_inbox PRIMARY KEY (provider_code, provider_event_id),
+    CONSTRAINT pk_webhook_inbox PRIMARY KEY (provider_code, provider_event_id)
 );
 
 CREATE INDEX ix_webhook_inbox_pending
@@ -78,7 +78,7 @@ CREATE TABLE wallet.accounts (
     status                  TEXT NOT NULL,
     created_at              TIMESTAMPTZ NOT NULL,
     CONSTRAINT ck_wallet_account_one_owner
-        CHECK (num_nonnulls(owner_user_id, owner_organization_id) = 1),
+        CHECK (num_nonnulls(owner_user_id, owner_organization_id) = 1)
 );
 
 CREATE UNIQUE INDEX uq_wallet_account_user_currency
@@ -104,7 +104,7 @@ CREATE TABLE wallet.ledger_transactions (
     CONSTRAINT fk_ledger_transaction_reversal
         FOREIGN KEY (reversal_of)
         REFERENCES wallet.ledger_transactions (id)
-        ON DELETE RESTRICT,
+        ON DELETE RESTRICT
 );
 
 CREATE FUNCTION wallet.require_draft_transaction_on_insert()
