@@ -12,7 +12,7 @@
 
 **Overall state:** Planning and Architecture
 
-The project is in the planning and architecture stage. The documentation structure exists. The Project Overview and three root guidance documents contain substantive content. Three additional business-module files contain initial scope charters in Draft status. The remaining 75 category specification files are empty placeholders.
+The project is in the planning and architecture stage. The documentation structure exists. The Project Overview and three root guidance documents contain substantive content. Two business-module files contain initial scope charters in Draft status, and one architecture document contains draft guidance for cross-module capabilities. The remaining 75 category specification files are empty placeholders.
 
 A populated file is not necessarily an approved specification. No implementation, deployment, production readiness, or capacity target is claimed by this status report.
 
@@ -39,20 +39,20 @@ The GitHub repository tree on the `main` branch was inspected for this update.
 
 - [Project Overview](01-PROJECT-FOUNDATION/01-Project-Overview.md)
 
-### New business-module scope charters
+### Draft module scope charters and architecture guidance
 
 - [Learning](04-BUSINESS-MODULES/11-learning.md) — Draft; full specification pending.
 - [Freelance Marketplace](04-BUSINESS-MODULES/12-freelance-marketplace.md) — Draft; full specification pending.
-- [Creator Economy](04-BUSINESS-MODULES/13-creator-economy.md) — Draft; full specification pending.
+- [Cross-Module Capabilities](02-PROJECT-ARCHITECTURE/10-cross-module-capabilities.md) — Draft architecture guidance; not an independent business module.
 
 ## 3. Folder-by-Folder Status
 
 | Folder | Files | Files with content | Empty placeholders |
 |---|---:|---:|---:|
 | [01-PROJECT-FOUNDATION](01-PROJECT-FOUNDATION/) | 5 | 1 | 4 |
-| [02-PROJECT-ARCHITECTURE](02-PROJECT-ARCHITECTURE/) | 9 | 0 | 9 |
+| [02-PROJECT-ARCHITECTURE](02-PROJECT-ARCHITECTURE/) | 10 | 1 | 9 |
 | [03-PLATFORM-CORE](03-PLATFORM-CORE/) | 8 | 0 | 8 |
-| [04-BUSINESS-MODULES](04-BUSINESS-MODULES/) | 13 | 3 | 10 |
+| [04-BUSINESS-MODULES](04-BUSINESS-MODULES/) | 12 | 2 | 10 |
 | [05-DATA-AND-API](05-DATA-AND-API/) | 7 | 0 | 7 |
 | [06-FINANCE-AND-ECONOMY](06-FINANCE-AND-ECONOMY/) | 6 | 0 | 6 |
 | [07-SECURITY-AND-ADMIN](07-SECURITY-AND-ADMIN/) | 7 | 0 | 7 |
@@ -73,10 +73,10 @@ The three populated root documents are additional to the 79 category-folder file
 | Project Status | Populated | Status record |
 | Learning scope charter | Draft | Not approved |
 | Freelance Marketplace scope charter | Draft | Not approved |
-| Creator Economy scope charter | Draft | Not approved |
+| Cross-Module Capabilities guidance | Draft | Not approved |
 | Remaining 75 category files | Empty placeholders | Not started |
 
-The three new scope charters identify missing product-domain coverage. They are not complete specifications and must not be used as sufficient implementation instructions.
+The two module scope charters identify product-domain coverage that requires dedicated specifications. The cross-module capabilities document records an architectural boundary, not a separate business module. None of these drafts is a complete or approved specification.
 
 ## 5. Coverage Gaps Identified
 
@@ -84,10 +84,10 @@ The audit identified the following gaps in the existing documentation map:
 
 1. Learning was described in the Project Overview but had no dedicated module specification file.
 2. Freelancing was grouped with Jobs, despite having different client, contract, delivery, and dispute workflows.
-3. Creator Economy was described as a product capability and revenue area but had no dedicated module specification file.
+3. Creator participation and monetization span multiple business modules. They should be documented as cross-module capabilities rather than represented as a standalone Creator Economy business module.
 4. The boundary between shared messaging/notification infrastructure and user-facing conversations needed clarification.
 
-The Master Index now distinguishes these areas. The full specifications must still define ownership, contracts, permissions, data, business rules, and acceptance criteria.
+The Master Index now distinguishes the two independent business domains from shared cross-module capabilities. The relevant specifications must still define ownership, contracts, permissions, data, business rules, and acceptance criteria.
 
 Cross-cutting specifications must also explicitly consider accessibility, localization, SEO, support and appeals, billing and entitlements, privacy and data lifecycle, incident response, and business continuity where relevant. These are coverage requirements; they are not all committed to the first release.
 
@@ -98,7 +98,7 @@ The following documents still require drafting, review, and approval:
 - Project Foundation: vision and scope, requirements, business model, and user journey.
 - Project Architecture: system architecture, technology stack, infrastructure, monorepo structure, frontend, backend, platform core, module boundaries, and scalability.
 - Platform Core: authentication, authorization, organizations, messaging/notifications, search, media, workflows, and shared services.
-- Business Modules: social, quiz, forum, blog, jobs, ads, message, e-commerce, stock media, and tools; plus complete specifications for Learning, Freelance Marketplace, and Creator Economy.
+- Business Modules: social, quiz, forum, blog, jobs, ads, message, e-commerce, stock media, and tools; plus complete specifications for Learning and Freelance Marketplace.
 - Data and API: database architecture, schema, migrations, data ownership, API contracts, events, and integrations.
 - Finance and Economy: financial architecture, ledger, payments, revenue, rewards, and reconciliation.
 - Security and Admin: security, privacy, fraud prevention, moderation, admin, advertising, and analytics.
@@ -152,7 +152,7 @@ Use this dependency-aware sequence to reduce rework:
 3. Specify platform core: identity, authorization, tenancy, shared services, and module registry.
 4. Define data ownership, database architecture, API contracts, and event conventions.
 5. Specify security, privacy, financial controls, and administration.
-6. Complete business-module specifications, including Learning, Freelance Marketplace, and Creator Economy, with their cross-module contracts.
+6. Complete business-module specifications, including Learning and Freelance Marketplace, with their cross-module contracts. Define creator and contributor workflows within the modules that own the relevant content or service, using the cross-module capability guidance.
 7. Define infrastructure, DevOps, testing, observability, and quality gates.
 8. Produce implementation maps, acceptance criteria, release plans, and AI/developer instructions.
 9. Begin implementation only when the relevant foundation and technical contracts are sufficiently reviewed.
