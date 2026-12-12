@@ -90,6 +90,6 @@ A blank record is not a sign-off. No one should fill the reviewer or approval fi
 
 For every executed test, store the test ID, exact commit SHA, environment, database/runtime version, command or test-run URL, start/end time, result, logs/artifact link, defect IDs, retest result and reviewer. A screenshot or proposed test case alone is not proof of execution.
 
-**Current repository limitation:** the repository has documentation and contract artifacts but no application runtime, package manifest, CI workflow or provisioned PostgreSQL test database. Therefore no API, E2E, load, security, accessibility, migration-rehearsal or legal/Finance approval test can honestly be marked PASS yet.
+**Current repository limitation:** the repository has documentation, SQL migrations, contracts and GitHub Actions CI using disposable PostgreSQL 16/17/18 containers. It still has no application runtime, package manifest, deployed application environment or persistent production-like staging database. Therefore API runtime, E2E, load, security, accessibility, staging migration/restore or legal/Finance approval tests cannot be marked PASS.
 
 See [Acceptance and Evidence Matrix](./02-acceptance-and-evidence-matrix.md) for test IDs and the evidence template.
