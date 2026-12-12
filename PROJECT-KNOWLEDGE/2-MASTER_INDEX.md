@@ -148,11 +148,11 @@ Runtime, networking, deployment, observability, recovery, and operational reliab
 |---|---|---|
 | [Server and Runtime](08-INFRASTRUCTURE-AND-DEVOPS/01-server-and-runtime.md) | Compute, application runtime, environments, and deployment topology | Populated — Draft |
 | [Caching and Queues](08-INFRASTRUCTURE-AND-DEVOPS/02-caching-and-queues.md) | Cache policy, background jobs, queues, retries, and event delivery | Populated — Draft |
-| [Networking and CDN](08-INFRASTRUCTURE-AND-DEVOPS/03-networking-and-cdn.md) | DNS, network boundaries, CDN, TLS, and edge protection | Placeholder |
-| [CI/CD and Deployment](08-INFRASTRUCTURE-AND-DEVOPS/04-ci-cd-and-deployment.md) | Build, test, release, deployment, and rollback automation | Placeholder |
-| [Observability](08-INFRASTRUCTURE-AND-DEVOPS/05-observability.md) | Logs, metrics, traces, alerting, and service health | Placeholder |
+| [Networking and CDN](08-INFRASTRUCTURE-AND-DEVOPS/03-networking-and-cdn.md) | DNS, network boundaries, CDN, TLS, and edge protection | Populated — Draft |
+| [Deployment and CI/CD](08-INFRASTRUCTURE-AND-DEVOPS/04-deployment-and-ci-cd.md) | Build, test, release, deployment, rollback, and CI/CD security | Populated — Draft |
+| [Monitoring and Observability](08-INFRASTRUCTURE-AND-DEVOPS/05-monitoring-and-observability.md) | Logs, metrics, traces, alerting, and service health | Placeholder |
 | [Backup and Disaster Recovery](08-INFRASTRUCTURE-AND-DEVOPS/06-backup-and-disaster-recovery.md) | Backup, restore, recovery objectives, and disaster testing | Populated — Draft |
-| [Performance and Load Testing](08-INFRASTRUCTURE-AND-DEVOPS/07-performance-and-load-testing.md) | Workload models, load testing, capacity validation, and performance budgets | Placeholder |
+| [Performance and Optimization](08-INFRASTRUCTURE-AND-DEVOPS/07-performance-and-optimization.md) | Workload models, performance validation, and optimization | Placeholder |
 
 ## 09 — Engineering Standards
 
