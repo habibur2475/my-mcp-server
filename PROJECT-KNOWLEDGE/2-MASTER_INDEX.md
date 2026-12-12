@@ -26,6 +26,16 @@
 
 ---
 
+## AI Agent Instructions and Skills
+
+| Resource | Purpose | Location |
+|---|---|---|
+| Repository instructions | Entry point and mandatory rules for compatible coding agents | [AGENTS.md](../AGENTS.md) |
+| Project Knowledge Skill | Project context, authority rules, architecture invariants, and work verification | [SKILL.md](../.agents/skills/project-knowledge/SKILL.md) |
+| Skill Creator | Guidelines for creating, reviewing, and evaluating reusable Agent Skills | [SKILL.md](../.agents/skills/skill-creator/SKILL.md) |
+
+Agent Skill auto-discovery is host-dependent. See [Start Here](1-START_HERE.md) for usage guidance.
+
 ## 01 — Project Foundation
 
 Product definition, vision, scope, requirements, business model, and user journeys.
