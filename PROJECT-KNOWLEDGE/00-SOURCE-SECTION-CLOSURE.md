@@ -39,7 +39,7 @@
 | 30–33 | Navigation, branding, ads and additional systems | [Roles/navigation/branding/ads](06-PLATFORM-SYSTEMS/03-roles-navigation-branding-ads-additional.md) | SOURCE-PARITY REVIEWED; Ads remain OFF pending approvals |
 | 34–35 | Roadmap, risks and checklist | [Roadmap and risks](06-PLATFORM-SYSTEMS/04-roadmap-risks-and-success-checklist.md) | SOURCE-PARITY REVIEWED; phase durations remain estimates |
 | 36 | Page catalog | [Page catalog index](08-PAGE-CATALOG/README.md) and 12 category files | STRUCTURAL ID PARITY VERIFIED (483/483); ROW-LEVEL SEMANTIC REVIEW OPEN |
-| 37 | Implementation specification and acceptance gates | [Implementation specification](07-IMPLEMENTATION/01-implementation-specification-acceptance-gates.md) and related detailed registers | SUBSECTIONS 37.0–37.9 SOURCE-PARITY REVIEWED; 37.10–37.21 OPEN |
+| 37 | Implementation specification and acceptance gates | [Implementation specification](07-IMPLEMENTATION/01-implementation-specification-acceptance-gates.md) and related detailed registers | SUBSECTIONS 37.0–37.11 SOURCE-PARITY REVIEWED; 37.12–37.21 OPEN |
 
 ## Closure procedure for every section
 
