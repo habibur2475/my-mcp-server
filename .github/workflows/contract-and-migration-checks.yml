@@ -48,6 +48,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Apply migration to an empty database
         run: psql -v ON_ERROR_STOP=1 -f apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql
+      - name: Verify migration refuses accidental reapplication
+        run: |
+          if output=$(psql -v ON_ERROR_STOP=1 -f apps/api/prisma/migrations/20261212000100_platform_foundation/migration.sql 2>&1); then
+            echo "::error::Migration unexpectedly succeeded when applied twice."
+            exit 1
+          else
+            echo "$output"
+            grep -F 'schema "platform" already exists' <<< "$output"
+          fi
       - name: Run database invariant tests
         run: psql -v ON_ERROR_STOP=1 -f apps/api/prisma/tests/0001_platform_foundation.test.sql
 
